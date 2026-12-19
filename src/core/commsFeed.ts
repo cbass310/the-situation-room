@@ -1,9 +1,12 @@
 /**
  * Terminal Mogul Core — Layer 5: Communications, Ticker & Briefing Feed Engine
- * Pure TypeScript priority cable feed, alert queue, and scrolling ticker state.
+ * Pure TypeScript priority cable feed, multi-network spin channels, alert queue,
+ * and scrolling ticker state.
  */
 
 export type CommsPriority = 'ROUTINE' | 'INTEL' | 'PRIORITY' | 'FLASH' | 'FLASHPOINT';
+
+export type CommsChannel = 'CLASSIFIED' | 'GNN' | 'PNN' | 'MS-NOW';
 
 export type CommsCategory =
   | 'OPS'
@@ -20,6 +23,7 @@ export interface CommsMessage {
   stamp: string;
   priority: CommsPriority;
   category: CommsCategory;
+  channel?: CommsChannel;
   source: string;
   headline: string;
   detail?: string;
@@ -32,7 +36,7 @@ export interface CommsFeedState {
   seq: number;
 }
 
-export function createCommsFeedState(maxMessages = 80): CommsFeedState {
+export function createCommsFeedState(maxMessages = 120): CommsFeedState {
   return {
     messages: [],
     maxMessages,
@@ -44,13 +48,18 @@ export function pushCommsMessage(
   state: CommsFeedState,
   input: Omit<CommsMessage, 'id' | 'unread'>
 ): CommsFeedState {
-  // Prevent consecutive duplicate headlines
-  if (state.messages.length > 0 && state.messages[0].headline === input.headline) {
+  // Prevent consecutive duplicate headlines on the same channel
+  if (
+    state.messages.length > 0 &&
+    state.messages[0].headline === input.headline &&
+    (state.messages[0].channel ?? 'CLASSIFIED') === (input.channel ?? 'CLASSIFIED')
+  ) {
     return state;
   }
 
   const nextMsg: CommsMessage = {
     ...input,
+    channel: input.channel ?? 'CLASSIFIED',
     id: `comms-${state.seq}`,
     unread: true,
   };
@@ -76,8 +85,16 @@ export function markAllCommsRead(state: CommsFeedState): CommsFeedState {
   };
 }
 
-export function getTickerMessages(state: CommsFeedState, limit = 16): CommsMessage[] {
+export function getTickerMessages(state: CommsFeedState, limit = 20): CommsMessage[] {
   return state.messages.slice(0, limit);
+}
+
+export function filterCommsByChannel(
+  state: CommsFeedState,
+  filter: 'ALL' | CommsChannel
+): CommsMessage[] {
+  if (filter === 'ALL') return state.messages;
+  return state.messages.filter((m) => (m.channel ?? 'CLASSIFIED') === filter);
 }
 
 export function countUnreadByPriority(

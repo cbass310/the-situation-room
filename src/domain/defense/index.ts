@@ -13,3 +13,4 @@ export * from './liveOps';
 export * from './engine';
 export * from './dilemmas';
 export * from './profiles';
+export * from './mediaSpin';

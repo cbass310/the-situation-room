@@ -54,10 +54,12 @@ import {
   computeQuarterlyBudgetMultiplier,
   createInitialAdministration,
   evaluateOperationAuthorization,
+  getDepartmentBranding,
   getPotusRules,
   resolveMidtermElection,
   resolvePresidentialElection,
 } from './politics';
+import { pushThreeNetworkSpin } from './mediaSpin';
 import type {
   DefconLevel,
   DefenseGameState,
@@ -266,6 +268,15 @@ export function answerConfirmationQuestion(
     headline: vpTieBreakerUsed
       ? `SENATE CONFIRMS SECDEF 51-50 ON VP TIE-BREAK — BRUISING MANDATE ON CAPITOL HILL.`
       : `SENATE CONFIRMS ${state.secDefName.toUpperCase()} BY ${finalYesVotes}-${finalNoVotes} BIPARTISAN ROLL CALL.`,
+  });
+  nextComms = pushThreeNetworkSpin(nextComms, {
+    week: state.calendar.totalWeek,
+    stamp,
+    eventKind: 'HEARING',
+    subject: vpTieBreakerUsed
+      ? `${state.secDefName} confirmed 51-50 on VP tie-break`
+      : `${state.secDefName} confirmed ${finalYesVotes}-${finalNoVotes}`,
+    deptCode: getDepartmentBranding(nextAdmin).code,
   });
 
   return {
@@ -792,6 +803,17 @@ export function executeMilitaryOperation(
     source: branch.shortName,
     headline: `${proposal.title}: ${summaryLine}`,
   });
+  nextComms = pushThreeNetworkSpin(nextComms, {
+    week: state.calendar.totalWeek,
+    stamp,
+    eventKind: 'OPERATION',
+    subject: proposal.title,
+    regionName: state.regions[proposal.regionId].name,
+    branchShort: branch.shortName,
+    isAggressive: proposal.roe === 'AGGRESSIVE',
+    isSuccess,
+    deptCode: getDepartmentBranding(nextAdmin).code,
+  });
 
   const nextLegacy = clamp(
     state.legacyScore +
@@ -1142,13 +1164,26 @@ export function applyDilemmaDecision(
   }
 
   const stamp = formatCalendarStamp(state.calendar);
-  const nextComms = pushCommsMessage(state.comms, {
+  let nextComms = pushCommsMessage(state.comms, {
     week: state.calendar.totalWeek,
     stamp,
     priority: event.urgency === 'FLASHPOINT' ? 'FLASHPOINT' : 'PRIORITY',
     category: event.urgency === 'FLASHPOINT' ? 'FLASHPOINT' : 'POLITICS',
     source: event.speakerRole.toUpperCase(),
     headline: res.tickerMessage,
+  });
+  nextComms = pushThreeNetworkSpin(nextComms, {
+    week: state.calendar.totalWeek,
+    stamp,
+    eventKind:
+      event.id === 'exec_dow_rebrand'
+        ? 'REBRAND'
+        : event.urgency === 'FLASHPOINT'
+        ? 'FLASHPOINT'
+        : 'DILEMMA',
+    subject: event.title,
+    regionName: tokens.REGION ? String(tokens.REGION) : undefined,
+    deptCode: getDepartmentBranding(nextAdmin).code,
   });
 
   const nextState: DefenseGameState = {
@@ -1565,6 +1600,14 @@ export function advanceDefenseWeek(
         source: 'WAR POWERS ALERT',
         headline: `DAY ${nextDays} WAR POWERS VIOLATION: Unauthorized deployment triggers Congressional backlash & impeachment risk!`,
       });
+      nextComms = pushThreeNetworkSpin(nextComms, {
+        week: nextCal.totalWeek,
+        stamp,
+        eventKind: 'WAR_POWERS',
+        subject: nextWarPowers.operationTitle ?? 'theater deployment',
+        isViolation: true,
+        deptCode: getDepartmentBranding(nextAdmin).code,
+      });
     } else {
       nextWarPowers = {
         ...nextWarPowers,
@@ -1578,6 +1621,14 @@ export function advanceDefenseWeek(
           category: 'POLITICS',
           source: 'CAPITOL HILL',
           headline: `War Powers Clock at Day ${nextDays}/60 — secure AUMF or recall Tier 3 forces immediately.`,
+        });
+        nextComms = pushThreeNetworkSpin(nextComms, {
+          week: nextCal.totalWeek,
+          stamp,
+          eventKind: 'WAR_POWERS',
+          subject: `Day ${nextDays}/60 ${nextWarPowers.operationTitle ?? 'deployment'}`,
+          isViolation: false,
+          deptCode: getDepartmentBranding(nextAdmin).code,
         });
       }
     }
