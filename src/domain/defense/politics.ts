@@ -86,6 +86,7 @@ export function createInitialAdministration(
 
   return {
     potusArchetype,
+    potusOrdinal: 48,
     partyControl: potusArchetype === 'DISRUPTOR' ? 'DIVIDED_HOUSE' : 'UNIFIED',
     cabinetInstability: potusArchetype === 'DISRUPTOR' ? 28 : 12,
     impeachmentPressure: 8,
@@ -542,6 +543,7 @@ export function resolvePresidentialElection(state: DefenseGameState): {
   const retained = bipartisanHoldoverEligible;
 
   const nextAdmin = createInitialAdministration(newArchetype, rng.getState());
+  nextAdmin.potusOrdinal = (state.administration.potusOrdinal ?? 48) + 1;
   // Preserve elevated bipartisan Senate goodwill if retained as Robert Gates-style holdover
   if (retained) {
     nextAdmin.stakeholders.SENATE.approval = Math.max(70, senateApproval);
@@ -566,6 +568,57 @@ export function resolvePresidentialElection(state: DefenseGameState): {
       summary: retained
         ? `Despite a change of administrations (${POTUS_ARCHETYPE_RULES[newArchetype].label}), your Legacy (${state.legacyScore}%) and Senate standing (${senateApproval}%) secured a rare bipartisan holdover appointment into Term ${state.calendar.term + 1}.`
         : `${newPotusName} (${POTUS_ARCHETYPE_RULES[newArchetype].label}) enters the Oval Office and names a new Pentagon team. Your Legacy (${state.legacyScore}%) and Senate Approval (${senateApproval}%) fell short of the 70% bipartisan holdover threshold.`,
+    },
+  };
+}
+
+export const LOBBY_PC_COST = 10;
+
+/**
+ * Spends 10 Political Capital to conduct direct executive/congressional outreach
+ * with a stakeholder, lifting their approval (+10) and easing cabinet/impeachment heat slightly.
+ */
+export function lobbyStakeholder(
+  state: DefenseGameState,
+  stakeholderId: StakeholderId
+): { nextState: DefenseGameState; ok: boolean; message: string } {
+  if (state.politicalCapital < LOBBY_PC_COST) {
+    return {
+      nextState: state,
+      ok: false,
+      message: `Insufficient Political Capital (${LOBBY_PC_COST} PC required).`,
+    };
+  }
+  const target = state.administration.stakeholders[stakeholderId];
+  if (target.approval >= 98) {
+    return {
+      nextState: state,
+      ok: false,
+      message: `${target.name} is already firmly aligned (${target.approval}%).`,
+    };
+  }
+
+  let nextAdmin = adjustStakeholderApproval(state.administration, stakeholderId, 10);
+  if (stakeholderId === 'VP' || stakeholderId === 'POTUS') {
+    nextAdmin = {
+      ...nextAdmin,
+      cabinetInstability: clamp(nextAdmin.cabinetInstability - 4, 0, 100),
+    };
+  }
+  if (stakeholderId === 'HOUSE' || stakeholderId === 'SENATE') {
+    nextAdmin = {
+      ...nextAdmin,
+      impeachmentPressure: clamp(nextAdmin.impeachmentPressure - 5, 0, 100),
+    };
+  }
+
+  return {
+    ok: true,
+    message: `Private outreach to ${target.name} succeeded (+10% Approval, -${LOBBY_PC_COST} PC).`,
+    nextState: {
+      ...state,
+      politicalCapital: clamp(state.politicalCapital - LOBBY_PC_COST, 0, 100),
+      administration: nextAdmin,
     },
   };
 }

@@ -17,6 +17,8 @@ interface LeftIntelligencePanelProps {
   onChangeMode: (mode: 'DOSSIERS' | 'WASHINGTON') => void;
   hideToggle?: boolean;
   onTargetSyndicate: (syndicateId: SyndicateId, regionId: RegionId) => void;
+  onInspectSyndicate: (syndicateId: SyndicateId) => void;
+  onInspectStakeholder: (stakeholderId: StakeholderId) => void;
 }
 
 const STAKEHOLDER_ORDER: StakeholderId[] = ['POTUS', 'VP', 'SEC_STATE', 'HOUSE', 'SENATE'];
@@ -27,13 +29,15 @@ export function LeftIntelligencePanel({
   onChangeMode,
   hideToggle = false,
   onTargetSyndicate,
+  onInspectSyndicate,
+  onInspectStakeholder,
 }: LeftIntelligencePanelProps) {
   const potusRules = getPotusRules(state.administration.potusArchetype);
   const cycle = getCareerCycle(state);
   const impeachmentRisk = getImpeachmentRiskLevel(state);
 
   return (
-    <aside className="flex flex-col h-full min-h-0 bg-[#0D1017] border-r border-[#232B3A]">
+    <aside className="tactical-panel flex flex-col h-full min-h-0 bg-[#0D1017] border-r border-[#232B3A]">
       {!hideToggle && (
         <div className="shrink-0 grid grid-cols-2 border-b border-[#232B3A] bg-[#11151D]">
           <button
@@ -66,9 +70,9 @@ export function LeftIntelligencePanel({
       <div className="flex-1 overflow-y-auto p-3 space-y-3">
         {mode === 'DOSSIERS' ? (
           <>
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-1">
               <span className="font-mono text-[10px] tracking-widest uppercase text-slate-400">
-                HOSTILE SYNDICATES // FOG OF WAR
+                HOSTILE SYNDICATES
               </span>
               <span className="font-mono text-[10px] text-[#33FF66]">
                 {Object.values(state.syndicates).filter((s) => s.dismantled).length}/3 NEUTRALIZED
@@ -84,7 +88,8 @@ export function LeftIntelligencePanel({
               return (
                 <div
                   key={syn.id}
-                  className={`rounded border p-3 space-y-2.5 ${
+                  onClick={() => onInspectSyndicate(syn.id)}
+                  className={`dossier-card rounded border p-3 space-y-2.5 ${
                     syn.dismantled
                       ? 'border-[#33FF66]/35 bg-[#33FF66]/5'
                       : 'border-[#232B3A] bg-[#11151D]'
@@ -98,8 +103,8 @@ export function LeftIntelligencePanel({
                       accentHex={syn.dismantled ? '#33FF66' : '#FF3B30'}
                     />
                     <div className="min-w-0 flex-1">
-                      <div className="flex items-center justify-between gap-1">
-                        <h4 className="font-display text-sm font-bold uppercase tracking-wide text-slate-100 truncate">
+                      <div className="flex flex-wrap items-center justify-between gap-1">
+                        <h4 className="font-display text-sm font-bold uppercase tracking-wide text-slate-100 leading-tight">
                           {syn.name}
                         </h4>
                         {syn.dismantled ? (
@@ -108,7 +113,7 @@ export function LeftIntelligencePanel({
                           </span>
                         ) : (
                           <span
-                            className={`font-mono text-[10px] px-1.5 py-0.5 rounded flex items-center gap-1 font-bold ${
+                            className={`font-mono text-[10px] px-1.5 py-0.5 rounded flex items-center gap-1 font-bold shrink-0 ${
                               syn.plotTimerWeeks <= 2
                                 ? 'bg-[#FF3B30]/20 text-[#FF3B30]'
                                 : 'bg-[#FFB000]/15 text-[#FFB000]'
@@ -119,7 +124,7 @@ export function LeftIntelligencePanel({
                           </span>
                         )}
                       </div>
-                      <p className="text-[11px] text-slate-400 truncate">{syn.specialty}</p>
+                      <p className="text-[11px] text-slate-400 leading-snug mt-0.5">{syn.specialty}</p>
                     </div>
                   </div>
 
@@ -150,19 +155,19 @@ export function LeftIntelligencePanel({
                             ? 'border-[#33FF66]/35 bg-[#33FF66]/10 text-[#33FF66] line-through'
                             : node.unlocked
                             ? 'border-[#FFB000]/45 bg-[#FFB000]/10 text-[#FFB000]'
-                            : 'border-[#1f2735] bg-[#0A0C10] text-slate-600'
+                            : 'border-[#1f2735] bg-[#0A0C10] text-slate-500'
                         }`}
                       >
-                        <div className="flex items-center justify-between">
+                        <div className="flex items-center justify-between gap-1">
                           <span className="font-bold">{node.tier.replace('_', ' ')}</span>
                           {node.neutralized ? (
-                            <ShieldCheck className="w-3 h-3" />
+                            <ShieldCheck className="w-3 h-3 shrink-0" />
                           ) : !node.unlocked ? (
-                            <Lock className="w-2.5 h-2.5" />
+                            <Lock className="w-2.5 h-2.5 shrink-0" />
                           ) : null}
                         </div>
-                        <div className="truncate text-[9px] opacity-85">
-                          {node.unlocked ? node.codename : `LOCKED (${node.unlockIntelPct}%)`}
+                        <div className="text-[9px] opacity-85 leading-tight">
+                          {node.unlocked ? node.codename : `[REDACTED] ${node.unlockIntelPct}%`}
                         </div>
                       </div>
                     ))}
@@ -171,7 +176,10 @@ export function LeftIntelligencePanel({
                   {!syn.dismantled && (
                     <button
                       type="button"
-                      onClick={() => onTargetSyndicate(syn.id, syn.regionId)}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onTargetSyndicate(syn.id, syn.regionId);
+                      }}
                       className="w-full min-h-[36px] rounded border border-[#232B3A] hover:border-[#33FF66]/60 bg-[#151A24] hover:bg-[#33FF66]/10 text-slate-200 hover:text-[#33FF66] font-mono text-[11px] font-bold flex items-center justify-center gap-1.5 transition cursor-pointer"
                     >
                       <Target className="w-3.5 h-3.5" />
@@ -193,8 +201,8 @@ export function LeftIntelligencePanel({
                   key={fp.id}
                   className="rounded border border-[#232B3A] bg-[#11151D] px-2.5 py-2 space-y-1"
                 >
-                  <div className="flex items-center justify-between font-mono text-[10px]">
-                    <span className="text-slate-200 font-semibold truncate">{fp.name}</span>
+                  <div className="flex flex-wrap items-center justify-between gap-1 font-mono text-[10px]">
+                    <span className="text-slate-200 font-semibold leading-tight">{fp.name}</span>
                     <span
                       className={
                         fp.resolved
@@ -227,7 +235,7 @@ export function LeftIntelligencePanel({
           <>
             {/* POTUS Archetype Rule Box */}
             <div className="rounded border border-[#FFB000]/40 bg-[#FFB000]/5 p-3 space-y-1.5">
-              <div className="flex items-center justify-between font-mono text-[10px]">
+              <div className="flex flex-wrap items-center justify-between gap-1 font-mono text-[10px]">
                 <span className="text-[#FFB000] font-bold tracking-wider uppercase">
                   ADMINISTRATION DOCTRINE
                 </span>
@@ -283,7 +291,7 @@ export function LeftIntelligencePanel({
               </div>
             </div>
 
-            {/* 5 Washington Stakeholders */}
+            {/* 5 Clickable Washington Stakeholders — no clipped names! */}
             <div className="space-y-2.5">
               {STAKEHOLDER_ORDER.map((id) => {
                 const st = state.administration.stakeholders[id];
@@ -298,20 +306,22 @@ export function LeftIntelligencePanel({
                 return (
                   <div
                     key={id}
-                    className="rounded border border-[#232B3A] bg-[#11151D] p-2.5 space-y-2"
+                    onClick={() => onInspectStakeholder(id)}
+                    className="dossier-card rounded border border-[#232B3A] bg-[#11151D] p-2.5 space-y-2"
+                    title="Click to inspect Executive / Congressional Dossier"
                   >
                     <div className="flex items-start gap-2.5">
                       <NoirPortrait dossier={dossier} fallbackName={st.name} size="sm" />
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center justify-between gap-1">
-                          <span className="font-mono text-xs font-bold text-slate-100 truncate">
+                      <div className="min-w-0 flex-1 space-y-0.5">
+                        <div className="flex items-start justify-between gap-2">
+                          <span className="font-mono text-[11px] font-bold text-slate-100 leading-tight break-words">
                             {st.name}
                           </span>
-                          <span className="font-mono text-xs font-bold text-slate-200">
+                          <span className="font-mono text-xs font-bold text-slate-100 shrink-0 px-1.5 py-0.5 rounded bg-[#0A0C10] border border-[#232B3A]">
                             {st.approval}%
                           </span>
                         </div>
-                        <div className="font-mono text-[10px] text-[#FFB000] truncate">
+                        <div className="font-mono text-[10px] text-[#FFB000] leading-snug">
                           {st.title} · {st.ideology}
                         </div>
                       </div>

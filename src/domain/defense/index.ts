@@ -12,3 +12,4 @@ export * from './warPowers';
 export * from './liveOps';
 export * from './engine';
 export * from './dilemmas';
+export * from './profiles';

@@ -38,6 +38,83 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Razor-sharp neon primary command button: guaranteed obsidian text & icons */
+.btn-neon-primary {
+  background-color: #33FF66;
+  color: #0A0C10 !important;
+  font-weight: 800;
+  box-shadow: 0 0 18px rgba(51, 255, 102, 0.25);
+}
+.btn-neon-primary:hover {
+  background-color: #52ff7d;
+  color: #0A0C10 !important;
+}
+.btn-neon-primary svg {
+  color: #0A0C10 !important;
+  stroke: #0A0C10 !important;
+}
+
+/* Subtle tactical corner brackets on major Command Deck panels */
+.tactical-panel {
+  position: relative;
+}
+.tactical-panel::before,
+.tactical-panel::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  z-index: 20;
+  border-color: rgba(51, 255, 102, 0.42);
+  border-style: solid;
+}
+.tactical-panel::before {
+  top: 4px;
+  left: 4px;
+  border-width: 1.5px 0 0 1.5px;
+}
+.tactical-panel::after {
+  bottom: 4px;
+  right: 4px;
+  border-width: 0 1.5px 1.5px 0;
+}
+
+/* Ambient pulsing crimson glow for DEFCON 2-1 */
+@keyframes defconCrimsonPulse {
+  0%, 100% {
+    box-shadow: inset 0 -1px 0 rgba(255, 59, 48, 0.65), 0 2px 18px rgba(255, 59, 48, 0.16);
+  }
+  50% {
+    box-shadow: inset 0 -1px 0 rgba(255, 59, 48, 0.95), 0 2px 26px rgba(255, 59, 48, 0.34);
+  }
+}
+
+.defcon-header-nominal {
+  border-bottom-color: rgba(51, 255, 102, 0.28);
+  box-shadow: inset 0 -1px 0 rgba(56, 189, 248, 0.14), 0 2px 16px rgba(51, 255, 102, 0.06);
+}
+
+.defcon-header-amber {
+  border-bottom-color: rgba(255, 176, 0, 0.55);
+  box-shadow: inset 0 -1px 0 rgba(255, 176, 0, 0.45), 0 2px 20px rgba(255, 176, 0, 0.14);
+}
+
+.defcon-header-crimson {
+  border-bottom-color: rgba(255, 59, 48, 0.85);
+  animation: defconCrimsonPulse 2.2s ease-in-out infinite;
+}
+
+/* Interactive clickable card glow */
+.dossier-card {
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+}
+.dossier-card:hover {
+  border-color: rgba(51, 255, 102, 0.55);
+  box-shadow: 0 0 14px rgba(51, 255, 102, 0.08);
+}
+
 /* Classified CRT scanline subtle overlay */
 .scanline-bg {
   background-image: linear-gradient(

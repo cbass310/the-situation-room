@@ -21,6 +21,7 @@ import {
   executeMilitaryOperation,
   finalizeLegacyReport,
   lobbyCongressForAumf,
+  lobbyStakeholder,
   redeployBranch,
   resolveConstitutionalEndgame,
   upgradeBranchTech,
@@ -30,6 +31,7 @@ import {
   type OperationTypeId,
   type PotusArchetypeId,
   type RegionId,
+  type StakeholderId,
   type SyndicateId,
 } from './domain/defense';
 import { TopTelemetryBar } from './ui/TopTelemetryBar';
@@ -50,6 +52,10 @@ import {
   OperationPitchModal,
   SaveLoadModal,
 } from './ui/CommandModals';
+import {
+  DossierInspectorModal,
+  type InspectorTarget,
+} from './ui/DossierInspectorModal';
 
 type MobileTab = 'MAP' | 'DOSSIERS' | 'BRANCHES' | 'WASHINGTON';
 
@@ -82,6 +88,7 @@ export default function App() {
   const [leftPanelMode, setLeftPanelMode] = useState<'DOSSIERS' | 'WASHINGTON'>('DOSSIERS');
   const [mobileTab, setMobileTab] = useState<MobileTab>('MAP');
 
+  const [inspectorTarget, setInspectorTarget] = useState<InspectorTarget | null>(null);
   const [pitchModal, setPitchModal] = useState<{
     open: boolean;
     regionId: RegionId;
@@ -178,7 +185,9 @@ export default function App() {
     const res = upgradeBranchTech(state, branchId);
     if (res.ok) {
       setState(res.nextState);
-      setToastBanner(`${state.branches[branchId].shortName} modernized to Tech Level ${res.nextState.branches[branchId].techLevel}.`);
+      setToastBanner(
+        `${state.branches[branchId].shortName} modernized to Tech Level ${res.nextState.branches[branchId].techLevel}.`
+      );
     } else if (res.reason) {
       setToastBanner(res.reason);
     }
@@ -186,6 +195,14 @@ export default function App() {
 
   const handleRedeployBranch = (branchId: MilitaryBranchId, regionId: RegionId | null) => {
     setState((prev) => redeployBranch(prev, branchId, regionId));
+  };
+
+  const handleLobbyStakeholder = (stakeholderId: StakeholderId) => {
+    const res = lobbyStakeholder(state, stakeholderId);
+    if (res.ok) {
+      setState(res.nextState);
+    }
+    setToastBanner(res.message);
   };
 
   const handleOpenProposeOp = (branchId?: MilitaryBranchId) => {
@@ -209,7 +226,8 @@ export default function App() {
       open: true,
       regionId,
       syndicateId,
-      opType: state.syndicates[syndicateId].intelPct < 50 ? 'SPACE_RECON' : 'PRECISION_AIRSTRIKE',
+      opType:
+        state.syndicates[syndicateId].intelPct < 50 ? 'SPACE_RECON' : 'PRECISION_AIRSTRIKE',
     });
   };
 
@@ -224,15 +242,7 @@ export default function App() {
     }
   };
 
-  const handleWarPowersAction = () => {
-    if (!state.warPowers.active || state.warPowers.aumfApproved) {
-      setToastBanner(
-        state.warPowers.aumfApproved
-          ? 'Congressional AUMF is active for sustained theater operations.'
-          : '60-Day War Powers Clock is currently clear.'
-      );
-      return;
-    }
+  const handleLobbyAumf = () => {
     const res = lobbyCongressForAumf(state);
     setState(res.nextState);
     setToastBanner(res.message);
@@ -291,17 +301,17 @@ export default function App() {
 
   return (
     <div className="h-dvh w-full flex flex-col overflow-hidden bg-[#0A0C10] text-slate-100">
-      {/* ZONE 1: TOP TELEMETRY BAR */}
+      {/* ZONE 1: TOP TELEMETRY BAR (Dynamic DEFCON glow + clickable pills) */}
       <TopTelemetryBar
         state={state}
         onAdvanceWeek={handleAdvanceWeek}
         onOpenSaveModal={() => setShowSaveModal(true)}
-        onOpenWarPowersAction={handleWarPowersAction}
+        onInspectSystemPill={(id) => setInspectorTarget({ kind: 'SYSTEM', id })}
         onRetire={() => setState((prev) => finalizeLegacyReport(prev, 'HONORABLE_RETIREMENT'))}
         saveStatusText={toastBanner}
       />
 
-      {/* Transient Receipt / Status Banner on smaller viewports */}
+      {/* Transient Receipt / Status Banner */}
       {(toastBanner || state.lastDilemmaReceipt) && (
         <div className="shrink-0 px-3 py-1.5 border-b border-[#232B3A] bg-[#11151D] flex items-center justify-between gap-2 font-mono text-[11px]">
           <span className="text-[#33FF66] truncate">
@@ -329,6 +339,8 @@ export default function App() {
             mode={leftPanelMode}
             onChangeMode={setLeftPanelMode}
             onTargetSyndicate={handleTargetSyndicate}
+            onInspectSyndicate={(id) => setInspectorTarget({ kind: 'SYNDICATE', id })}
+            onInspectStakeholder={(id) => setInspectorTarget({ kind: 'STAKEHOLDER', id })}
           />
         </div>
 
@@ -337,6 +349,7 @@ export default function App() {
             state={state}
             selectedRegionId={selectedRegionId}
             onSelectRegion={setSelectedRegionId}
+            onInspectRegion={(id) => setInspectorTarget({ kind: 'THEATER', id })}
             onProposeOpForRegion={(regId) => {
               setSelectedRegionId(regId);
               setPitchModal({ open: true, regionId: regId, opType: 'SPACE_RECON' });
@@ -351,6 +364,7 @@ export default function App() {
             onUpgradeBranch={handleUpgradeBranch}
             onRedeployBranch={handleRedeployBranch}
             onOpenProposeOp={handleOpenProposeOp}
+            onInspectBranch={(id) => setInspectorTarget({ kind: 'BRANCH', id })}
           />
         </div>
       </main>
@@ -362,6 +376,7 @@ export default function App() {
             state={state}
             selectedRegionId={selectedRegionId}
             onSelectRegion={setSelectedRegionId}
+            onInspectRegion={(id) => setInspectorTarget({ kind: 'THEATER', id })}
             onProposeOpForRegion={(regId) => {
               setSelectedRegionId(regId);
               setPitchModal({ open: true, regionId: regId, opType: 'SPACE_RECON' });
@@ -375,6 +390,8 @@ export default function App() {
             onChangeMode={setLeftPanelMode}
             hideToggle
             onTargetSyndicate={handleTargetSyndicate}
+            onInspectSyndicate={(id) => setInspectorTarget({ kind: 'SYNDICATE', id })}
+            onInspectStakeholder={(id) => setInspectorTarget({ kind: 'STAKEHOLDER', id })}
           />
         )}
         {mobileTab === 'BRANCHES' && (
@@ -384,6 +401,7 @@ export default function App() {
             onUpgradeBranch={handleUpgradeBranch}
             onRedeployBranch={handleRedeployBranch}
             onOpenProposeOp={handleOpenProposeOp}
+            onInspectBranch={(id) => setInspectorTarget({ kind: 'BRANCH', id })}
           />
         )}
         {mobileTab === 'WASHINGTON' && (
@@ -393,6 +411,8 @@ export default function App() {
             onChangeMode={setLeftPanelMode}
             hideToggle
             onTargetSyndicate={handleTargetSyndicate}
+            onInspectSyndicate={(id) => setInspectorTarget({ kind: 'SYNDICATE', id })}
+            onInspectStakeholder={(id) => setInspectorTarget({ kind: 'STAKEHOLDER', id })}
           />
         )}
       </main>
@@ -428,6 +448,23 @@ export default function App() {
           );
         })}
       </nav>
+
+      {/* UNIVERSAL CLICKABLE CLASSIFIED DOSSIER INSPECTOR MODAL */}
+      {inspectorTarget && (
+        <DossierInspectorModal
+          state={state}
+          target={inspectorTarget}
+          onClose={() => setInspectorTarget(null)}
+          onLobbyStakeholder={handleLobbyStakeholder}
+          onUpgradeBranch={handleUpgradeBranch}
+          onTaskSyndicate={handleTargetSyndicate}
+          onTargetTheater={(regId) => {
+            setSelectedRegionId(regId);
+            setPitchModal({ open: true, regionId: regId, opType: 'SPACE_RECON' });
+          }}
+          onLobbyAumf={handleLobbyAumf}
+        />
+      )}
 
       {/* COMMAND MODALS */}
       {pitchModal.open && (

@@ -138,6 +138,8 @@ export interface PotusRuleModifiers {
 
 export interface AdministrationMatrix {
   potusArchetype: PotusArchetypeId;
+  /** Ordinal number of the sitting President (starts at 48, increments on new President election). */
+  potusOrdinal?: number;
   partyControl: 'UNIFIED' | 'DIVIDED_HOUSE' | 'DIVIDED_CONGRESS';
   stakeholders: Record<StakeholderId, StakeholderState>;
   /** 0-100 instability / constitutional stress meter tracking 25th Amendment risk. */

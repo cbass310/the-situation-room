@@ -489,7 +489,7 @@ export function LiveOpsModal({ record, onClose }: LiveOpsModalProps) {
           <button
             type="button"
             onClick={onClose}
-            className="w-full min-h-[44px] rounded bg-[#33FF66] hover:bg-[#4dff79] text-[#0A0C10] font-mono text-xs font-extrabold uppercase tracking-wider cursor-pointer"
+            className="w-full min-h-[44px] rounded btn-neon-primary font-mono text-xs font-extrabold uppercase tracking-wider cursor-pointer"
           >
             [ ACKNOWLEDGE AFTER-ACTION REPORT ]
           </button>

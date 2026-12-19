@@ -1,59 +1,67 @@
 import { useEffect, useRef } from 'react';
-import { Crosshair, Radar, Ship, Satellite } from 'lucide-react';
+import { Crosshair, FileText, Radar, Satellite, Ship } from 'lucide-react';
 import type { DefenseGameState, RegionId } from '../domain/defense';
+import worldMapVectors from './worldMapVectors.json';
 
 interface GlobalThreatMapCanvasProps {
   state: DefenseGameState;
   selectedRegionId: RegionId;
   onSelectRegion: (regionId: RegionId) => void;
+  onInspectRegion: (regionId: RegionId) => void;
   onProposeOpForRegion: (regionId: RegionId) => void;
 }
 
-// Simplified stylized vector world landmass polygons in normalized [0..1, 0..1] map coordinates
-const CONTINENT_POLYGONS: Array<Array<[number, number]>> = [
-  // North America
-  [
-    [0.08, 0.2], [0.16, 0.16], [0.27, 0.18], [0.33, 0.26], [0.29, 0.36],
-    [0.24, 0.44], [0.26, 0.5], [0.21, 0.49], [0.16, 0.41], [0.12, 0.31],
-  ],
-  // South America
-  [
-    [0.27, 0.53], [0.34, 0.55], [0.39, 0.64], [0.35, 0.78], [0.3, 0.87],
-    [0.27, 0.76], [0.25, 0.62],
-  ],
-  // Europe
-  [
-    [0.46, 0.2], [0.55, 0.17], [0.61, 0.22], [0.59, 0.33], [0.52, 0.36],
-    [0.46, 0.33], [0.45, 0.26],
-  ],
-  // Africa
-  [
-    [0.46, 0.39], [0.56, 0.4], [0.61, 0.51], [0.58, 0.67], [0.53, 0.78],
-    [0.48, 0.67], [0.44, 0.51],
-  ],
-  // Middle East + Eurasia + East Asia
-  [
-    [0.6, 0.21], [0.76, 0.19], [0.89, 0.24], [0.87, 0.38], [0.82, 0.47],
-    [0.74, 0.53], [0.68, 0.48], [0.62, 0.5], [0.58, 0.42], [0.6, 0.32],
-  ],
-  // Japan / First Island Chain accent
-  [
-    [0.86, 0.35], [0.89, 0.37], [0.87, 0.42], [0.84, 0.41],
-  ],
-  // Australia
-  [
-    [0.78, 0.67], [0.88, 0.68], [0.89, 0.79], [0.81, 0.81], [0.76, 0.75],
-  ],
-];
+type LonLat = [number, number];
+
+const LAND_POLYGONS = (worldMapVectors as { land: LonLat[][]; borders: LonLat[][] }).land;
+const BORDER_LINES = (worldMapVectors as { land: LonLat[][]; borders: LonLat[][] }).borders;
+
+const PENTAGON_COORDS: LonLat = [-77.0, 38.9];
+
+const THEATER_COORDS: Record<RegionId, LonLat> = {
+  RED_SEA: [42.0, 14.8],
+  EASTERN_EUROPE: [29.0, 47.6],
+  LEVANT: [36.0, 33.8],
+  PERSIAN_GULF: [54.6, 26.2],
+  INDO_PACIFIC: [120.8, 23.4],
+  KOREAN_PENINSULA: [127.6, 37.6],
+  WESTERN_HEMISPHERE: [-63.5, 11.4],
+};
+
+// Map projection bounds (Natural Earth equirectangular cropped neatly to inhabited world)
+const LON_MIN = -170;
+const LON_MAX = 180;
+const LAT_MIN = -56;
+const LAT_MAX = 78;
+
+function projectLonLat(lon: number, lat: number, width: number, height: number): [number, number] {
+  const padX = 8;
+  const padY = 12;
+  const usableW = Math.max(10, width - padX * 2);
+  const usableH = Math.max(10, height - padY * 2);
+  const x = padX + ((lon - LON_MIN) / (LON_MAX - LON_MIN)) * usableW;
+  const y = padY + ((LAT_MAX - lat) / (LAT_MAX - LAT_MIN)) * usableH;
+  return [x, y];
+}
 
 export function GlobalThreatMapCanvas({
   state,
   selectedRegionId,
   onSelectRegion,
+  onInspectRegion,
   onProposeOpForRegion,
 }: GlobalThreatMapCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const labelOffsets: Partial<Record<RegionId, [number, number]>> = {
+    EASTERN_EUROPE: [0, -14],
+    LEVANT: [-46, 4],
+    PERSIAN_GULF: [10, 4],
+    RED_SEA: [-42, 22],
+    KOREAN_PENINSULA: [8, -10],
+    INDO_PACIFIC: [8, 16],
+    WESTERN_HEMISPHERE: [-22, 20],
+  };
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -61,7 +69,7 @@ export function GlobalThreatMapCanvas({
     if (!canvas || !container) return;
 
     let animFrame = 0;
-    let startTime = performance.now();
+    const startTime = performance.now();
 
     const render = (now: number) => {
       const rect = container.getBoundingClientRect();
@@ -81,112 +89,198 @@ export function GlobalThreatMapCanvas({
 
       const elapsedSec = (now - startTime) / 1000;
 
-      // 1. Obsidian Command Background
-      ctx.fillStyle = '#090C11';
+      // 1. Deep Obsidian Ocean Background
+      ctx.fillStyle = '#070A0F';
       ctx.fillRect(0, 0, width, height);
 
-      // Subtle tactical vignette
-      const grad = ctx.createRadialGradient(
-        width * 0.52,
-        height * 0.48,
-        20,
-        width * 0.52,
-        height * 0.48,
-        Math.max(width, height) * 0.7
+      // Atmospheric center glow keyed lightly to DEFCON level
+      const glowColor =
+        state.defcon <= 2
+          ? 'rgba(255, 59, 48, 0.08)'
+          : state.defcon === 3
+          ? 'rgba(255, 176, 0, 0.07)'
+          : 'rgba(51, 255, 102, 0.055)';
+      const bgGrad = ctx.createRadialGradient(
+        width * 0.54,
+        height * 0.45,
+        24,
+        width * 0.54,
+        height * 0.45,
+        Math.max(width, height) * 0.68
       );
-      grad.addColorStop(0, 'rgba(51, 255, 102, 0.05)');
-      grad.addColorStop(1, 'rgba(5, 7, 10, 0.6)');
-      ctx.fillStyle = grad;
+      bgGrad.addColorStop(0, glowColor);
+      bgGrad.addColorStop(1, 'rgba(5, 7, 10, 0.72)');
+      ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, width, height);
 
-      // 2. Tactical Lat/Lon Graticule
-      ctx.strokeStyle = 'rgba(51, 255, 102, 0.08)';
-      ctx.lineWidth = 1;
-      for (let i = 1; i < 12; i++) {
-        const x = (width / 12) * i;
+      // 2. Subtle Latitude / Longitude Graticule Lines
+      ctx.strokeStyle = 'rgba(51, 255, 102, 0.065)';
+      ctx.lineWidth = 0.75;
+      for (let lon = -150; lon <= 180; lon += 30) {
+        const [gx] = projectLonLat(lon, 0, width, height);
         ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, height);
+        ctx.moveTo(gx, 0);
+        ctx.lineTo(gx, height);
         ctx.stroke();
       }
-      for (let j = 1; j < 6; j++) {
-        const y = (height / 6) * j;
+      for (let lat = -45; lat <= 75; lat += 15) {
+        const [, gy] = projectLonLat(0, lat, width, height);
         ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(width, y);
+        ctx.moveTo(0, gy);
+        ctx.lineTo(width, gy);
         ctx.stroke();
       }
+      // Subtle Equator highlight
+      const [, eqY] = projectLonLat(0, 0, width, height);
+      ctx.strokeStyle = 'rgba(51, 255, 102, 0.14)';
+      ctx.setLineDash([4, 6]);
+      ctx.beginPath();
+      ctx.moveTo(0, eqY);
+      ctx.lineTo(width, eqY);
+      ctx.stroke();
+      ctx.setLineDash([]);
 
-      // 3. Vector Continents
-      ctx.fillStyle = '#131924';
-      ctx.strokeStyle = 'rgba(51, 255, 102, 0.26)';
-      ctx.lineWidth = 1.25;
-      for (const poly of CONTINENT_POLYGONS) {
+      // 3. Real Natural Earth 110m Vector Coastlines (#111827 fill + crisp #33FF66 outline)
+      ctx.fillStyle = '#111827';
+      ctx.strokeStyle = 'rgba(51, 255, 102, 0.48)';
+      ctx.lineWidth = 0.95;
+      for (const ring of LAND_POLYGONS) {
         ctx.beginPath();
-        poly.forEach(([nx, ny], idx) => {
-          const px = nx * width;
-          const py = ny * height;
-          if (idx === 0) ctx.moveTo(px, py);
+        for (let i = 0; i < ring.length; i++) {
+          const [px, py] = projectLonLat(ring[i][0], ring[i][1], width, height);
+          if (i === 0) ctx.moveTo(px, py);
           else ctx.lineTo(px, py);
-        });
+        }
         ctx.closePath();
         ctx.fill();
         ctx.stroke();
       }
 
-      // 4. Pentagon CONUS Origin Marker
-      const pentagonX = 0.25 * width;
-      const pentagonY = 0.36 * height;
-      ctx.fillStyle = '#33FF66';
-      ctx.beginPath();
-      ctx.arc(pentagonX, pentagonY, 3.5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.font = '600 9px "JetBrains Mono", monospace';
-      ctx.fillStyle = 'rgba(51,255,102,0.8)';
-      ctx.fillText('PENTAGON', pentagonX - 24, pentagonY - 8);
+      // 4. Subtle internal country borders
+      ctx.strokeStyle = 'rgba(51, 255, 102, 0.13)';
+      ctx.lineWidth = 0.5;
+      for (const line of BORDER_LINES) {
+        ctx.beginPath();
+        for (let i = 0; i < line.length; i++) {
+          const [px, py] = projectLonLat(line[i][0], line[i][1], width, height);
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      }
 
-      // 5. Space Force Orbital Recon Cone
+      // 5. Subtle rotating tactical radar sweep line centered on map hemisphere
+      const radarX = width * 0.52;
+      const radarY = height * 0.46;
+      const radarR = Math.max(width, height) * 0.65;
+      const sweepAngle = (elapsedSec * 0.32) % (Math.PI * 2);
+
+      ctx.save();
+      ctx.translate(radarX, radarY);
+      const sweepGrad = ctx.createRadialGradient(0, 0, 10, 0, 0, radarR);
+      sweepGrad.addColorStop(0, 'rgba(51, 255, 102, 0.08)');
+      sweepGrad.addColorStop(1, 'rgba(51, 255, 102, 0.0)');
+      ctx.fillStyle = sweepGrad;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.arc(0, 0, radarR, sweepAngle - 0.28, sweepAngle);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.strokeStyle = 'rgba(51, 255, 102, 0.22)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(Math.cos(sweepAngle) * radarR, Math.sin(sweepAngle) * radarR);
+      ctx.stroke();
+      ctx.restore();
+
+      // 6. Pentagon Origin Marker
+      const [pentagonX, pentagonY] = projectLonLat(
+        PENTAGON_COORDS[0],
+        PENTAGON_COORDS[1],
+        width,
+        height
+      );
+
+      // 7. Curved dashed deployment arcs from PENTAGON to every forward-deployed branch/CSG
+      const deployedRegions = new Set<RegionId>();
+      Object.values(state.branches).forEach((b) => {
+        if (b.deployedRegionId) deployedRegions.add(b.deployedRegionId);
+      });
+      Object.values(state.regions).forEach((r) => {
+        if (r.carrierStationed) deployedRegions.add(r.id);
+      });
+
+      deployedRegions.forEach((regId) => {
+        const [tx, ty] = projectLonLat(THEATER_COORDS[regId][0], THEATER_COORDS[regId][1], width, height);
+        const cx = (pentagonX + tx) / 2;
+        const dist = Math.hypot(tx - pentagonX, ty - pentagonY);
+        const cy = Math.min(pentagonY, ty) - Math.min(110, dist * 0.28);
+
+        ctx.save();
+        ctx.strokeStyle =
+          state.regions[regId].carrierStationed
+            ? 'rgba(56, 189, 248, 0.48)'
+            : 'rgba(51, 255, 102, 0.36)';
+        ctx.lineWidth = 1.15;
+        ctx.setLineDash([4, 5]);
+        ctx.lineDashOffset = -(elapsedSec * 14);
+        ctx.beginPath();
+        ctx.moveTo(pentagonX, pentagonY);
+        ctx.quadraticCurveTo(cx, cy, tx, ty);
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      // Space Force Orbital Recon Cone over deployed region
       const sfRegionId = state.branches.SPACE_FORCE.deployedRegionId;
       if (sfRegionId) {
-        const sfReg = state.regions[sfRegionId];
-        const rx = sfReg.mapX * width;
-        const ry = sfReg.mapY * height;
-        const sweepAngle = (elapsedSec * 0.9) % (Math.PI * 2);
-        const coneRadius = Math.min(width, height) * 0.14;
+        const [rx, ry] = projectLonLat(
+          THEATER_COORDS[sfRegionId][0],
+          THEATER_COORDS[sfRegionId][1],
+          width,
+          height
+        );
+        const coneAngle = (elapsedSec * 1.1) % (Math.PI * 2);
+        const coneRadius = Math.min(width, height) * 0.11;
 
         ctx.save();
         ctx.translate(rx, ry);
-        // Outer recon ring
-        ctx.strokeStyle = 'rgba(51, 255, 102, 0.38)';
-        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = 'rgba(51, 255, 102, 0.42)';
+        ctx.setLineDash([3, 3]);
+        ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.arc(0, 0, coneRadius, 0, Math.PI * 2);
         ctx.stroke();
         ctx.setLineDash([]);
 
-        // Rotating recon cone
-        ctx.fillStyle = 'rgba(51, 255, 102, 0.14)';
+        ctx.fillStyle = 'rgba(51, 255, 102, 0.13)';
         ctx.beginPath();
         ctx.moveTo(0, 0);
-        ctx.arc(0, 0, coneRadius, sweepAngle, sweepAngle + Math.PI * 0.42);
+        ctx.arc(0, 0, coneRadius, coneAngle, coneAngle + Math.PI * 0.4);
         ctx.closePath();
         ctx.fill();
         ctx.restore();
       }
 
-      // 6. Live Operation Trajectory Arc (if an op was executed this week)
+      // Live Operation Active Trajectory Arc
       if (state.activeLiveOp) {
-        const targetReg = state.regions[state.activeLiveOp.proposal.regionId];
-        const tx = targetReg.mapX * width;
-        const ty = targetReg.mapY * height;
+        const opRegId = state.activeLiveOp.proposal.regionId;
+        const [tx, ty] = projectLonLat(
+          THEATER_COORDS[opRegId][0],
+          THEATER_COORDS[opRegId][1],
+          width,
+          height
+        );
         const cx = (pentagonX + tx) / 2;
-        const cy = Math.min(pentagonY, ty) - height * 0.18;
-
+        const cy = Math.min(pentagonY, ty) - height * 0.16;
         const isSuccess =
           state.activeLiveOp.simulation.outcome === 'DECISIVE_VICTORY' ||
           state.activeLiveOp.simulation.outcome === 'MISSION_SUCCESS' ||
           state.activeLiveOp.simulation.outcome === 'PYRRHIC_SUCCESS';
 
+        ctx.save();
         ctx.strokeStyle = isSuccess ? '#33FF66' : '#FF3B30';
         ctx.lineWidth = 2;
         ctx.setLineDash([6, 4]);
@@ -194,80 +288,123 @@ export function GlobalThreatMapCanvas({
         ctx.moveTo(pentagonX, pentagonY);
         ctx.quadraticCurveTo(cx, cy, tx, ty);
         ctx.stroke();
-        ctx.setLineDash([]);
+        ctx.restore();
 
-        // Moving telemetry ping along quadratic curve
-        const t = (elapsedSec * 0.45) % 1;
+        const t = (elapsedSec * 0.5) % 1;
         const mt = 1 - t;
         const px = mt * mt * pentagonX + 2 * mt * t * cx + t * t * tx;
         const py = mt * mt * pentagonY + 2 * mt * t * cy + t * t * ty;
         ctx.fillStyle = isSuccess ? '#33FF66' : '#FFB000';
         ctx.beginPath();
-        ctx.arc(px, py, 4, 0, Math.PI * 2);
+        ctx.arc(px, py, 3.8, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // 7. Regional Hotspots, Navy Carrier Icons, & Deployed Branch Badges
+      // Render Pentagon Marker above arcs
+      ctx.fillStyle = '#0A0C10';
+      ctx.strokeStyle = '#33FF66';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(pentagonX, pentagonY, 5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#33FF66';
+      ctx.beginPath();
+      ctx.arc(pentagonX, pentagonY, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.font = '700 8.5px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#33FF66';
+      ctx.fillText('PENTAGON', pentagonX - 24, pentagonY - 9);
+
+      // 8. Regional Hotspots with pulsing concentric rings & Navy CSG badges
       const regions = Object.values(state.regions);
       for (const reg of regions) {
-        const x = reg.mapX * width;
-        const y = reg.mapY * height;
+        const [x, y] = projectLonLat(
+          THEATER_COORDS[reg.id][0],
+          THEATER_COORDS[reg.id][1],
+          width,
+          height
+        );
         const isSelected = reg.id === selectedRegionId;
         const isHighThreat = reg.threatLevel >= 65;
         const isMedThreat = reg.threatLevel >= 45;
+        const rgb = isHighThreat
+          ? '255, 59, 48'
+          : isMedThreat
+          ? '255, 176, 0'
+          : '51, 255, 102';
         const dotColor = isHighThreat
           ? '#FF3B30'
           : isMedThreat
           ? '#FFB000'
           : '#33FF66';
 
-        // Pulsing threat ring
-        const pulse = (Math.sin(elapsedSec * 3 + x) + 1) / 2;
-        ctx.strokeStyle = isSelected
-          ? '#33FF66'
-          : isHighThreat
-          ? `rgba(255, 59, 48, ${0.25 + pulse * 0.45})`
-          : `rgba(255, 176, 0, ${0.2 + pulse * 0.35})`;
-        ctx.lineWidth = isSelected ? 2 : 1.25;
+        // Dual concentric pulsing rings on active hotspots
+        const phase1 = (elapsedSec * 0.75 + x * 0.01) % 1;
+        const phase2 = (elapsedSec * 0.75 + x * 0.01 + 0.5) % 1;
+
+        ctx.strokeStyle = `rgba(${rgb}, ${(1 - phase1) * 0.55})`;
+        ctx.lineWidth = isSelected ? 1.8 : 1.1;
         ctx.beginPath();
-        ctx.arc(x, y, (isSelected ? 15 : 10) + pulse * 5, 0, Math.PI * 2);
+        ctx.arc(x, y, 6 + phase1 * 18, 0, Math.PI * 2);
         ctx.stroke();
 
-        // Core hotspot dot
+        ctx.strokeStyle = `rgba(${rgb}, ${(1 - phase2) * 0.45})`;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(x, y, 6 + phase2 * 18, 0, Math.PI * 2);
+        ctx.stroke();
+
+        if (isSelected) {
+          ctx.strokeStyle = '#33FF66';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.arc(x, y, 10, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // Hotspot Core Dot
         ctx.fillStyle = dotColor;
         ctx.beginPath();
-        ctx.arc(x, y, isSelected ? 6 : 4.5, 0, Math.PI * 2);
+        ctx.arc(x, y, isSelected ? 4.8 : 3.8, 0, Math.PI * 2);
         ctx.fill();
 
-        // Navy Carrier Strike Group chevron
+        // Navy CSG Chevron
         if (reg.carrierStationed) {
           ctx.fillStyle = '#38BDF8';
           ctx.beginPath();
-          ctx.moveTo(x + 11, y - 4);
-          ctx.lineTo(x + 19, y - 4);
-          ctx.lineTo(x + 22, y);
-          ctx.lineTo(x + 11, y);
+          ctx.moveTo(x + 9, y - 3);
+          ctx.lineTo(x + 17, y - 3);
+          ctx.lineTo(x + 20, y);
+          ctx.lineTo(x + 9, y);
           ctx.closePath();
           ctx.fill();
-          ctx.font = '700 8px "JetBrains Mono", monospace';
+          ctx.font = '700 7.5px "JetBrains Mono", monospace';
           ctx.fillStyle = '#38BDF8';
-          ctx.fillText('CSG', x + 10, y - 7);
+          ctx.fillText('CSG', x + 9, y - 6);
         }
 
-        // Deployed branches in this region
-        const deployedShortNames = Object.values(state.branches)
+        // Label with subtle dark halo for razor-sharp readability
+        const [ox, oy] = labelOffsets[reg.id] ?? [-20, 17];
+        const deployedShort = Object.values(state.branches)
           .filter((b) => b.deployedRegionId === reg.id)
           .map((b) => b.shortName);
 
-        // Label tag
-        ctx.font = '600 9px "JetBrains Mono", monospace';
-        ctx.fillStyle = isSelected ? '#FFFFFF' : 'rgba(226, 232, 240, 0.85)';
-        ctx.fillText(reg.code, x - 24, y + 20);
+        ctx.font = '700 8.5px "JetBrains Mono", monospace';
+        const lx = x + ox;
+        const ly = y + oy;
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = 'rgba(7, 10, 15, 0.9)';
+        ctx.strokeText(reg.code, lx, ly);
+        ctx.fillStyle = isSelected ? '#FFFFFF' : 'rgba(226, 232, 240, 0.9)';
+        ctx.fillText(reg.code, lx, ly);
 
-        if (deployedShortNames.length > 0) {
-          ctx.font = '700 8px "JetBrains Mono", monospace';
+        if (deployedShort.length > 0) {
+          ctx.font = '700 7.5px "JetBrains Mono", monospace';
+          const text = deployedShort.join('/');
+          ctx.strokeText(text, lx, ly + 9);
           ctx.fillStyle = '#33FF66';
-          ctx.fillText(deployedShortNames.join('/'), x - 24, y + 30);
+          ctx.fillText(text, lx, ly + 9);
         }
       }
 
@@ -283,21 +420,28 @@ export function GlobalThreatMapCanvas({
     const canvas = canvasRef.current;
     if (!canvas) return;
     const rect = canvas.getBoundingClientRect();
-    const cx = (e.clientX - rect.left) / rect.width;
-    const cy = (e.clientY - rect.top) / rect.height;
+    const clickX = e.clientX - rect.left;
+    const clickY = e.clientY - rect.top;
 
-    let closest: RegionId = selectedRegionId;
+    let closest: RegionId | null = null;
     let bestDist = Infinity;
     for (const reg of Object.values(state.regions)) {
-      const dx = reg.mapX - cx;
-      const dy = reg.mapY - cy;
-      const d = Math.hypot(dx, dy);
-      if (d < bestDist && d < 0.14) {
+      const [rx, ry] = projectLonLat(
+        THEATER_COORDS[reg.id][0],
+        THEATER_COORDS[reg.id][1],
+        rect.width,
+        rect.height
+      );
+      const d = Math.hypot(rx - clickX, ry - clickY);
+      if (d < bestDist && d < 32) {
         bestDist = d;
         closest = reg.id;
       }
     }
-    onSelectRegion(closest);
+    if (closest) {
+      onSelectRegion(closest);
+      onInspectRegion(closest);
+    }
   };
 
   const selectedRegion = state.regions[selectedRegionId];
@@ -309,9 +453,9 @@ export function GlobalThreatMapCanvas({
   );
 
   return (
-    <div className="flex flex-col h-full min-h-0 bg-[#0A0C10]">
+    <div className="tactical-panel flex flex-col h-full min-h-0 bg-[#0A0C10]">
       {/* Map Header Bar */}
-      <div className="shrink-0 px-3 py-2 border-b border-[#232B3A] bg-[#11151D] flex items-center justify-between gap-2">
+      <div className="shrink-0 px-3 py-2 border-b border-[#232B3A] bg-[#11151D] flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <Radar className="w-4 h-4 text-[#33FF66]" />
           <span className="font-mono text-xs font-bold tracking-wider uppercase text-slate-200">
@@ -321,7 +465,7 @@ export function GlobalThreatMapCanvas({
         <div className="flex items-center gap-3 font-mono text-[10px] text-slate-400">
           <span className="flex items-center gap-1">
             <Satellite className="w-3 h-3 text-[#33FF66]" />
-            RECON CONE
+            RECON
           </span>
           <span className="flex items-center gap-1">
             <Ship className="w-3 h-3 text-sky-400" />
@@ -334,7 +478,7 @@ export function GlobalThreatMapCanvas({
         </div>
       </div>
 
-      {/* Interactive HTML5 Canvas */}
+      {/* Real Natural Earth 110m HTML5 Vector Canvas */}
       <div ref={containerRef} className="relative flex-1 min-h-[240px] w-full overflow-hidden">
         <canvas
           ref={canvasRef}
@@ -342,10 +486,15 @@ export function GlobalThreatMapCanvas({
           className="w-full h-full block cursor-crosshair"
         />
 
+        {/* Subtle Map Hint */}
+        <div className="pointer-events-none absolute bottom-2 right-2.5 font-mono text-[9px] text-slate-500/80 bg-[#0A0C10]/70 px-1.5 py-0.5 rounded border border-[#232B3A]/60">
+          NATURAL EARTH 110M · CLICK NODE FOR THEATER BRIEF
+        </div>
+
         {/* Live Ops Telemetry Overlay */}
         {state.activeLiveOp && (
-          <div className="absolute top-2.5 left-2.5 right-2.5 sm:right-auto sm:max-w-sm bg-[#0A0C10]/92 border border-[#33FF66]/60 rounded p-2.5 backdrop-blur-sm">
-            <div className="flex items-center justify-between font-mono text-[10px] mb-1">
+          <div className="absolute top-2.5 left-2.5 right-2.5 sm:right-auto sm:max-w-sm bg-[#0A0C10]/94 border border-[#33FF66]/65 rounded p-2.5 backdrop-blur-sm">
+            <div className="flex items-center justify-between gap-2 font-mono text-[10px] mb-1">
               <span className="text-[#33FF66] font-bold tracking-wider">
                 LIVE OPS BDA // {state.activeLiveOp.proposal.branchId}
               </span>
@@ -384,14 +533,19 @@ export function GlobalThreatMapCanvas({
       {/* Selected Theater Telemetry Strip */}
       <div className="shrink-0 border-t border-[#232B3A] bg-[#11151D] p-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="min-w-0">
-            <div className="flex items-center gap-2">
-              <span className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#151A24] border border-[#232B3A] text-[#33FF66]">
+          <button
+            type="button"
+            onClick={() => onInspectRegion(selectedRegion.id)}
+            className="text-left min-w-0 group cursor-pointer"
+          >
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#151A24] border border-[#232B3A] group-hover:border-[#33FF66] text-[#33FF66]">
                 {selectedRegion.code}
               </span>
-              <h3 className="font-display text-base font-bold uppercase tracking-wide text-slate-100 truncate">
+              <h3 className="font-display text-base font-bold uppercase tracking-wide text-slate-100 group-hover:text-[#33FF66] transition">
                 {selectedRegion.name}
               </h3>
+              <FileText className="w-3.5 h-3.5 text-slate-500 group-hover:text-[#33FF66]" />
             </div>
             <div className="mt-1 flex flex-wrap items-center gap-3 font-mono text-[11px] text-slate-400">
               <span>
@@ -421,36 +575,49 @@ export function GlobalThreatMapCanvas({
               )}
               {activeFlashpoint && (
                 <span>
-                  FLASHPOINT HEAT:{' '}
+                  FLASHPOINT:{' '}
                   <strong className="text-[#FFB000]">
                     {activeFlashpoint.heat}% (STG {activeFlashpoint.stage}/5)
                   </strong>
                 </span>
               )}
             </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => onProposeOpForRegion(selectedRegion.id)}
-            className="min-h-[40px] px-3 py-1.5 rounded border border-[#33FF66]/60 bg-[#33FF66]/10 hover:bg-[#33FF66]/20 text-[#33FF66] font-mono text-xs font-bold flex items-center gap-1.5 transition cursor-pointer"
-          >
-            <Crosshair className="w-3.5 h-3.5" />
-            <span>TARGET THEATER</span>
           </button>
+
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => onInspectRegion(selectedRegion.id)}
+              className="min-h-[38px] px-2.5 py-1.5 rounded border border-[#232B3A] bg-[#151A24] hover:border-[#FFB000]/60 text-slate-200 font-mono text-[11px] font-bold flex items-center gap-1 transition cursor-pointer"
+            >
+              <FileText className="w-3.5 h-3.5 text-[#FFB000]" />
+              <span>BRIEF</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => onProposeOpForRegion(selectedRegion.id)}
+              className="min-h-[38px] px-3 py-1.5 rounded border border-[#33FF66]/65 bg-[#33FF66]/12 hover:bg-[#33FF66]/22 text-[#33FF66] font-mono text-[11px] font-bold flex items-center gap-1.5 transition cursor-pointer"
+            >
+              <Crosshair className="w-3.5 h-3.5" />
+              <span>TARGET THEATER</span>
+            </button>
+          </div>
         </div>
 
-        {/* Quick Theater Selector Pills */}
+        {/* Clickable Theater Selector Pills -> opens Theater Brief */}
         <div className="mt-2.5 flex gap-1.5 overflow-x-auto pb-0.5">
           {Object.values(state.regions).map((r) => (
             <button
               key={r.id}
               type="button"
-              onClick={() => onSelectRegion(r.id)}
+              onClick={() => {
+                onSelectRegion(r.id);
+                onInspectRegion(r.id);
+              }}
               className={`shrink-0 min-h-[30px] px-2 py-0.5 rounded font-mono text-[10px] border transition cursor-pointer ${
                 r.id === selectedRegionId
                   ? 'border-[#33FF66] bg-[#33FF66]/15 text-[#33FF66] font-bold'
-                  : 'border-[#232B3A] bg-[#0A0C10] text-slate-400 hover:text-slate-200'
+                  : 'border-[#232B3A] bg-[#0A0C10] text-slate-400 hover:border-[#33FF66]/45 hover:text-slate-200'
               }`}
             >
               {r.code}

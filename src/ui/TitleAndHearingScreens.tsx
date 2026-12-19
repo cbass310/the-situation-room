@@ -113,7 +113,7 @@ export function TitleScreen({
           <button
             type="button"
             onClick={() => onStartNew(secDefName, archetype)}
-            className="min-h-[48px] px-6 py-2.5 rounded bg-[#33FF66] hover:bg-[#4dff79] text-[#0A0C10] font-mono text-xs font-extrabold tracking-widest uppercase shadow-[0_0_24px_rgba(51,255,102,0.28)] transition cursor-pointer"
+            className="min-h-[48px] px-6 py-2.5 rounded btn-neon-primary font-mono text-xs font-extrabold tracking-widest uppercase shadow-[0_0_24px_rgba(51,255,102,0.28)] transition cursor-pointer"
           >
             [ BEGIN SENATE CONFIRMATION ]
           </button>
@@ -265,7 +265,7 @@ export function ConfirmationHearingScreen({
             <button
               type="button"
               onClick={onTakeOath}
-              className="w-full min-h-[50px] rounded bg-[#33FF66] hover:bg-[#4dff79] text-[#0A0C10] font-mono text-xs font-extrabold tracking-widest uppercase flex items-center justify-center gap-2 transition cursor-pointer"
+              className="w-full min-h-[50px] rounded btn-neon-primary font-mono text-xs font-extrabold tracking-widest uppercase flex items-center justify-center gap-2 transition cursor-pointer"
             >
               <Award className="w-4 h-4" />
               <span>[ TAKE OATH & ENTER THE SITUATION ROOM ]</span>

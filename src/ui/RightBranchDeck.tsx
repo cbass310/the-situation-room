@@ -3,8 +3,8 @@ import {
   Anchor,
   ChevronDown,
   ChevronUp,
-  Crosshair,
   Cpu,
+  Crosshair,
   Plane,
   Rocket,
   Shield,
@@ -23,6 +23,7 @@ interface RightBranchDeckProps {
   onUpgradeBranch: (branchId: MilitaryBranchId) => void;
   onRedeployBranch: (branchId: MilitaryBranchId, regionId: RegionId | null) => void;
   onOpenProposeOp: (branchId?: MilitaryBranchId) => void;
+  onInspectBranch: (branchId: MilitaryBranchId) => void;
 }
 
 const BRANCH_ORDER: MilitaryBranchId[] = [
@@ -47,13 +48,14 @@ export function RightBranchDeck({
   onUpgradeBranch,
   onRedeployBranch,
   onOpenProposeOp,
+  onInspectBranch,
 }: RightBranchDeckProps) {
   const [rdOpenBranch, setRdOpenBranch] = useState<MilitaryBranchId | null>(null);
   const isTechnocrat = state.administration.potusArchetype === 'TECHNOCRAT';
 
   return (
-    <aside className="flex flex-col h-full min-h-0 bg-[#0D1017] border-l border-[#232B3A]">
-      <div className="shrink-0 px-3 py-2.5 border-b border-[#232B3A] bg-[#11151D] flex items-center justify-between">
+    <aside className="tactical-panel flex flex-col h-full min-h-0 bg-[#0D1017] border-l border-[#232B3A]">
+      <div className="shrink-0 px-3 py-2.5 border-b border-[#232B3A] bg-[#11151D] flex flex-wrap items-center justify-between gap-1">
         <span className="font-mono text-[11px] font-bold tracking-wider uppercase text-slate-200">
           5-BRANCH READINESS DECK
         </span>
@@ -75,7 +77,9 @@ export function RightBranchDeck({
           return (
             <div
               key={bId}
-              className="rounded border border-[#232B3A] bg-[#11151D] p-2.5 space-y-2"
+              onClick={() => onInspectBranch(bId)}
+              className="dossier-card rounded border border-[#232B3A] bg-[#11151D] p-2.5 space-y-2"
+              title="Click to open Branch Command Brief"
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-2 min-w-0">
@@ -83,15 +87,15 @@ export function RightBranchDeck({
                     <Icon className="w-4 h-4 text-[#33FF66]" />
                   </div>
                   <div className="min-w-0">
-                    <div className="flex items-center gap-1.5">
-                      <span className="font-display text-sm font-bold uppercase text-slate-100 truncate">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="font-display text-sm font-bold uppercase text-slate-100 leading-tight">
                         {b.name}
                       </span>
-                      <span className="font-mono text-[10px] px-1 py-0.2 rounded bg-[#151A24] border border-[#232B3A] text-[#FFB000] font-bold">
+                      <span className="font-mono text-[10px] px-1 rounded bg-[#151A24] border border-[#232B3A] text-[#FFB000] font-bold">
                         T{b.techLevel}
                       </span>
                     </div>
-                    <div className="text-[10px] text-slate-400 truncate">{b.specialty}</div>
+                    <div className="text-[10px] text-slate-400 leading-snug">{b.specialty}</div>
                   </div>
                 </div>
                 <span className="font-mono text-[10px] text-slate-400 shrink-0">
@@ -160,36 +164,35 @@ export function RightBranchDeck({
                 </div>
               </div>
 
-              {/* Deployment Status & Quick Actions */}
-              <div className="flex items-center justify-between gap-1.5 pt-0.5">
-                <span className="font-mono text-[10px] text-slate-300 truncate">
+              {/* Deployment Status & Quick Actions — wrapped cleanly so zero clipping */}
+              <div className="flex flex-wrap items-center justify-between gap-1.5 pt-0.5">
+                <span className="font-mono text-[10px] leading-tight px-1.5 py-0.5 rounded bg-[#0A0C10] border border-[#1d2534] text-slate-300">
                   {b.deployedRegionId
                     ? `FWD: ${state.regions[b.deployedRegionId].code} (${b.deployedWeeks}w)`
-                    : 'CONUS GARRISON (RECOVERING)'}
+                    : 'CONUS GARRISON · REST'}
                 </span>
 
                 <div className="flex items-center gap-1 shrink-0">
                   <button
                     type="button"
-                    onClick={() =>
+                    onClick={(e) => {
+                      e.stopPropagation();
                       onRedeployBranch(
                         bId,
                         b.deployedRegionId === selectedRegionId ? null : selectedRegionId
-                      )
-                    }
+                      );
+                    }}
                     className="min-h-[30px] px-2 py-0.5 rounded border border-[#232B3A] bg-[#0A0C10] hover:border-[#33FF66]/50 font-mono text-[10px] text-slate-200 transition cursor-pointer"
-                    title={
-                      b.deployedRegionId === selectedRegionId
-                        ? 'Recall to CONUS garrison'
-                        : `Deploy forward to ${state.regions[selectedRegionId].code}`
-                    }
                   >
                     {b.deployedRegionId === selectedRegionId ? 'RECALL' : 'DEPLOY'}
                   </button>
 
                   <button
                     type="button"
-                    onClick={() => setRdOpenBranch(isRdOpen ? null : bId)}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setRdOpenBranch(isRdOpen ? null : bId);
+                    }}
                     className="min-h-[30px] px-2 py-0.5 rounded border border-[#232B3A] bg-[#151A24] hover:border-[#FFB000]/60 font-mono text-[10px] text-[#FFB000] flex items-center gap-0.5 transition cursor-pointer"
                   >
                     <Cpu className="w-3 h-3" />
@@ -205,7 +208,10 @@ export function RightBranchDeck({
 
               {/* Expandable R&D Upgrade Drawer */}
               {isRdOpen && (
-                <div className="rounded border border-[#FFB000]/30 bg-[#0A0C10] p-2 space-y-2">
+                <div
+                  onClick={(e) => e.stopPropagation()}
+                  className="rounded border border-[#FFB000]/30 bg-[#0A0C10] p-2 space-y-2"
+                >
                   <div className="flex items-center justify-between font-mono text-[10px]">
                     <span className="text-slate-300">
                       NEXT TECH TIER:{' '}
@@ -241,15 +247,15 @@ export function RightBranchDeck({
         })}
       </div>
 
-      {/* Prominent Propose Operation Tray */}
+      {/* Prominent Obsidian-on-Neon Propose Operation Tray */}
       <div className="shrink-0 p-3 border-t border-[#232B3A] bg-[#11151D]">
         <button
           type="button"
           onClick={() => onOpenProposeOp()}
-          className="w-full min-h-[46px] rounded bg-[#33FF66] hover:bg-[#4dff79] text-[#0A0C10] font-mono text-xs font-extrabold tracking-widest uppercase flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(51,255,102,0.25)] transition cursor-pointer"
+          className="btn-neon-primary w-full min-h-[46px] rounded font-mono text-xs tracking-widest uppercase flex items-center justify-center gap-2 transition cursor-pointer"
         >
-          <Crosshair className="w-4 h-4" />
-          <span>[ PROPOSE OPERATION ]</span>
+          <Crosshair className="w-4 h-4 shrink-0" />
+          <span className="font-extrabold">[ PROPOSE OPERATION ]</span>
         </button>
       </div>
     </aside>
