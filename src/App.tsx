@@ -1,33 +1,490 @@
+import { useEffect, useState } from 'react';
+import { Landmark, Map as MapIcon, Shield, Skull } from 'lucide-react';
 import {
-  createCalendarState,
-  createCommsFeedState,
-  createIdentityRegistry,
-  createLedgerState,
-  createRpgBranchingState,
-  formatCalendarStamp,
+  loadFromStore,
+  parseSaveEnvelope,
+  resolveDefaultKeyValueStore,
+  saveToStore,
+  serializeSaveEnvelope,
 } from './core';
+import {
+  ALL_DEFENSE_EVENTS,
+  SAVE_STORAGE_KEY,
+  SITUATION_ROOM_APP_ID,
+  SITUATION_ROOM_SCHEMA_VERSION,
+  acknowledgeElectionTransition,
+  advanceDefenseWeek,
+  answerConfirmationQuestion,
+  applyDilemmaDecision,
+  createInitialDefenseState,
+  enterActiveCommandFromHearing,
+  executeMilitaryOperation,
+  finalizeLegacyReport,
+  lobbyCongressForAumf,
+  redeployBranch,
+  resolveConstitutionalEndgame,
+  upgradeBranchTech,
+  type DefenseGameState,
+  type MilitaryBranchId,
+  type OperationProposal,
+  type OperationTypeId,
+  type PotusArchetypeId,
+  type RegionId,
+  type SyndicateId,
+} from './domain/defense';
+import { TopTelemetryBar } from './ui/TopTelemetryBar';
+import { LeftIntelligencePanel } from './ui/LeftIntelligencePanel';
+import { GlobalThreatMapCanvas } from './ui/GlobalThreatMapCanvas';
+import { RightBranchDeck } from './ui/RightBranchDeck';
+import { ClassifiedCableTicker } from './ui/ClassifiedCableTicker';
+import {
+  ConfirmationHearingScreen,
+  TitleScreen,
+} from './ui/TitleAndHearingScreens';
+import {
+  ConstitutionalEndgameModal,
+  DilemmaModal,
+  ElectionModal,
+  LegacyReportScreen,
+  LiveOpsModal,
+  OperationPitchModal,
+  SaveLoadModal,
+} from './ui/CommandModals';
+
+type MobileTab = 'MAP' | 'DOSSIERS' | 'BRANCHES' | 'WASHINGTON';
+
+const kvStore = resolveDefaultKeyValueStore();
+
+function loadPersistedCampaign(): DefenseGameState | null {
+  const res = loadFromStore<DefenseGameState>(
+    kvStore,
+    SAVE_STORAGE_KEY,
+    SITUATION_ROOM_APP_ID,
+    SITUATION_ROOM_SCHEMA_VERSION
+  );
+  return res.ok && res.envelope ? res.envelope.payload : null;
+}
 
 export default function App() {
-  const cal = createCalendarState();
-  const ledger = createLedgerState({ initialBalance: 120, quarterlyAllocation: 95 });
-  const comms = createCommsFeedState();
-  const rpg = createRpgBranchingState();
-  const identity = createIdentityRegistry();
+  const [state, setState] = useState<DefenseGameState>(() => {
+    const saved = loadPersistedCampaign();
+    if (saved) return saved;
+    return {
+      ...createInitialDefenseState(),
+      careerPhase: 'TITLE',
+    };
+  });
+
+  const [hasSavedCampaign, setHasSavedCampaign] = useState<boolean>(() =>
+    Boolean(loadPersistedCampaign())
+  );
+  const [selectedRegionId, setSelectedRegionId] = useState<RegionId>('RED_SEA');
+  const [leftPanelMode, setLeftPanelMode] = useState<'DOSSIERS' | 'WASHINGTON'>('DOSSIERS');
+  const [mobileTab, setMobileTab] = useState<MobileTab>('MAP');
+
+  const [pitchModal, setPitchModal] = useState<{
+    open: boolean;
+    regionId: RegionId;
+    opType?: OperationTypeId;
+    syndicateId?: SyndicateId;
+  }>({ open: false, regionId: 'RED_SEA' });
+  const [showLiveOpModal, setShowLiveOpModal] = useState(false);
+  const [showSaveModal, setShowSaveModal] = useState(false);
+  const [toastBanner, setToastBanner] = useState<string | null>(null);
+
+  // Auto-persist active campaign state whenever meaningful progress happens
+  useEffect(() => {
+    if (state.careerPhase === 'TITLE') return;
+    const saved = saveToStore(
+      kvStore,
+      SAVE_STORAGE_KEY,
+      SITUATION_ROOM_APP_ID,
+      SITUATION_ROOM_SCHEMA_VERSION,
+      state
+    );
+    if (saved.ok) {
+      setHasSavedCampaign(true);
+    }
+  }, [state]);
+
+  // Clear transient toast banner automatically
+  useEffect(() => {
+    if (!toastBanner) return;
+    const timer = window.setTimeout(() => setToastBanner(null), 4200);
+    return () => window.clearTimeout(timer);
+  }, [toastBanner]);
+
+  const handleStartNew = (secDefName: string, archetype: PotusArchetypeId) => {
+    const fresh = createInitialDefenseState({
+      secDefName,
+      potusArchetype: archetype,
+      seed: (Date.now() & 0xffffffff) >>> 0,
+    });
+    setState(fresh);
+  };
+
+  const handleResumeSaved = () => {
+    const loaded = loadPersistedCampaign();
+    if (loaded) {
+      setState(loaded);
+      setToastBanner('Restored saved Situation Room campaign.');
+    }
+  };
+
+  const handleSaveLocal = () => {
+    const res = saveToStore(
+      kvStore,
+      SAVE_STORAGE_KEY,
+      SITUATION_ROOM_APP_ID,
+      SITUATION_ROOM_SCHEMA_VERSION,
+      state
+    );
+    if (res.ok) {
+      setHasSavedCampaign(true);
+      setToastBanner('Campaign saved to localStorage.');
+    }
+  };
+
+  const handleLoadLocal = () => {
+    const loaded = loadPersistedCampaign();
+    if (loaded) {
+      setState(loaded);
+      setToastBanner('Loaded campaign from localStorage.');
+    } else {
+      setToastBanner('No saved campaign found in localStorage.');
+    }
+  };
+
+  const handleImportJson = (raw: string): { ok: boolean; error?: string } => {
+    const parsed = parseSaveEnvelope<DefenseGameState>(
+      raw,
+      SITUATION_ROOM_APP_ID,
+      SITUATION_ROOM_SCHEMA_VERSION
+    );
+    if (!parsed.ok || !parsed.envelope) {
+      return { ok: false, error: parsed.error };
+    }
+    setState(parsed.envelope.payload);
+    setHasSavedCampaign(true);
+    setToastBanner('Imported JSON campaign snapshot.');
+    return { ok: true };
+  };
+
+  const handleAdvanceWeek = () => {
+    setState((prev) => advanceDefenseWeek(prev, ALL_DEFENSE_EVENTS));
+  };
+
+  const handleUpgradeBranch = (branchId: MilitaryBranchId) => {
+    const res = upgradeBranchTech(state, branchId);
+    if (res.ok) {
+      setState(res.nextState);
+      setToastBanner(`${state.branches[branchId].shortName} modernized to Tech Level ${res.nextState.branches[branchId].techLevel}.`);
+    } else if (res.reason) {
+      setToastBanner(res.reason);
+    }
+  };
+
+  const handleRedeployBranch = (branchId: MilitaryBranchId, regionId: RegionId | null) => {
+    setState((prev) => redeployBranch(prev, branchId, regionId));
+  };
+
+  const handleOpenProposeOp = (branchId?: MilitaryBranchId) => {
+    const opByBranch: Record<MilitaryBranchId, OperationTypeId> = {
+      SPACE_FORCE: 'SPACE_RECON',
+      AIR_FORCE: 'PRECISION_AIRSTRIKE',
+      NAVY: 'CARRIER_BLOCKADE',
+      MARINES: 'HVT_RAID',
+      ARMY: 'ARMY_STABILIZATION',
+    };
+    setPitchModal({
+      open: true,
+      regionId: selectedRegionId,
+      opType: branchId ? opByBranch[branchId] : 'SPACE_RECON',
+    });
+  };
+
+  const handleTargetSyndicate = (syndicateId: SyndicateId, regionId: RegionId) => {
+    setSelectedRegionId(regionId);
+    setPitchModal({
+      open: true,
+      regionId,
+      syndicateId,
+      opType: state.syndicates[syndicateId].intelPct < 50 ? 'SPACE_RECON' : 'PRECISION_AIRSTRIKE',
+    });
+  };
+
+  const handleLaunchOp = (proposal: OperationProposal, requestAumf: boolean) => {
+    const res = executeMilitaryOperation(state, proposal, requestAumf);
+    setState(res.nextState);
+    setPitchModal((prev) => ({ ...prev, open: false }));
+    if (res.record) {
+      setShowLiveOpModal(true);
+    } else if (res.error) {
+      setToastBanner(res.error);
+    }
+  };
+
+  const handleWarPowersAction = () => {
+    if (!state.warPowers.active || state.warPowers.aumfApproved) {
+      setToastBanner(
+        state.warPowers.aumfApproved
+          ? 'Congressional AUMF is active for sustained theater operations.'
+          : '60-Day War Powers Clock is currently clear.'
+      );
+      return;
+    }
+    const res = lobbyCongressForAumf(state);
+    setState(res.nextState);
+    setToastBanner(res.message);
+  };
+
+  // Phase Screens
+  if (state.careerPhase === 'TITLE') {
+    return (
+      <>
+        <TitleScreen
+          hasSavedCampaign={hasSavedCampaign}
+          onStartNew={handleStartNew}
+          onResumeSaved={handleResumeSaved}
+          onOpenImportModal={() => setShowSaveModal(true)}
+        />
+        {showSaveModal && (
+          <SaveLoadModal
+            exportedJson={serializeSaveEnvelope(
+              SITUATION_ROOM_APP_ID,
+              SITUATION_ROOM_SCHEMA_VERSION,
+              state
+            )}
+            onSaveLocal={handleSaveLocal}
+            onLoadLocal={handleLoadLocal}
+            onImportJson={handleImportJson}
+            onClose={() => setShowSaveModal(false)}
+          />
+        )}
+      </>
+    );
+  }
+
+  if (state.careerPhase === 'CONFIRMATION_HEARING') {
+    return (
+      <ConfirmationHearingScreen
+        state={state}
+        onAnswer={(optId) => setState((prev) => answerConfirmationQuestion(prev, optId))}
+        onTakeOath={() => setState((prev) => enterActiveCommandFromHearing(prev))}
+      />
+    );
+  }
+
+  if (state.careerPhase === 'LEGACY_REPORT') {
+    return (
+      <LegacyReportScreen
+        state={state}
+        onStartFresh={() =>
+          setState({
+            ...createInitialDefenseState(),
+            careerPhase: 'TITLE',
+          })
+        }
+      />
+    );
+  }
 
   return (
-    <div className="min-h-dvh bg-[#0A0C10] text-slate-100 flex items-center justify-center p-6 font-mono">
-      <div className="max-w-xl w-full border border-[#232B3A] bg-[#11151D] p-6 space-y-4">
-        <div className="flex items-center justify-between border-b border-[#232B3A] pb-3">
-          <span className="text-[#33FF66] tracking-widest text-xs font-bold">
-            TERMINAL MOGUL CORE // 7-LAYER ENGINE READY
+    <div className="h-dvh w-full flex flex-col overflow-hidden bg-[#0A0C10] text-slate-100">
+      {/* ZONE 1: TOP TELEMETRY BAR */}
+      <TopTelemetryBar
+        state={state}
+        onAdvanceWeek={handleAdvanceWeek}
+        onOpenSaveModal={() => setShowSaveModal(true)}
+        onOpenWarPowersAction={handleWarPowersAction}
+        onRetire={() => setState((prev) => finalizeLegacyReport(prev, 'HONORABLE_RETIREMENT'))}
+        saveStatusText={toastBanner}
+      />
+
+      {/* Transient Receipt / Status Banner on smaller viewports */}
+      {(toastBanner || state.lastDilemmaReceipt) && (
+        <div className="shrink-0 px-3 py-1.5 border-b border-[#232B3A] bg-[#11151D] flex items-center justify-between gap-2 font-mono text-[11px]">
+          <span className="text-[#33FF66] truncate">
+            {toastBanner
+              ? `// ${toastBanner}`
+              : `// ${state.lastDilemmaReceipt?.title}: ${state.lastDilemmaReceipt?.summary}`}
           </span>
-          <span className="text-[#FFB000] text-xs">{formatCalendarStamp(cal)}</span>
+          {state.lastDilemmaReceipt && !toastBanner && (
+            <button
+              type="button"
+              onClick={() => setState((prev) => ({ ...prev, lastDilemmaReceipt: null }))}
+              className="text-slate-500 hover:text-slate-200 text-[10px] shrink-0 cursor-pointer"
+            >
+              DISMISS
+            </button>
+          )}
         </div>
-        <h1 className="font-display text-3xl tracking-wide uppercase">The Situation Room</h1>
-        <p className="text-xs text-slate-400">
-          Core layers online: Calendar ({cal.calendarYear}), Ledger (${ledger.balance}B), Comms ({comms.messages.length}), RPG Flags ({Object.keys(rpg.flags).length}), Identity ({Object.keys(identity.dossiers).length}).
-        </p>
-      </div>
+      )}
+
+      {/* DESKTOP 4-ZONE COMMAND DECK (>= 900px: 25% Left / 50% Center / 25% Right) */}
+      <main className="hidden min-[900px]:grid flex-1 min-h-0 grid-cols-12 overflow-hidden">
+        <div className="col-span-3 min-h-0 overflow-hidden">
+          <LeftIntelligencePanel
+            state={state}
+            mode={leftPanelMode}
+            onChangeMode={setLeftPanelMode}
+            onTargetSyndicate={handleTargetSyndicate}
+          />
+        </div>
+
+        <div className="col-span-6 min-h-0 overflow-hidden">
+          <GlobalThreatMapCanvas
+            state={state}
+            selectedRegionId={selectedRegionId}
+            onSelectRegion={setSelectedRegionId}
+            onProposeOpForRegion={(regId) => {
+              setSelectedRegionId(regId);
+              setPitchModal({ open: true, regionId: regId, opType: 'SPACE_RECON' });
+            }}
+          />
+        </div>
+
+        <div className="col-span-3 min-h-0 overflow-hidden">
+          <RightBranchDeck
+            state={state}
+            selectedRegionId={selectedRegionId}
+            onUpgradeBranch={handleUpgradeBranch}
+            onRedeployBranch={handleRedeployBranch}
+            onOpenProposeOp={handleOpenProposeOp}
+          />
+        </div>
+      </main>
+
+      {/* MOBILE PWA SINGLE-PANE VIEW (< 900px) */}
+      <main className="flex min-[900px]:hidden flex-1 min-h-0 flex-col overflow-hidden">
+        {mobileTab === 'MAP' && (
+          <GlobalThreatMapCanvas
+            state={state}
+            selectedRegionId={selectedRegionId}
+            onSelectRegion={setSelectedRegionId}
+            onProposeOpForRegion={(regId) => {
+              setSelectedRegionId(regId);
+              setPitchModal({ open: true, regionId: regId, opType: 'SPACE_RECON' });
+            }}
+          />
+        )}
+        {mobileTab === 'DOSSIERS' && (
+          <LeftIntelligencePanel
+            state={state}
+            mode="DOSSIERS"
+            onChangeMode={setLeftPanelMode}
+            hideToggle
+            onTargetSyndicate={handleTargetSyndicate}
+          />
+        )}
+        {mobileTab === 'BRANCHES' && (
+          <RightBranchDeck
+            state={state}
+            selectedRegionId={selectedRegionId}
+            onUpgradeBranch={handleUpgradeBranch}
+            onRedeployBranch={handleRedeployBranch}
+            onOpenProposeOp={handleOpenProposeOp}
+          />
+        )}
+        {mobileTab === 'WASHINGTON' && (
+          <LeftIntelligencePanel
+            state={state}
+            mode="WASHINGTON"
+            onChangeMode={setLeftPanelMode}
+            hideToggle
+            onTargetSyndicate={handleTargetSyndicate}
+          />
+        )}
+      </main>
+
+      {/* BOTTOM STRIP: CLASSIFIED CABLE TICKER */}
+      <ClassifiedCableTicker comms={state.comms} />
+
+      {/* MOBILE PWA 4-TAB BOTTOM NAVIGATION (< 900px, 44px+ touch targets) */}
+      <nav className="grid min-[900px]:hidden shrink-0 grid-cols-4 border-t border-[#232B3A] bg-[#0D1017] pb-[env(safe-area-inset-bottom)]">
+        {(
+          [
+            { id: 'MAP', label: 'MAP', Icon: MapIcon },
+            { id: 'DOSSIERS', label: 'DOSSIERS', Icon: Skull },
+            { id: 'BRANCHES', label: 'BRANCHES', Icon: Shield },
+            { id: 'WASHINGTON', label: 'WASHINGTON', Icon: Landmark },
+          ] as const
+        ).map(({ id, label, Icon }) => {
+          const active = mobileTab === id;
+          return (
+            <button
+              key={id}
+              type="button"
+              onClick={() => setMobileTab(id)}
+              className={`min-h-[50px] flex flex-col items-center justify-center gap-0.5 font-mono text-[10px] font-bold transition cursor-pointer ${
+                active
+                  ? 'text-[#33FF66] bg-[#33FF66]/10 border-t-2 border-[#33FF66]'
+                  : 'text-slate-400 border-t-2 border-transparent'
+              }`}
+            >
+              <Icon className="w-4 h-4" />
+              <span>[ {label} ]</span>
+            </button>
+          );
+        })}
+      </nav>
+
+      {/* COMMAND MODALS */}
+      {pitchModal.open && (
+        <OperationPitchModal
+          state={state}
+          initialRegionId={pitchModal.regionId}
+          initialOpType={pitchModal.opType}
+          initialSyndicateId={pitchModal.syndicateId}
+          onClose={() => setPitchModal((prev) => ({ ...prev, open: false }))}
+          onLaunch={handleLaunchOp}
+        />
+      )}
+
+      {showLiveOpModal && state.activeLiveOp && (
+        <LiveOpsModal
+          record={state.activeLiveOp}
+          onClose={() => setShowLiveOpModal(false)}
+        />
+      )}
+
+      {state.activeDilemma && (
+        <DilemmaModal
+          state={state}
+          event={state.activeDilemma}
+          onChoose={(choiceId) => setState((prev) => applyDilemmaDecision(prev, choiceId))}
+        />
+      )}
+
+      {state.careerPhase === 'ELECTION_TRANSITION' && state.pendingElection && (
+        <ElectionModal
+          state={state}
+          onAcknowledge={() => setState((prev) => acknowledgeElectionTransition(prev))}
+        />
+      )}
+
+      {state.careerPhase === 'CONSTITUTIONAL_ENDGAME' && state.constitutionalEndgame && (
+        <ConstitutionalEndgameModal
+          state={state}
+          onResolve={(decision) =>
+            setState((prev) => resolveConstitutionalEndgame(prev, decision))
+          }
+        />
+      )}
+
+      {showSaveModal && (
+        <SaveLoadModal
+          exportedJson={serializeSaveEnvelope(
+            SITUATION_ROOM_APP_ID,
+            SITUATION_ROOM_SCHEMA_VERSION,
+            state
+          )}
+          onSaveLocal={handleSaveLocal}
+          onLoadLocal={handleLoadLocal}
+          onImportJson={handleImportJson}
+          onClose={() => setShowSaveModal(false)}
+        />
+      )}
     </div>
   );
 }
