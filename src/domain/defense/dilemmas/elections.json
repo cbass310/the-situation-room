@@ -1,0 +1,727 @@
+[
+  {
+    "id": "elec_01a",
+    "category": "ELECTIONS",
+    "title": "Primary Challenger Attacks War Spending",
+    "briefing": "A populist primary challenger surges in early polls, blasting Pentagon spending in {REGION} as an 'endless foreign boondoggle' and pressuring {POTUS} to pull back.",
+    "speakerId": "stakeholder-potus",
+    "speakerName": "{POTUS}",
+    "speakerRole": "President of the United States",
+    "urgency": "ELEVATED",
+    "conditions": [{ "stat": "weekInTerm", "op": "gte", "value": 24 }],
+    "choices": [
+      {
+        "id": "stay_nonpartisan",
+        "label": "Refuse to comment on campaign politics and uphold Pentagon neutrality",
+        "subtitle": "Gold-standard civil-military ethics; mildly frustrates West Wing political aides.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "senateApproval": 6, "legacyScore": 5, "potusApproval": -3 },
+          "followUpEventId": "elec_01b",
+          "delayWeeks": 3,
+          "tickerMessage": "SecDef declines to weigh in on primary attacks, citing military neutrality.",
+          "outcomeSummary": "Bipartisan lawmakers commend your refusal to politicize the Pentagon."
+        }
+      },
+      {
+        "id": "defend_admin_record",
+        "label": "Publish a Pentagon fact sheet touting {POTUS}'s counter-syndicate wins",
+        "subtitle": "Bolsters White House loyalty; draws Hatch Act criticism.",
+        "stance": "POLITICAL",
+        "effect": {
+          "statDeltas": { "potusApproval": 7, "vpApproval": 4, "senateApproval": -5, "publicConfidence": -3 },
+          "followUpEventId": "elec_01b",
+          "delayWeeks": 3,
+          "tickerMessage": "DoD releases glossy operational scorecard ahead of primary debates.",
+          "outcomeSummary": "White House celebrates the talking points while watchdogs cry Hatch Act."
+        }
+      }
+    ]
+  },
+  {
+    "id": "elec_01b",
+    "category": "ELECTIONS",
+    "title": "Campaign Trail Photo-Op Request",
+    "briefing": "White House political directors ask to stage a televised campaign rally aboard a U.S. Navy aircraft carrier dockside with uniformed {BRANCH} troops in the background.",
+    "speakerId": "stakeholder-vp",
+    "speakerName": "{VP}",
+    "speakerRole": "Vice President",
+    "urgency": "ELEVATED",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "block_partisan_backdrop",
+        "label": "Block partisan rally banners on military installations under DoD Directive 1344.10",
+        "subtitle": "Defends the apolitical military; sparks sharp tension in the Oval Office.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "legacyScore": 6, "senateApproval": 6, "publicConfidence": 5, "potusApproval": -6 },
+          "followUpEventId": "elec_01c",
+          "delayWeeks": 3,
+          "tickerMessage": "Pentagon enforces ban on partisan campaign backdrops aboard Navy vessels.",
+          "outcomeSummary": "The Joint Chiefs quietly thank you for keeping troops out of campaign ads."
+        }
+      },
+      {
+        "id": "allow_official_address",
+        "label": "Allow a formal Commander-in-Chief policy address with strict non-campaign branding",
+        "subtitle": "Delicate compromise keeping {POTUS} happy without open partisan logos.",
+        "stance": "POLITICAL",
+        "effect": {
+          "statDeltas": { "potusApproval": 5, "publicConfidence": -2, "pc": -3 },
+          "followUpEventId": "elec_01c",
+          "delayWeeks": 3,
+          "tickerMessage": "President delivers national security speech from carrier hangar bay.",
+          "outcomeSummary": "A carefully choreographed event satisfies the West Wing with minimal blowback."
+        }
+      }
+    ]
+  },
+  {
+    "id": "elec_01c",
+    "category": "ELECTIONS",
+    "title": "Foreign Election Interference Plot",
+    "briefing": "Space Force & NSA uncover a {SYNDICATE} cyber-cell attempting to hack county voter-roll portals in three battleground states weeks before ballots open.",
+    "speakerId": "dni-director",
+    "speakerName": "Director Priya Subramanian",
+    "speakerRole": "Director of National Intelligence",
+    "urgency": "CRITICAL",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "bipartisan_shield_and_strike",
+        "label": "Brief both parties simultaneously and execute covert cyber hunt-and-kill",
+        "subtitle": "Textbook national defense of democratic infrastructure.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "publicConfidence": 9, "houseApproval": 7, "senateApproval": 7, "intel": 8, "legacyScore": 6 },
+          "tickerMessage": "Cyber Command neutralizes hostile syndicate election-interference servers.",
+          "outcomeSummary": "Voting infrastructure remains 100% intact with bipartisan acclaim."
+        }
+      },
+      {
+        "id": "quiet_homeland_patch",
+        "label": "Patch county firewalls quietly through CISA without public panic",
+        "subtitle": "Avoids headline scare; smaller political dividend.",
+        "stance": "COVERT",
+        "effect": {
+          "statDeltas": { "intel": 6, "publicConfidence": 3, "potusApproval": 3 },
+          "tickerMessage": "Federal cyber agencies complete silent pre-election hardening sweep.",
+          "outcomeSummary": "Intrusion attempts bounce harmlessly off hardened county servers."
+        }
+      }
+    ]
+  },
+  {
+    "id": "elec_02a",
+    "category": "ELECTIONS",
+    "title": "Gas Price Spike Before Midterms",
+    "briefing": "{SYNDICATE} maritime harassment near {REGION} pushes U.S. gasoline prices past $4.60/gallon right as congressional battleground ads hit the airwaves.",
+    "speakerId": "stakeholder-potus",
+    "speakerName": "{POTUS}",
+    "speakerRole": "President of the United States",
+    "urgency": "CRITICAL",
+    "conditions": [{ "stat": "weekInTerm", "op": "gte", "value": 45 }],
+    "choices": [
+      {
+        "id": "escort_tankers_aggressively",
+        "label": "Surge Navy escorts through {REGION} to break the shipping squeeze",
+        "subtitle": "Calms oil markets; adds fleet fatigue and operational risk.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "publicConfidence": 7, "potusApproval": 6, "fatigue": 7, "budget": -4 },
+          "followUpEventId": "elec_02b",
+          "delayWeeks": 3,
+          "tickerMessage": "Crude oil drops 9% as U.S. destroyers establish armed tanker lane.",
+          "outcomeSummary": "Pump prices ease as maritime confidence returns."
+        }
+      },
+      {
+        "id": "coordinate_spr_release",
+        "label": "Back Strategic Petroleum Reserve release with allies instead of rushing strikes",
+        "subtitle": "Spares military fatigue; slower market relief.",
+        "stance": "DOVE",
+        "effect": {
+          "statDeltas": { "alliedTrust": 6, "publicConfidence": 3, "fatigue": -3, "potusApproval": -2 },
+          "followUpEventId": "elec_02b",
+          "delayWeeks": 3,
+          "tickerMessage": "Allied energy pact taps emergency oil reserves to blunt maritime spike.",
+          "outcomeSummary": "Markets cool gradually without stretching naval crews."
+        }
+      }
+    ]
+  },
+  {
+    "id": "elec_02b",
+    "category": "ELECTIONS",
+    "title": "Swing-District Defense Factory Layoffs",
+    "briefing": "A key munitions supplier announces 2,400 layoffs in a razor-close swing district unless the Pentagon accelerates next year's {BRANCH} artillery order.",
+    "speakerId": "stakeholder-house",
+    "speakerName": "Speaker Denise Okafor",
+    "speakerRole": "House Leadership",
+    "urgency": "ELEVATED",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "pull_forward_order",
+        "label": "Pull forward $4B in already-needed shell orders to keep lines hot",
+        "subtitle": "Bolsters munitions stockpiles and Capitol Hill support.",
+        "stance": "POLITICAL",
+        "effect": {
+          "statDeltas": { "budget": -4, "readiness": 5, "houseApproval": 7, "publicConfidence": 4 },
+          "followUpEventId": "elec_02c",
+          "delayWeeks": 3,
+          "tickerMessage": "Pentagon accelerates munitions contract, saving 2,400 skilled factory jobs.",
+          "outcomeSummary": "Production lines stay warm and lawmakers cheer."
+        }
+      },
+      {
+        "id": "hold_fiscal_schedule",
+        "label": "Stick strictly to quarterly procurement schedules regardless of elections",
+        "subtitle": "Preserves cash and fiscal discipline; costs House approval.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "budget": 3, "houseApproval": -5, "legacyScore": 2 },
+          "followUpEventId": "elec_02c",
+          "delayWeeks": 3,
+          "tickerMessage": "DoD declines to alter munitions schedule ahead of congressional races.",
+          "outcomeSummary": "Budget discipline holds firm amid local political heat."
+        }
+      }
+    ]
+  },
+  {
+    "id": "elec_02c",
+    "category": "ELECTIONS",
+    "title": "Midterm Eve Foreign Policy Debate",
+    "briefing": "National security dominates the final televised congressional debates. Both party leaders ask the Pentagon for an unclassified threat assessment on {SYNDICATE}.",
+    "speakerId": "stakeholder-senate",
+    "speakerName": "Leader Thomas Caldwell",
+    "speakerRole": "Senate Majority Leader",
+    "urgency": "ROUTINE",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "issue_bipartisan_brief",
+        "label": "Provide identical unclassified threat briefings to both parties simultaneously",
+        "subtitle": "Strengthens bipartisan holdover prospects and Senate trust.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "senateApproval": 7, "houseApproval": 5, "publicConfidence": 5, "legacyScore": 5 },
+          "tickerMessage": "Pentagon delivers nonpartisan pre-election threat briefing to both parties.",
+          "outcomeSummary": "Both sides praise your professionalism as a steady national steward."
+        }
+      },
+      {
+        "id": "spotlight_deterrence_success",
+        "label": "Highlight active syndicate intel gains to reassure nervous voters",
+        "subtitle": "Lifts public confidence and White House momentum.",
+        "stance": "POLITICAL",
+        "effect": {
+          "statDeltas": { "publicConfidence": 7, "potusApproval": 5, "pc": 3 },
+          "tickerMessage": "Pentagon briefing highlights major intelligence breakthroughs against syndicates.",
+          "outcomeSummary": "Voters express renewed confidence in national defense."
+        }
+      }
+    ]
+  },
+  {
+    "id": "elec_03a",
+    "category": "ELECTIONS",
+    "title": "Domestic Grid Cyber Scare",
+    "briefing": "A regional utility outage hits three Midwestern states during a heatwave; cable hosts speculate {SYNDICATE} sabotage before forensics finish.",
+    "speakerId": "dni-director",
+    "speakerName": "Director Priya Subramanian",
+    "speakerRole": "Director of National Intelligence",
+    "urgency": "CRITICAL",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 12 }],
+    "choices": [
+      {
+        "id": "verify_before_attribution",
+        "label": "Deploy Cyber forensics teams and refuse attribution until code is verified",
+        "subtitle": "Prevents catastrophic false-flag escalation.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "publicConfidence": 5, "alliedTrust": 5, "intel": 6, "legacyScore": 3 },
+          "followUpEventId": "elec_03b",
+          "delayWeeks": 2,
+          "tickerMessage": "Pentagon urges calm while cyber forensics inspect Midwest grid outage.",
+          "outcomeSummary": "Markets stabilize as sober facts replace cable hysteria."
+        }
+      },
+      {
+        "id": "raise_homeland_alert",
+        "label": "Activate National Guard cyber units and warn adversaries of severe retaliation",
+        "subtitle": "Projects instant toughness; risks overreaction if it's a software glitch.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "potusApproval": 5, "readiness": -2, "fatigue": 4, "defcon": -1 },
+          "followUpEventId": "elec_03b",
+          "delayWeeks": 2,
+          "tickerMessage": "Pentagon raises homeland cyber readiness posture amid grid outage.",
+          "outcomeSummary": "Deterrence warning rattles adversaries while DEFCON tightens."
+        }
+      }
+    ]
+  },
+  {
+    "id": "elec_03b",
+    "category": "ELECTIONS",
+    "title": "Forensic Verdict: Probe Confirmed",
+    "briefing": "Forensic logs reveal the blackout was triggered by aging transformer software—but investigators ALSO found dormant {SYNDICATE} sleeper malware waiting inside two substations.",
+    "speakerId": "dni-director",
+    "speakerName": "Director Priya Subramanian",
+    "speakerRole": "Director of National Intelligence",
+    "urgency": "CRITICAL",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "purge_and_indict",
+        "label": "Purge the sleeper code quietly with utilities and unseal federal indictments",
+        "subtitle": "Exposes hostile reach and earns huge public & congressional praise.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "publicConfidence": 7, "intel": 8, "houseApproval": 6, "defcon": 1 },
+          "followUpEventId": "elec_03c",
+          "delayWeeks": 3,
+          "tickerMessage": "U.S. Cyber Command scrubs sleeper malware from regional power grid.",
+          "outcomeSummary": "Homeland power infrastructure is purged cleanly."
+        }
+      },
+      {
+        "id": "trace_back_covertly",
+        "label": "Leave a sandboxed honey-pot running to trace {SYNDICATE} operators home",
+        "subtitle": "Massive intel haul; risky if discovered by Congress.",
+        "stance": "COVERT",
+        "effect": {
+          "statDeltas": { "intel": 14, "senateApproval": -4, "pc": -3 },
+          "followUpEventId": "elec_03c",
+          "delayWeeks": 3,
+          "tickerMessage": "Counter-cyber honey-pot maps hostile syndicate command relays.",
+          "outcomeSummary": "Operators unwittingly transmit live geolocation data back to Fort Meade."
+        }
+      }
+    ]
+  },
+  {
+    "id": "elec_03c",
+    "category": "ELECTIONS",
+    "title": "National Infrastructure Shield Act",
+    "briefing": "Shocked by the grid sleeper malware, Congress proposes a permanent Pentagon-Utility Cyber Shield partnership.",
+    "speakerId": "stakeholder-house",
+    "speakerName": "Speaker Denise Okafor",
+    "speakerRole": "Speaker of the House",
+    "urgency": "ROUTINE",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "champion_cyber_shield",
+        "label": "Co-sign the Cyber Shield Act and expand Space/Cyber homeland defense",
+        "subtitle": "Strong boost to public confidence, Congress, and legacy.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "budget": -3, "publicConfidence": 8, "houseApproval": 6, "senateApproval": 6, "legacyScore": 5 },
+          "tickerMessage": "Congress passes Pentagon-Utility Cyber Shield Act by overwhelming margin.",
+          "outcomeSummary": "A landmark domestic security upgrade cements your reputation."
+        }
+      },
+      {
+        "id": "keep_dod_foreign_focused",
+        "label": "Delegate domestic grid monitoring to DHS so DoD stays focused abroad",
+        "subtitle": "Protects defense budget and avoids domestic surveillance concerns.",
+        "stance": "DOVE",
+        "effect": {
+          "statDeltas": { "budget": 3, "readiness": 3, "senateApproval": 3 },
+          "tickerMessage": "SecDef preserves clear statutory boundary between DoD and domestic policing.",
+          "outcomeSummary": "Constitutional watchdogs commend clear Title 10 separation."
+        }
+      }
+    ]
+  },
+  {
+    "id": "elec_04a",
+    "category": "ELECTIONS",
+    "title": "Cabinet Reshuffle & VP Ambition",
+    "briefing": "With presidential polling tightening, {VP} begins holding solo foreign-policy roundtables with donors and quietly questioning {POTUS}'s handling of {REGION}.",
+    "speakerId": "stakeholder-vp",
+    "speakerName": "{VP}",
+    "speakerRole": "Vice President",
+    "urgency": "ELEVATED",
+    "conditions": [{ "stat": "weekInTerm", "op": "gte", "value": 60 }],
+    "choices": [
+      {
+        "id": "keep_chain_of_command",
+        "label": "Remind {VP} politely that military briefings flow strictly through the NSC",
+        "subtitle": "Protects executive stability; cools VP relationship.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "potusApproval": 6, "vpApproval": -6, "cabinetInstability": -6 },
+          "followUpEventId": "elec_04b",
+          "delayWeeks": 3,
+          "tickerMessage": "Pentagon reaffirms unified National Security Council briefing discipline.",
+          "outcomeSummary": "Chain of command remains crisp and leak-free."
+        }
+      },
+      {
+        "id": "cultivate_vp_channel",
+        "label": "Grant {VP} private Pentagon threat updates to keep all bases covered",
+        "subtitle": "Hedges for future transitions; raises Cabinet intrigue.",
+        "stance": "POLITICAL",
+        "effect": {
+          "statDeltas": { "vpApproval": 8, "potusApproval": -4, "cabinetInstability": 7 },
+          "followUpEventId": "elec_04b",
+          "delayWeeks": 3,
+          "tickerMessage": "Vice President steps up private Pentagon consultations amid election buzz.",
+          "outcomeSummary": "Your relationship with the VP strengthens as West Wing whispers grow."
+        }
+      }
+    ]
+  },
+  {
+    "id": "elec_04b",
+    "category": "ELECTIONS",
+    "title": "October Surprise Intel Warning",
+    "briefing": "Signals intercepts indicate {SYNDICATE} plans a high-profile provocation in {REGION} designed specifically to rattle U.S. voters before election season.",
+    "speakerId": "dni-director",
+    "speakerName": "Director Priya Subramanian",
+    "speakerRole": "Director of National Intelligence",
+    "urgency": "CRITICAL",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "preemptive_disruption",
+        "label": "Order covert Space/Cyber disruption to spoil the plot silently",
+        "subtitle": "Neutralizes the surprise cleanly without headlines.",
+        "stance": "COVERT",
+        "effect": {
+          "statDeltas": { "intel": 8, "publicConfidence": 5, "pc": -3 },
+          "followUpEventId": "elec_04c",
+          "delayWeeks": 3,
+          "tickerMessage": "Quiet Pentagon counter-ops thwart suspected pre-election overseas provocation.",
+          "outcomeSummary": "The syndicate plot collapses before launch."
+        }
+      },
+      {
+        "id": "public_warning_deterrence",
+        "label": "Expose the plot publicly alongside allied intelligence chiefs",
+        "subtitle": "Denies adversaries the element of surprise and boosts Allied Trust.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "alliedTrust": 7, "publicConfidence": 6, "senateApproval": 4 },
+          "followUpEventId": "elec_04c",
+          "delayWeeks": 3,
+          "tickerMessage": "U.S. and allied intel agencies expose hostile pre-election provocation plot.",
+          "outcomeSummary": "Public sunlight forces hostile cells back into hiding."
+        }
+      }
+    ]
+  },
+  {
+    "id": "elec_04c",
+    "category": "ELECTIONS",
+    "title": "Transition Continuity Protocol",
+    "briefing": "Regardless of who wins the upcoming ballot, senior Pentagon officials ask you to sign a bipartisan Transition Continuity Protocol ensuring zero deterrence gaps during election season.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Gen. Marcus Vance-Kerr",
+    "speakerRole": "Chairman, Joint Chiefs",
+    "urgency": "PRIORITY",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "sign_bipartisan_continuity",
+        "label": "Sign the Transition Continuity Protocol and brief opposition nominees early",
+        "subtitle": "Big Senate & Legacy surge—key to bipartisan holdover retention!",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "senateApproval": 8, "legacyScore": 8, "alliedTrust": 5, "potusApproval": -2 },
+          "tickerMessage": "SecDef enacts bipartisan defense transition protocol to deter opportunistic rivals.",
+          "outcomeSummary": "Both parties view you as an indispensable guardian of continuity."
+        }
+      },
+      {
+        "id": "wait_for_certification",
+        "label": "Delay opposition intelligence briefings until formal election certification",
+        "subtitle": "Maximizes incumbent loyalty; narrows holdover goodwill.",
+        "stance": "POLITICAL",
+        "effect": {
+          "statDeltas": { "potusApproval": 7, "senateApproval": -4 },
+          "tickerMessage": "Pentagon holds transition briefings pending official electoral certification.",
+          "outcomeSummary": "The Oval Office appreciates strict loyalty."
+        }
+      }
+    ]
+  },
+  {
+    "id": "elec_05",
+    "category": "ELECTIONS",
+    "title": "Domestic Disaster Airlift Request",
+    "briefing": "A Category-5 hurricane devastates Gulf Coast refineries and ports. Governors plead for immediate {BRANCH} heavy airlift and Navy hospital ships.",
+    "speakerId": "stakeholder-potus",
+    "speakerName": "{POTUS}",
+    "speakerRole": "President of the United States",
+    "urgency": "CRITICAL",
+    "choices": [
+      {
+        "id": "surge_ds_civil_aid",
+        "label": "Deploy Navy hospital ships and Air Force airlift wings immediately",
+        "subtitle": "Huge public confidence boost; mild short-term fatigue.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "publicConfidence": 10, "houseApproval": 6, "fatigue": 5, "budget": -3 },
+          "tickerMessage": "U.S. military airlift and Navy hospital ships spearhead Gulf Coast relief.",
+          "outcomeSummary": "Grateful coastal communities hail Pentagon speed."
+        }
+      },
+      {
+        "id": "guard_lead_only",
+        "label": "Keep active forces focused on {REGION} and mobilize State National Guard",
+        "subtitle": "Preserves warfighting readiness; looks detached on TV.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "readiness": 3, "publicConfidence": -5, "houseApproval": -3 },
+          "tickerMessage": "DoD assigns hurricane relief primarily to State National Guard units.",
+          "outcomeSummary": "Active theater posture stays untouched amid local criticism."
+        }
+      }
+    ]
+  },
+  {
+    "id": "elec_06",
+    "category": "ELECTIONS",
+    "title": "Campus Protests Over Defense Research",
+    "briefing": "Student demonstrations disrupt university AI laboratories working on Pentagon {BRANCH} drone navigation contracts.",
+    "speakerId": "press-corps",
+    "speakerName": "Hannah Lindqvist",
+    "speakerRole": "National Media Desk",
+    "urgency": "ROUTINE",
+    "choices": [
+      {
+        "id": "open_academic_dialogue",
+        "label": "Host transparent defense-ethics town halls explaining defensive applications",
+        "subtitle": "Calms campus tension and preserves research talent.",
+        "stance": "DOVE",
+        "effect": {
+          "statDeltas": { "publicConfidence": 5, "intel": 4, "pc": -2 },
+          "tickerMessage": "Pentagon research chief holds open ethics forums on university AI partnerships.",
+          "outcomeSummary": "Most university labs keep vital defensive projects running."
+        }
+      },
+      {
+        "id": "shift_to_national_labs",
+        "label": "Relocate sensitive contracts to secure federal national laboratories",
+        "subtitle": "Eliminates disruption cleanly at minor budget cost.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "budget": -3, "readiness": 4, "potusApproval": 3 },
+          "tickerMessage": "DoD shifts sensitive autonomy research into secure national labs.",
+          "outcomeSummary": "Classified milestones stay firmly on schedule."
+        }
+      }
+    ]
+  },
+  {
+    "id": "elec_07",
+    "category": "ELECTIONS",
+    "title": "Bipartisan Senate Holdover Trial Balloon",
+    "briefing": "A prominent political column floats you as the rare Pentagon chief capable of serving across party lines in a future administration—triggering suspicious glances in the West Wing.",
+    "speakerId": "stakeholder-senate",
+    "speakerName": "Leader Thomas Caldwell",
+    "speakerRole": "Senate Majority Leader",
+    "urgency": "ROUTINE",
+    "choices": [
+      {
+        "id": "serve_the_country",
+        "label": "Say simply: 'I serve the Constitution and the troops, one day at a time'",
+        "subtitle": "Boosts Senate standing and Legacy Score cleanly.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "senateApproval": 6, "legacyScore": 6, "publicConfidence": 4 },
+          "tickerMessage": "SecDef's understated constitutional answer wins praise across Capitol Hill.",
+          "outcomeSummary": "Your bipartisan stature grows quietly."
+        }
+      },
+      {
+        "id": "pledge_exclusive_loyalty",
+        "label": "Reaffirm total personal loyalty to {POTUS}'s agenda",
+        "subtitle": "Eliminates West Wing suspicion immediately.",
+        "stance": "POLITICAL",
+        "effect": {
+          "statDeltas": { "potusApproval": 8, "senateApproval": -3 },
+          "tickerMessage": "SecDef dismisses holdover chatter, pledges full backing to White House.",
+          "outcomeSummary": "Oval Office warmth is immediately restored."
+        }
+      }
+    ]
+  },
+  {
+    "id": "elec_08",
+    "category": "ELECTIONS",
+    "title": "Border Airspace Cartel Drone Incursion",
+    "briefing": "Swarms of commercial quadcopters ferrying contraband jam border-patrol radar along the southern frontier, prompting governors to request {BRANCH} counter-drone batteries.",
+    "speakerId": "stakeholder-house",
+    "speakerName": "Speaker Denise Okafor",
+    "speakerRole": "House Leadership",
+    "urgency": "ELEVATED",
+    "choices": [
+      {
+        "id": "loan_counter_uas_tech",
+        "label": "Loan electronic counter-drone jammers & training to DHS under Title 10",
+        "subtitle": "Respects Posse Comitatus while solving the threat cleanly.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "houseApproval": 6, "publicConfidence": 5, "budget": -2 },
+          "tickerMessage": "Pentagon transfers counter-drone jamming gear to border security agencies.",
+          "outcomeSummary": "Incursions plunge without pulling combat troops off foreign watch."
+        }
+      },
+      {
+        "id": "deploy_active_brigade",
+        "label": "Deploy an active-duty military detachment to the border airspace",
+        "subtitle": "High visibility for {POTUS}; adds fatigue and Senate debate.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "potusApproval": 6, "fatigue": 5, "senateApproval": -4 },
+          "tickerMessage": "Active-duty counter-UAS detachment deploys to southern frontier.",
+          "outcomeSummary": "Border skies clear fast amid heated Posse Comitatus debates."
+        }
+      }
+    ]
+  },
+  {
+    "id": "elec_09",
+    "category": "ELECTIONS",
+    "title": "Defense Stock Surge Ethics Scrutiny",
+    "briefing": "Following high-profile strikes in {REGION}, defense equities jump 14% and populist lawmakers accuse Pentagon leadership of cozying up to Wall Street primes.",
+    "speakerId": "press-corps",
+    "speakerName": "Hannah Lindqvist",
+    "speakerRole": "Financial Desk",
+    "urgency": "ROUTINE",
+    "choices": [
+      {
+        "id": "publish_blind_trust",
+        "label": "Release full blind-trust financial disclosures and cap contractor bonuses",
+        "subtitle": "Neutralizes populist criticism and boosts public trust.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "publicConfidence": 7, "houseApproval": 5, "legacyScore": 3 },
+          "tickerMessage": "SecDef publishes full divestment audit and ties contractor fees to on-time delivery.",
+          "outcomeSummary": "Critics move on as ethics groups endorse your transparency."
+        }
+      },
+      {
+        "id": "credit_deterrence_industry",
+        "label": "Defend the arsenal of democracy as vital to national survival",
+        "subtitle": "Reassures defense hawks and industrial base.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "readiness": 3, "senateApproval": 3, "publicConfidence": -3 },
+          "tickerMessage": "Pentagon defends U.S. defense industrial surge as essential deterrence.",
+          "outcomeSummary": "Supply-chain partners maintain rapid production tempo."
+        }
+      }
+    ]
+  },
+  {
+    "id": "elec_10",
+    "category": "ELECTIONS",
+    "title": "State of the Union Designated Survivor",
+    "briefing": "The White House taps you as Designated Survivor for the State of the Union—just as {SYNDICATE} communications spike abnormally in {REGION}.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Gen. Marcus Vance-Kerr",
+    "speakerRole": "Chairman, Joint Chiefs",
+    "urgency": "ELEVATED",
+    "choices": [
+      {
+        "id": "command_from_raven_rock",
+        "label": "Operate from Raven Rock bunker with full live orbital link to {REGION}",
+        "subtitle": "Demonstrates rock-solid nuclear & continuity command.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "readiness": 5, "intel": 6, "publicConfidence": 4 },
+          "tickerMessage": "Continuity-of-government watch completes flawlessly during State of the Union.",
+          "outcomeSummary": "Hostile chatter fizzles faced with airtight U.S. readiness."
+        }
+      },
+      {
+        "id": "delegate_designated_role",
+        "label": "Ask {POTUS} to name another Cabinet secretary so you stay in the Situation Room",
+        "subtitle": "Keeps direct hands on {REGION} ops; minor protocol friction.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "intel": 9, "potusApproval": -2, "readiness": 4 },
+          "tickerMessage": "SecDef remains in Pentagon Situation Room to monitor active theater chatter.",
+          "outcomeSummary": "Your direct watch intercepts a hostile logistics convoy."
+        }
+      }
+    ]
+  },
+  {
+    "id": "elec_11",
+    "category": "ELECTIONS",
+    "title": "Lame-Duck Lame-Teeth Deterrence Test",
+    "briefing": "Adversaries gamble that Washington election distractions will slow Pentagon responses in {REGION}, massing fast-attack boats near allied merchant lanes.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Gen. Marcus Vance-Kerr",
+    "speakerRole": "Chairman, Joint Chiefs",
+    "urgency": "CRITICAL",
+    "conditions": [{ "stat": "weekInTerm", "op": "gte", "value": 90 }],
+    "choices": [
+      {
+        "id": "instant_no_notice_drill",
+        "label": "Launch a no-notice joint Air/Navy readiness surge over {REGION}",
+        "subtitle": "Proves America never sleeps during election season.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "alliedTrust": 8, "publicConfidence": 6, "fatigue": 5, "budget": -3 },
+          "tickerMessage": "No-notice U.S. carrier and stealth surge deters election-season maritime probe.",
+          "outcomeSummary": "Fast-attack boats retreat to port before dusk."
+        }
+      },
+      {
+        "id": "bipartisan_joint_warning",
+        "label": "Issue a joint statement signed by both Senate party leaders warning adversaries",
+        "subtitle": "Zero fatigue cost; showcases ironclad American unity.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "alliedTrust": 7, "senateApproval": 6, "pc": -3, "legacyScore": 5 },
+          "tickerMessage": "Bipartisan Capitol Hill & Pentagon warning halts hostile maritime buildup.",
+          "outcomeSummary": "Adversaries miscalculated American political resolve."
+        }
+      }
+    ]
+  },
+  {
+    "id": "elec_12",
+    "category": "ELECTIONS",
+    "title": "National Security Town Hall Endorsement",
+    "briefing": "Veterans organizations across five battleground states invite you to deliver a keynote on service, deterrence, and constitutional duty.",
+    "speakerId": "stakeholder-potus",
+    "speakerName": "{POTUS}",
+    "speakerRole": "President of the United States",
+    "urgency": "ROUTINE",
+    "choices": [
+      {
+        "id": "honor_service_above_party",
+        "label": "Deliver an uplifting, strictly nonpartisan tribute to service families",
+        "subtitle": "Lifts public trust, force morale, and Legacy Score.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "publicConfidence": 7, "fatigue": -4, "legacyScore": 5 },
+          "tickerMessage": "SecDef receives standing ovation at national veterans convention.",
+          "outcomeSummary": "Enlistment inquiries tick up nationwide."
+        }
+      },
+      {
+        "id": "decline_to_focus_ops",
+        "label": "Send video remarks and stay locked in the Pentagon reviewing {SYNDICATE} files",
+        "subtitle": "Extra intel focus with zero political risk.",
+        "stance": "COVERT",
+        "effect": {
+          "statDeltas": { "intel": 7, "readiness": 3 },
+          "tickerMessage": "SecDef remains at Pentagon desk overseeing active intelligence sweeps.",
+          "outcomeSummary": "Analysts pinpoint two new hostile courier routes."
+        }
+      }
+    ]
+  }
+]

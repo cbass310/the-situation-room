@@ -1,0 +1,728 @@
+[
+  {
+    "id": "syn_01a",
+    "category": "SYNDICATE",
+    "title": "Disguised Container Freighter Intercept",
+    "briefing": "Space Force thermal imaging flags a Panama-flagged container ship in {REGION} carrying concealed anti-ship cruise launchers operated by {SYNDICATE}, alongside 40 civilian crew.",
+    "speakerId": "dni-director",
+    "speakerName": "Director Priya Subramanian",
+    "speakerRole": "Director of National Intelligence",
+    "urgency": "CRITICAL",
+    "conditions": [{ "stat": "activeSyndicates", "op": "gte", "value": 1 }],
+    "choices": [
+      {
+        "id": "vbss_marine_boarding",
+        "label": "Dispatch Marine VBSS boarding helicopters under STRICT ROE",
+        "subtitle": "Zero civilian casualties; captures live intel and launchers intact.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "intel": 14, "alliedTrust": 7, "fatigue": 5, "budget": -2 },
+          "setFlags": ["freighter_boarded"],
+          "followUpEventId": "syn_01b",
+          "delayWeeks": 2,
+          "tickerMessage": "Marine boarding team seizes disguised syndicate missile freighter intact.",
+          "outcomeSummary": "Civilian crew rescued; captured encrypted laptops yield fresh leads."
+        }
+      },
+      {
+        "id": "disable_propulsion_strike",
+        "label": "Order a precision air strike on the stern rudder to strand the vessel",
+        "subtitle": "Faster and lower troop risk; higher diplomatic scrutiny.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "intel": 6, "potusApproval": 5, "alliedTrust": -4 },
+          "setFlags": ["freighter_disabled"],
+          "followUpEventId": "syn_01b",
+          "delayWeeks": 2,
+          "tickerMessage": "Precision strike disables suspected syndicate missile carrier at sea.",
+          "outcomeSummary": "Vessel neutralized before launchers could fire; maritime insurers buzz."
+        }
+      }
+    ]
+  },
+  {
+    "id": "syn_01b",
+    "category": "SYNDICATE",
+    "title": "Captured Ship Manifest Exposes Shell Bank",
+    "briefing": "Forensics from the intercepted {SYNDICATE} freighter uncover a Swiss-Caribbean escrow account financing drone assembly in {REGION}.",
+    "speakerId": "dni-director",
+    "speakerName": "Director Priya Subramanian",
+    "speakerRole": "Treasury / IC Fusion Cell",
+    "urgency": "ELEVATED",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "freeze_global_accounts",
+        "label": "Trigger coordinated G7 asset freeze starving {SYNDICATE} payroll",
+        "subtitle": "Boosts Allied Trust and slows syndicate operations.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "alliedTrust": 7, "intel": 8, "pc": 4 },
+          "followUpEventId": "syn_01c",
+          "delayWeeks": 3,
+          "tickerMessage": "Allied treasuries freeze $420M in shell accounts linked to hostile syndicate.",
+          "outcomeSummary": "Syndicate mercenary defections begin within days."
+        }
+      },
+      {
+        "id": "monitor_transactions_live",
+        "label": "Keep the account open under Space/Cyber surveillance to map safe houses",
+        "subtitle": "Massive intel surge straight toward Leader tier.",
+        "stance": "COVERT",
+        "effect": {
+          "statDeltas": { "intel": 16, "alliedTrust": -2 },
+          "followUpEventId": "syn_01c",
+          "delayWeeks": 3,
+          "tickerMessage": "Covert financial surveillance tracks hostile syndicate payroll straight to safe houses.",
+          "outcomeSummary": "Payment pings illuminate hidden logistics depots across theater."
+        }
+      }
+    ]
+  },
+  {
+    "id": "syn_01c",
+    "category": "SYNDICATE",
+    "title": "Syndicate Defector Offers Key Cipher",
+    "briefing": "Squeezed by your maritime and financial offensive, a mid-level {SYNDICATE} quartermaster slips into a U.S. consulate near {REGION} offering live command-bunker frequencies in exchange for asylum.",
+    "speakerId": "dni-director",
+    "speakerName": "Director Priya Subramanian",
+    "speakerRole": "Director of National Intelligence",
+    "urgency": "CRITICAL",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "exfiltrate_defector",
+        "label": "Authorize covert Marine/Air Force exfiltration and full witness protection",
+        "subtitle": "Major intel breakthrough unlocking higher hierarchy tiers.",
+        "stance": "COVERT",
+        "effect": {
+          "statDeltas": { "intel": 18, "budget": -2, "legacyScore": 4 },
+          "tickerMessage": "High-value syndicate quartermaster exfiltrated; encryption keys cracked.",
+          "outcomeSummary": "Intelligence penetration surges across the hostile network."
+        }
+      },
+      {
+        "id": "vet_via_allied_liaison",
+        "label": "Run joint vetting with regional intelligence partners to rule out double agent",
+        "subtitle": "Safer operational discipline; boosts Allied Trust.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "intel": 11, "alliedTrust": 7 },
+          "tickerMessage": "Joint U.S.-allied debrief confirms authenticity of syndicate defector intel.",
+          "outcomeSummary": "Verified coordinates flow directly to theater targeting desks."
+        }
+      }
+    ]
+  },
+  {
+    "id": "syn_02a",
+    "category": "SYNDICATE",
+    "title": "American Aid Workers Taken Hostage",
+    "briefing": "{SYNDICATE} militants abduct three American medical engineers near {REGION} and post a 72-hour ransom ultimatum demanding U.S. naval withdrawal.",
+    "speakerId": "stakeholder-potus",
+    "speakerName": "{POTUS}",
+    "speakerRole": "President of the United States",
+    "urgency": "CRITICAL",
+    "conditions": [{ "stat": "activeSyndicates", "op": "gte", "value": 1 }],
+    "choices": [
+      {
+        "id": "prep_hvt_rescue",
+        "label": "Task Space Force ISR & Marine Raiders to lock location for night rescue",
+        "subtitle": "Upholds no-concessions policy and prepares kinetic rescue.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "intel": 10, "fatigue": 6, "potusApproval": 5 },
+          "followUpEventId": "syn_02b",
+          "delayWeeks": 2,
+          "tickerMessage": "Pentagon stages rapid-response rescue package following hostage crisis.",
+          "outcomeSummary": "Orbital thermal sweeps narrow the compound to three structures."
+        }
+      },
+      {
+        "id": "backchannel_mediator",
+        "label": "Pair {SEC_STATE} regional mediators with covert drone overwatch",
+        "subtitle": "Lower casualty risk; buys time to locate hostages safely.",
+        "stance": "DOVE",
+        "effect": {
+          "statDeltas": { "secStateApproval": 6, "alliedTrust": 5, "intel": 6 },
+          "followUpEventId": "syn_02b",
+          "delayWeeks": 2,
+          "tickerMessage": "Regional mediators open urgent channel as U.S. drones track abductors.",
+          "outcomeSummary": "Hostage proof-of-life confirmed while raiders refine extraction plan."
+        }
+      }
+    ]
+  },
+  {
+    "id": "syn_02b",
+    "category": "SYNDICATE",
+    "title": "Window Opens on Hostage Compound",
+    "briefing": "Overhead drones catch {SYNDICATE} guards moving the American hostages to a coastal warehouse in {REGION} under moonless cover. You have a 4-hour strike window.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Gen. Marcus Vance-Kerr",
+    "speakerRole": "Chairman, Joint Chiefs",
+    "urgency": "CRITICAL",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "greenlight_night_raid",
+        "label": "Greenlight stealth helicopter Marine rescue raid immediately",
+        "subtitle": "High-stakes glory if clean; intense leadership test.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "publicConfidence": 10, "potusApproval": 8, "legacyScore": 6, "fatigue": 6 },
+          "followUpEventId": "syn_02c",
+          "delayWeeks": 2,
+          "tickerMessage": "FLASH: U.S. Marine Raiders rescue all three American hostages in daring night raid!",
+          "outcomeSummary": "All three citizens extracted safely with zero American fatalities."
+        }
+      },
+      {
+        "id": "wait_for_negotiated_handoff",
+        "label": "Hold fire and let regional mediators complete a bloodless border handoff",
+        "subtitle": "Zero combat risk; critics whisper about leniency.",
+        "stance": "DOVE",
+        "effect": {
+          "statDeltas": { "alliedTrust": 7, "publicConfidence": 5, "potusApproval": -3 },
+          "followUpEventId": "syn_02c",
+          "delayWeeks": 2,
+          "tickerMessage": "Three abducted American aid workers released safely via allied mediation.",
+          "outcomeSummary": "Hostages return home alive without firing a shot."
+        }
+      }
+    ]
+  },
+  {
+    "id": "syn_02c",
+    "category": "SYNDICATE",
+    "title": "Post-Rescue Deterrence Briefing",
+    "briefing": "With the American hostages safely home, families and lawmakers ask how the Pentagon will prevent {SYNDICATE} from seizing citizens again in {REGION}.",
+    "speakerId": "stakeholder-senate",
+    "speakerName": "Leader Thomas Caldwell",
+    "speakerRole": "Senate Armed Services",
+    "urgency": "ROUTINE",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "standing_hostage_taskforce",
+        "label": "Establish a permanent Joint Hostage Recovery & ISR Fusion Cell",
+        "subtitle": "Boosts intel, public confidence, and bipartisan acclaim.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "budget": -3, "intel": 9, "publicConfidence": 6, "senateApproval": 5 },
+          "tickerMessage": "Pentagon stands up permanent Joint Hostage Recovery & Orbital Tracking Cell.",
+          "outcomeSummary": "Future abduction cells face near-instant geolocation."
+        }
+      },
+      {
+        "id": "retaliatory_bounty_campaign",
+        "label": "Issue $15M rewards-for-justice bounties on every {SYNDICATE} lieutenant",
+        "subtitle": "Turns syndicate informants against their own commanders.",
+        "stance": "COVERT",
+        "effect": {
+          "statDeltas": { "intel": 12, "potusApproval": 4 },
+          "tickerMessage": "U.S. posts $15M bounties on syndicate lieutenants; tip lines light up.",
+          "outcomeSummary": "Paranoia fractures hostile command cells from within."
+        }
+      }
+    ]
+  },
+  {
+    "id": "syn_03a",
+    "category": "SYNDICATE",
+    "title": "Autonomous Drone Swarm Hits Allied Port",
+    "briefing": "Thirty low-cost one-way attack drones launched by {SYNDICATE} overwhelm port cranes at an allied logistics terminal in {REGION}, injuring dockworkers.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Gen. Marcus Vance-Kerr",
+    "speakerRole": "Chairman, Joint Chiefs",
+    "urgency": "CRITICAL",
+    "conditions": [{ "stat": "activeSyndicates", "op": "gte", "value": 1 }],
+    "choices": [
+      {
+        "id": "deploy_laser_and_ew",
+        "label": "Rush directed-energy microwave & electronic warfare shields to allied ports",
+        "subtitle": "Solves cost-exchange ratio cleanly; boosts Allied Trust.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "budget": -4, "alliedTrust": 8, "readiness": 5 },
+          "followUpEventId": "syn_03b",
+          "delayWeeks": 3,
+          "tickerMessage": "Pentagon deploys mobile counter-swarm electronic shields to allied ports.",
+          "outcomeSummary": "Cheap hostile drones drop out of the sky without burning million-dollar missiles."
+        }
+      },
+      {
+        "id": "strike_launch_warehouses",
+        "label": "Authorize immediate retaliatory stealth sorties on suspected launch depots",
+        "subtitle": "Re-establishes fierce deterrence; risks collateral scrutiny.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "potusApproval": 6, "readiness": -2, "fatigue": 5, "alliedTrust": -3 },
+          "followUpEventId": "syn_03b",
+          "delayWeeks": 3,
+          "tickerMessage": "U.S. stealth sorties flatten hostile drone launch depots after port attack.",
+          "outcomeSummary": "Drone launch cadence plunges by 70% overnight."
+        }
+      }
+    ]
+  },
+  {
+    "id": "syn_03b",
+    "category": "SYNDICATE",
+    "title": "Black-Market Micro-Turbine Trail",
+    "briefing": "Debris recovered from the {SYNDICATE} drone swarm contains commercial micro-turbines routed through front companies in three neutral ports.",
+    "speakerId": "dni-director",
+    "speakerName": "Director Priya Subramanian",
+    "speakerRole": "Director of National Intelligence",
+    "urgency": "ELEVATED",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "sanction_front_firms",
+        "label": "Coordinate international customs seizures choking off drone engines",
+        "subtitle": "Cripples syndicate supply chain cleanly.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "alliedTrust": 6, "intel": 9, "publicConfidence": 3 },
+          "followUpEventId": "syn_03c",
+          "delayWeeks": 3,
+          "tickerMessage": "Allied customs seize 400 smuggled drone micro-turbines bound for syndicate.",
+          "outcomeSummary": "Syndicate drone factories grind to a halt."
+        }
+      },
+      {
+        "id": "sabotage_firmware",
+        "label": "Insert covert supply-chain kill-switches into the next engine batch",
+        "subtitle": "Brutal covert move that blindsides hostile operators.",
+        "stance": "COVERT",
+        "effect": {
+          "statDeltas": { "intel": 13, "readiness": 4, "pc": -3 },
+          "followUpEventId": "syn_03c",
+          "delayWeeks": 3,
+          "tickerMessage": "Hostile drone launch suffers inexplicable mass guidance failure at takeoff.",
+          "outcomeSummary": "Syndicate commanders suspect internal betrayal and purge their own engineers."
+        }
+      }
+    ]
+  },
+  {
+    "id": "syn_03c",
+    "category": "SYNDICATE",
+    "title": "Counter-Swarm Coalition Standard",
+    "briefing": "Impressed by your defense of {REGION} ports, 14 partner nations ask to buy U.S. counter-swarm radar pods and link into a shared early-warning grid.",
+    "speakerId": "stakeholder-secstate",
+    "speakerName": "{SEC_STATE}",
+    "speakerRole": "Secretary of State",
+    "urgency": "ROUTINE",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "launch_regional_shield",
+        "label": "Approve Foreign Military Sales and link allied counter-drone radars",
+        "subtitle": "Generates Treasury revenue, Allied Trust, and passive intel.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "budget": 7, "alliedTrust": 9, "intel": 8, "legacyScore": 4 },
+          "tickerMessage": "14 allied nations link into U.S.-built regional counter-drone warning grid.",
+          "outcomeSummary": "Hostile drone swarms lose surprise across the entire theater."
+        }
+      },
+      {
+        "id": "us_units_first",
+        "label": "Hold export deliveries until all five U.S. branches finish upgrading first",
+        "subtitle": "Prioritizes immediate U.S. readiness over allied sales.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "readiness": 7, "houseApproval": 4, "alliedTrust": -3 },
+          "tickerMessage": "Pentagon prioritizes domestic counter-drone deployments ahead of allied exports.",
+          "outcomeSummary": "U.S. bases achieve airtight short-range air defense."
+        }
+      }
+    ]
+  },
+  {
+    "id": "syn_04a",
+    "category": "SYNDICATE",
+    "title": "Undersea Data Cable Severance",
+    "briefing": "Commercial trawlers secretly chartered by {SYNDICATE} drag anchors across two transcontinental fiber-optic cables in {REGION}, knocking out regional banking and cloud relays.",
+    "speakerId": "dni-director",
+    "speakerName": "Director Priya Subramanian",
+    "speakerRole": "Director of National Intelligence",
+    "urgency": "CRITICAL",
+    "conditions": [{ "stat": "activeSyndicates", "op": "gte", "value": 1 }],
+    "choices": [
+      {
+        "id": "deploy_sub_patrol",
+        "label": "Dispatch Navy attack submarines & seabed drones to shadow suspicious trawlers",
+        "subtitle": "Secures seabed infrastructure and exposes hostile vessels.",
+        "stance": "COVERT",
+        "effect": {
+          "statDeltas": { "intel": 11, "alliedTrust": 6, "fatigue": 4 },
+          "followUpEventId": "syn_04b",
+          "delayWeeks": 3,
+          "tickerMessage": "U.S. undersea patrols intercept covert cable-sabotage trawlers.",
+          "outcomeSummary": "Seabed cameras catch hostile divers red-handed."
+        }
+      },
+      {
+        "id": "reroute_via_space_force",
+        "label": "Activate Space Force optical-laser satellite relays to restore allied data",
+        "subtitle": "Instant resilience showcase for orbital command.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "alliedTrust": 8, "publicConfidence": 5, "budget": -3 },
+          "followUpEventId": "syn_04b",
+          "delayWeeks": 3,
+          "tickerMessage": "Space Force laser relays restore severed regional financial traffic in 2 hours.",
+          "outcomeSummary": "Global markets praise American orbital redundancy."
+        }
+      }
+    ]
+  },
+  {
+    "id": "syn_04b",
+    "category": "SYNDICATE",
+    "title": "Subsea Salvage Vessel Standoff",
+    "briefing": "A hostile auxiliary ship attempts to intimidate unarmed allied cable-repair vessels trying to splice the damaged seabed lines in {REGION}.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Gen. Marcus Vance-Kerr",
+    "speakerRole": "Chairman, Joint Chiefs",
+    "urgency": "ELEVATED",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "destroyer_close_escort",
+        "label": "Station an Aegis destroyer within 500 yards of the repair ship",
+        "subtitle": "Unmistakable shield allowing immediate cable repair.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "alliedTrust": 7, "potusApproval": 5, "fatigue": 3 },
+          "followUpEventId": "syn_04c",
+          "delayWeeks": 2,
+          "tickerMessage": "U.S. Aegis destroyer escorts allied cable-repair ship; hostile craft withdraws.",
+          "outcomeSummary": "Repair crews finish splicing ahead of schedule."
+        }
+      },
+      {
+        "id": "maritime_tribunal_escort",
+        "label": "Pair coastal patrol boats with international maritime legal observers",
+        "subtitle": "Lower escalation risk while documenting hostile violations.",
+        "stance": "DOVE",
+        "effect": {
+          "statDeltas": { "alliedTrust": 5, "secStateApproval": 5, "intel": 4 },
+          "followUpEventId": "syn_04c",
+          "delayWeeks": 2,
+          "tickerMessage": "Multinational patrol and legal monitors oversee seabed cable restoration.",
+          "outcomeSummary": "Hostile crew backs off rather than risk international tribunal footage."
+        }
+      }
+    ]
+  },
+  {
+    "id": "syn_04c",
+    "category": "SYNDICATE",
+    "title": "Seabed Acoustic Sensor Network",
+    "briefing": "To prevent future cable attacks by {SYNDICATE}, Navy and Space Force propose laying a permanent AI acoustic seabed monitoring web across chokepoints.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Gen. Marcus Vance-Kerr",
+    "speakerRole": "Chairman, Joint Chiefs",
+    "urgency": "ROUTINE",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "build_seabed_web",
+        "label": "Fund the $4B Allied Seabed Acoustic Grid",
+        "subtitle": "Permanent intel and Allied Trust boost across maritime theaters.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "budget": -4, "intel": 10, "alliedTrust": 8, "legacyScore": 4 },
+          "tickerMessage": "U.S. and allies deploy permanent acoustic seabed cable-defense grid.",
+          "outcomeSummary": "No unauthorized anchor drag will go undetected again."
+        }
+      },
+      {
+        "id": "private_telecom_funding",
+        "label": "Require tech & telecom giants to co-fund sensor maintenance",
+        "subtitle": "Protects Pentagon cash while sharing intel feeds.",
+        "stance": "POLITICAL",
+        "effect": {
+          "statDeltas": { "budget": 2, "intel": 6, "houseApproval": 5 },
+          "tickerMessage": "Global telecom consortium co-funds Pentagon seabed defense sensors.",
+          "outcomeSummary": "Fiscal hawks cheer the public-private security model."
+        }
+      }
+    ]
+  },
+  {
+    "id": "syn_05",
+    "category": "SYNDICATE",
+    "title": "GPS Spoofing Chaos in Civil Aviation",
+    "briefing": "{SYNDICATE} mobile jammers near {REGION} spoof commercial airline GPS signals, nearly causing two passenger airliners to drift into restricted airspace.",
+    "speakerId": "dni-director",
+    "speakerName": "Director Priya Subramanian",
+    "speakerRole": "USSPACECOM",
+    "urgency": "CRITICAL",
+    "choices": [
+      {
+        "id": "geolocate_and_jam_back",
+        "label": "Use Space Force geolocation to fry the jammer vans via electronic attack",
+        "subtitle": "Restores aviation safety immediately and yields targeting data.",
+        "stance": "COVERT",
+        "effect": {
+          "statDeltas": { "intel": 10, "alliedTrust": 7, "publicConfidence": 5 },
+          "tickerMessage": "Space Force neutralizes hostile GPS-spoofing vans threatening civil aviation.",
+          "outcomeSummary": "Commercial flight corridors clear instantly."
+        }
+      },
+      {
+        "id": "issue_faa_notam",
+        "label": "Reroute civilian aviation corridors and expose the perpetrators at ICAO",
+        "subtitle": "Zero kinetic escalation; airlines absorb detour costs.",
+        "stance": "DOVE",
+        "effect": {
+          "statDeltas": { "alliedTrust": 4, "secStateApproval": 4, "publicConfidence": -2 },
+          "tickerMessage": "Aviation regulators reroute flights after U.S. exposes hostile GPS spoofing.",
+          "outcomeSummary": "Passenger safety preserved without crossing red lines."
+        }
+      }
+    ]
+  },
+  {
+    "id": "syn_06",
+    "category": "SYNDICATE",
+    "title": "Cryptocurrency Ransomware Heist",
+    "briefing": "{SYNDICATE} hackers siphon $180M from an allied maritime exchange to bankroll new missile purchases in {REGION}.",
+    "speakerId": "dni-director",
+    "speakerName": "Director Priya Subramanian",
+    "speakerRole": "Director of National Intelligence",
+    "urgency": "ELEVATED",
+    "choices": [
+      {
+        "id": "cyber_wallet_clawback",
+        "label": "Authorize Cyber Command to execute a live blockchain private-key clawback",
+        "subtitle": "Recovers stolen funds and humiliates syndicate financiers.",
+        "stance": "COVERT",
+        "effect": {
+          "statDeltas": { "intel": 11, "alliedTrust": 7, "budget": 3 },
+          "tickerMessage": "U.S. Cyber Command claws back $180M in stolen crypto from hostile syndicate.",
+          "outcomeSummary": "Financier network reels from the sudden liquidity collapse."
+        }
+      },
+      {
+        "id": "trace_offramps",
+        "label": "Track the coins into physical cash-out brokers to unmask hidden lieutenants",
+        "subtitle": "Huge intel boost toward next hierarchy unlock.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "intel": 15, "alliedTrust": 2 },
+          "tickerMessage": "Blockchain forensics unmask key syndicate money-laundering brokers.",
+          "outcomeSummary": "Previously anonymous lieutenants now have verified faces and addresses."
+        }
+      }
+    ]
+  },
+  {
+    "id": "syn_07",
+    "category": "SYNDICATE",
+    "title": "Proxy Rocket Barrage on Forward Base",
+    "briefing": "{SYNDICATE} cells fire a dozen 122mm rockets toward a joint coalition outpost in {REGION}. C-RAM interceptors knock down 11; one impacts a motor pool with minor injuries.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Gen. Marcus Vance-Kerr",
+    "speakerRole": "Chairman, Joint Chiefs",
+    "urgency": "CRITICAL",
+    "choices": [
+      {
+        "id": "proportional_counterbattery",
+        "label": "Authorize immediate counter-battery precision strikes on the launch trucks",
+        "subtitle": "Reinforces deterrence cleanly under STANDARD ROE.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "potusApproval": 5, "readiness": 2, "intel": 6, "publicConfidence": 3 },
+          "tickerMessage": "Coalition air assets destroy hostile rocket launchers within 20 minutes of barrage.",
+          "outcomeSummary": "Launch crews neutralized before they can reload."
+        }
+      },
+      {
+        "id": "harden_bunkers_and_hunt",
+        "label": "Harden base shelters and hold fire until Space Force tracks the senior planner",
+        "subtitle": "Patient strategy yielding deeper leadership intelligence.",
+        "stance": "COVERT",
+        "effect": {
+          "statDeltas": { "intel": 12, "budget": -2, "potusApproval": -3 },
+          "tickerMessage": "Pentagon upgrades forward air defenses while tracking hostile cell leadership.",
+          "outcomeSummary": "Patience pays off as surveillance traces couriers back to a command bunker."
+        }
+      }
+    ]
+  },
+  {
+    "id": "syn_08",
+    "category": "SYNDICATE",
+    "title": "Illicit Dual-Use Arms Cargo Plane",
+    "briefing": "Allied radar spots a darkened Ilyushin transport hauling Iranian/rogue drone optics for {SYNDICATE} across disputed airspace near {REGION}.",
+    "speakerId": "dni-director",
+    "speakerName": "Director Priya Subramanian",
+    "speakerRole": "Director of National Intelligence",
+    "urgency": "ELEVATED",
+    "choices": [
+      {
+        "id": "force_diversion_escort",
+        "label": "Scramble Air Force fighters to compel diversion to an allied airbase for inspection",
+        "subtitle": "Seizes contraband without firing a shot.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "intel": 10, "alliedTrust": 6, "potusApproval": 4 },
+          "tickerMessage": "U.S. fighters divert darkened arms transport to allied runway; drone optics seized.",
+          "outcomeSummary": "Flight logs reveal three covert landing strips."
+        }
+      },
+      {
+        "id": "shadow_to_secret_strip",
+        "label": "Track the aircraft covertly to its clandestine desert unload strip",
+        "subtitle": "Unlocks safe-house intelligence at zero escalation.",
+        "stance": "COVERT",
+        "effect": {
+          "statDeltas": { "intel": 15, "alliedTrust": 1 },
+          "tickerMessage": "Orbital sensors map clandestine syndicate desert logistics hub.",
+          "outcomeSummary": "A previously unknown arms depot enters the targeting deck."
+        }
+      }
+    ]
+  },
+  {
+    "id": "syn_09",
+    "category": "SYNDICATE",
+    "title": "Double-Agent HUMINT Gamble",
+    "briefing": "A regional intelligence station reports an informant inside {SYNDICATE}'s inner circle—yet CIA analysts warn there is a 30% chance it is a trap.",
+    "speakerId": "dni-director",
+    "speakerName": "Director Priya Subramanian",
+    "speakerRole": "Director of National Intelligence",
+    "urgency": "ELEVATED",
+    "choices": [
+      {
+        "id": "cross_check_orbital",
+        "label": "Task Space Force to cross-verify one minor drop before trusting the source",
+        "subtitle": "Disciplined tradecraft yields reliable, verified intel.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "intel": 12, "readiness": 2 },
+          "tickerMessage": "Orbital cross-verification validates high-level syndicate inside source.",
+          "outcomeSummary": "Clean intelligence flows straight into target dossiers."
+        }
+      },
+      {
+        "id": "feed_deception_plan",
+        "label": "Feed the suspect source a spoofed raid schedule to test enemy reaction",
+        "subtitle": "Masterclass counterintelligence exposing hostile moles.",
+        "stance": "COVERT",
+        "effect": {
+          "statDeltas": { "intel": 14, "pc": -2 },
+          "tickerMessage": "Pentagon deception op exposes hostile counterintelligence ring.",
+          "outcomeSummary": "Hostile fighters scramble to an empty ridge while your assets map them."
+        }
+      }
+    ]
+  },
+  {
+    "id": "syn_10",
+    "category": "SYNDICATE",
+    "title": "Mercenary Recruitment Surge",
+    "briefing": "{SYNDICATE} begins hiring demobilized foreign artillery and drone veterans to stiffen defenses around its {REGION} safe houses.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Gen. Marcus Vance-Kerr",
+    "speakerRole": "Chairman, Joint Chiefs",
+    "urgency": "ELEVATED",
+    "choices": [
+      {
+        "id": "diplomatic_travel_bans",
+        "label": "Work with {SEC_STATE} to enforce Interpol red notices & passport freezes",
+        "subtitle": "Cuts mercenary flow cleanly through international law.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "alliedTrust": 7, "secStateApproval": 5, "intel": 6 },
+          "tickerMessage": "Global Interpol sweep halts foreign mercenary recruitment for hostile syndicate.",
+          "outcomeSummary": "Border arrests sever the flow of veteran specialists."
+        }
+      },
+      {
+        "id": "psyops_payroll_disruption",
+        "label": "Run cyber-psyops convincing mercenaries their syndicate commanders stole their pay",
+        "subtitle": "Sparks desertions and cheap intel tips.",
+        "stance": "COVERT",
+        "effect": {
+          "statDeltas": { "intel": 10, "budget": -1, "potusApproval": 3 },
+          "tickerMessage": "Mutiny and desertions hit hostile syndicate mercenary detachments.",
+          "outcomeSummary": "Disgruntled fighters abandon guard posts across the theater."
+        }
+      }
+    ]
+  },
+  {
+    "id": "syn_11",
+    "category": "SYNDICATE",
+    "title": "Urban Tunnel Complex Discovery",
+    "briefing": "Ground-penetrating orbital radar reveals {SYNDICATE} dug a reinforced tunnel depot beneath a dense commercial district in {REGION}.",
+    "speakerId": "dni-director",
+    "speakerName": "Director Priya Subramanian",
+    "speakerRole": "Director of National Intelligence",
+    "urgency": "CRITICAL",
+    "choices": [
+      {
+        "id": "surgical_seal_entrances",
+        "label": "Plan precision low-yield munitions to collapse outer logistics portals only",
+        "subtitle": "STRICT ROE preserving civilian life while trapping weapons.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "alliedTrust": 7, "publicConfidence": 5, "intel": 6, "legacyScore": 3 },
+          "tickerMessage": "Precision low-yield strikes seal hostile tunnel entrances with zero civilian harm.",
+          "outcomeSummary": "Weapons cache entombed cleanly under global praise."
+        }
+      },
+      {
+        "id": "bunker_buster_strike",
+        "label": "Authorize heavy bunker-busters to obliterate the entire subterranean depot",
+        "subtitle": "Maximum tactical destruction; heavy allied & media fallout.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "potusApproval": 5, "intel": 4, "alliedTrust": -8, "publicConfidence": -6 },
+          "tickerMessage": "Heavy bunker-buster strikes destroy urban syndicate depot amid international outcry.",
+          "outcomeSummary": "Depot vaporized, though diplomatic fallout hits hard."
+        }
+      }
+    ]
+  },
+  {
+    "id": "syn_12",
+    "category": "SYNDICATE",
+    "title": "Syndicate Splinter Faction Parley",
+    "briefing": "Battered by sustained U.S. operations, a rival lieutenant inside {SYNDICATE} offers to hand over the Leader's movement schedule in exchange for silent non-targeting.",
+    "speakerId": "dni-director",
+    "speakerName": "Director Priya Subramanian",
+    "speakerRole": "Director of National Intelligence",
+    "urgency": "CRITICAL",
+    "choices": [
+      {
+        "id": "take_tactical_intel_deal",
+        "label": "Accept the leader's coordinates quietly—no written immunity, just tactical delay",
+        "subtitle": "Massive intel surge unlocking the Leader tier.",
+        "stance": "COVERT",
+        "effect": {
+          "statDeltas": { "intel": 20, "pc": -3, "alliedTrust": -2 },
+          "tickerMessage": "Internal syndicate rift yields verified leadership coordinates to U.S. intelligence.",
+          "outcomeSummary": "The syndicate's supreme leader is exposed in full daylight."
+        }
+      },
+      {
+        "id": "refuse_deals_with_terror",
+        "label": "Refuse all bargains with hostile lieutenants and hunt every tier cleanly",
+        "subtitle": "Uncompromising moral high ground; boosts Legacy and Senate trust.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "legacyScore": 6, "senateApproval": 5, "publicConfidence": 5, "intel": 6 },
+          "tickerMessage": "SecDef rejects backroom deal with syndicate lieutenant, vows total dismantlement.",
+          "outcomeSummary": "Moral clarity rallies coalition resolve."
+        }
+      }
+    ]
+  }
+]

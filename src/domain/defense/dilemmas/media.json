@@ -1,0 +1,729 @@
+[
+  {
+    "id": "med_01a",
+    "category": "MEDIA",
+    "title": "Classified War Plan Leak",
+    "briefing": "A major broadsheet obtains 14 slides from a Joint Staff briefing detailing {BRANCH} target packages in {REGION} and plans to publish at 0600 tomorrow.",
+    "speakerId": "press-corps",
+    "speakerName": "Hannah Lindqvist",
+    "speakerRole": "Pentagon Press Corps Chief",
+    "urgency": "CRITICAL",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 4 }],
+    "choices": [
+      {
+        "id": "request_national_security_hold",
+        "label": "Call the managing editor directly to negotiate targeted redactions",
+        "subtitle": "Protects live forces without launching a war on the press.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "pc": -4, "publicConfidence": 3, "readiness": 2 },
+          "setFlags": ["leak_redacted_negotiation"],
+          "followUpEventId": "med_01b",
+          "delayWeeks": 2,
+          "tickerMessage": "Newspaper withholds troop coordinates after direct SecDef appeal.",
+          "outcomeSummary": "Sensitive coordinates pulled, though the broader story still hits front pages."
+        }
+      },
+      {
+        "id": "doj_leak_crackdown",
+        "label": "Demand immediate DOJ polygraph sweeps and phone-record subpoenas",
+        "subtitle": "Pleases West Wing hardliners; triggers fierce press backlash.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "potusApproval": 5, "publicConfidence": -7, "houseApproval": -4, "intel": 5 },
+          "setFlags": ["leak_polygraph_sweep"],
+          "followUpEventId": "med_01b",
+          "delayWeeks": 2,
+          "tickerMessage": "Pentagon launches sweeping polygraph investigation into war-plan leak.",
+          "outcomeSummary": "Inside leaks freeze overnight, but media coverage turns blistering."
+        }
+      }
+    ]
+  },
+  {
+    "id": "med_01b",
+    "category": "MEDIA",
+    "title": "The Whistleblower Surfaces",
+    "briefing": "A junior intelligence analyst tied to the {REGION} leak steps forward to a Senate committee claiming {BRANCH} understated collateral risk during recent targeting.",
+    "speakerId": "press-corps",
+    "speakerName": "Hannah Lindqvist",
+    "speakerRole": "National Security Correspondent",
+    "urgency": "CRITICAL",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "protect_whistleblower_channel",
+        "label": "Guarantee Inspector General whistleblower protections and review ROE",
+        "subtitle": "Steadies public trust and Senate oversight; slows strike tempo.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "publicConfidence": 6, "senateApproval": 6, "potusApproval": -4, "legacyScore": 4 },
+          "followUpEventId": "med_01c",
+          "delayWeeks": 3,
+          "tickerMessage": "SecDef pledges full legal protection for Pentagon whistleblower review.",
+          "outcomeSummary": "Editorial boards commend institutional integrity."
+        }
+      },
+      {
+        "id": "prosecute_espionage_act",
+        "label": "Refer analyst for Espionage Act prosecution to deter future leaks",
+        "subtitle": "Reinforces strict classification discipline; inflames cable news.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "potusApproval": 5, "readiness": 3, "publicConfidence": -7, "senateApproval": -5 },
+          "followUpEventId": "med_01c",
+          "delayWeeks": 3,
+          "tickerMessage": "DOJ indicts Pentagon analyst under Espionage Act following leak probe.",
+          "outcomeSummary": "Pentagon secrecy tightens while civil-liberties groups protest."
+        }
+      }
+    ]
+  },
+  {
+    "id": "med_01c",
+    "category": "MEDIA",
+    "title": "Sunday Morning Show Ambush",
+    "briefing": "You sit under studio lights on national television as the anchor plays leaked audio from the {REGION} briefing and asks whether {POTUS} misled the public about {SYNDICATE}.",
+    "speakerId": "press-corps",
+    "speakerName": "Hannah Lindqvist",
+    "speakerRole": "Sunday Broadcast Moderator",
+    "urgency": "ELEVATED",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "own_the_facts_calmly",
+        "label": "Acknowledge operational trade-offs plainly and defend troop discipline",
+        "subtitle": "Turns a hostile interview into a commanding statesman moment.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "publicConfidence": 8, "senateApproval": 5, "legacyScore": 5 },
+          "tickerMessage": "SecDef earns bipartisan praise for candid Sunday broadcast defense.",
+          "outcomeSummary": "The leak cycle burns out as voters respond to steady leadership."
+        }
+      },
+      {
+        "id": "attack_media_bias",
+        "label": "Pivot hard and accuse reporters of aiding {SYNDICATE} propaganda",
+        "subtitle": "Thrills partisan cable allies; alienates moderates and allies.",
+        "stance": "POLITICAL",
+        "effect": {
+          "statDeltas": { "potusApproval": 7, "vpApproval": 5, "publicConfidence": -6, "alliedTrust": -4 },
+          "tickerMessage": "Fiery Pentagon chief clashes with Sunday host over classified leaks.",
+          "outcomeSummary": "Base approval spikes while bipartisan credibility takes a hit."
+        }
+      }
+    ]
+  },
+  {
+    "id": "med_02a",
+    "category": "MEDIA",
+    "title": "Deepfake Strike Video Goes Viral",
+    "briefing": "Synthetic footage—traced to {SYNDICATE} botnets—falsely depicts a {BRANCH} strike hitting a civilian clinic in {REGION}. It already has 40 million views.",
+    "speakerId": "dni-director",
+    "speakerName": "Director Priya Subramanian",
+    "speakerRole": "Director of National Intelligence",
+    "urgency": "CRITICAL",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 5 }],
+    "choices": [
+      {
+        "id": "declassify_gun_camera",
+        "label": "Release time-stamped satellite & gun-camera telemetry immediately",
+        "subtitle": "Crushes the hoax fast, but reveals sensor resolution.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "publicConfidence": 7, "alliedTrust": 5, "intel": -4 },
+          "followUpEventId": "med_02b",
+          "delayWeeks": 2,
+          "tickerMessage": "Pentagon releases orbital telemetry debunking viral deepfake strike video.",
+          "outcomeSummary": "Fact-checkers and allied capitals dismantle the disinformation campaign."
+        }
+      },
+      {
+        "id": "silent_cyber_takedown",
+        "label": "Order covert cyber takedown of {SYNDICATE} media servers without comment",
+        "subtitle": "Protects sensor secrets; leaves the rumor lingering 48 hours.",
+        "stance": "COVERT",
+        "effect": {
+          "statDeltas": { "intel": 6, "publicConfidence": -5, "alliedTrust": -3 },
+          "followUpEventId": "med_02b",
+          "delayWeeks": 2,
+          "tickerMessage": "Hostile disinformation botnets go dark amid unresolved viral strike rumors.",
+          "outcomeSummary": "Botnet crippled, though street protests already flared abroad."
+        }
+      }
+    ]
+  },
+  {
+    "id": "med_02b",
+    "category": "MEDIA",
+    "title": "Allied Embassy Protest Surge",
+    "briefing": "Echoes of the viral {REGION} disinformation wave spark angry crowds outside U.S. diplomatic compounds. {SEC_STATE} requests an urgent joint press conference.",
+    "speakerId": "stakeholder-secstate",
+    "speakerName": "{SEC_STATE}",
+    "speakerRole": "Secretary of State",
+    "urgency": "ELEVATED",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "joint_press_brief",
+        "label": "Stand shoulder-to-shoulder with {SEC_STATE} to pledge independent review",
+        "subtitle": "Restores allied trust and calms overseas streets.",
+        "stance": "DOVE",
+        "effect": {
+          "statDeltas": { "alliedTrust": 8, "secStateApproval": 7, "potusApproval": -2 },
+          "followUpEventId": "med_02c",
+          "delayWeeks": 3,
+          "tickerMessage": "SecDef and SecState issue joint briefing countering regional disinformation.",
+          "outcomeSummary": "Protests subside as allied governments back the U.S. narrative."
+        }
+      },
+      {
+        "id": "deploy_marine_embassy_reinforcement",
+        "label": "Airlift Marine FAST platoons to fortify embassy perimeters",
+        "subtitle": "Projects iron resolve; elevates local tension.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "readiness": -2, "fatigue": 4, "potusApproval": 5, "alliedTrust": -3 },
+          "followUpEventId": "med_02c",
+          "delayWeeks": 3,
+          "tickerMessage": "Marine rapid-response teams reinforce diplomatic posts near hotspot.",
+          "outcomeSummary": "Embassy security holds firm without a single breach."
+        }
+      }
+    ]
+  },
+  {
+    "id": "med_02c",
+    "category": "MEDIA",
+    "title": "Counter-Disinformation Task Force",
+    "briefing": "With the deepfake episode resolved, Pentagon PAO and Space Force propose a permanent rapid-declassification desk to preempt {SYNDICATE} info-ops.",
+    "speakerId": "dni-director",
+    "speakerName": "Director Priya Subramanian",
+    "speakerRole": "Director of National Intelligence",
+    "urgency": "ROUTINE",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "fund_rapid_declass",
+        "label": "Fund the $3B Strategic Declassification Cell",
+        "subtitle": "Permanently strengthens public and allied resilience.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "budget": -3, "publicConfidence": 6, "alliedTrust": 6, "intel": 5 },
+          "tickerMessage": "Pentagon launches Strategic Declassification Cell to counter hostile info-ops.",
+          "outcomeSummary": "Future adversary propaganda campaigns face immediate forensic rebuttal."
+        }
+      },
+      {
+        "id": "rely_on_allied_intel",
+        "label": "Share forensic tools with allied press ministries at zero DoD cost",
+        "subtitle": "Saves budget while building coalition trust.",
+        "stance": "DOVE",
+        "effect": {
+          "statDeltas": { "alliedTrust": 5, "houseApproval": 3 },
+          "tickerMessage": "Allied coalition adopts shared Pentagon anti-deepfake verification standards.",
+          "outcomeSummary": "Coalition partners shoulder the public messaging burden."
+        }
+      }
+    ]
+  },
+  {
+    "id": "med_03a",
+    "category": "MEDIA",
+    "title": "Anonymous White House Knife-Fight",
+    "briefing": "An explosive profile quotes 'senior West Wing aides' calling you timid on {REGION} and hinting {VP} is already vetting replacement candidates.",
+    "speakerId": "press-corps",
+    "speakerName": "Hannah Lindqvist",
+    "speakerRole": "White House Bureau Chief",
+    "urgency": "ELEVATED",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 9 }],
+    "choices": [
+      {
+        "id": "confront_potus_privately",
+        "label": "Walk into the Oval Office and ask {POTUS} to kill the whispers",
+        "subtitle": "Direct, old-school discipline; tests Oval Office trust.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "potusApproval": 5, "vpApproval": -4, "pc": -3 },
+          "followUpEventId": "med_03b",
+          "delayWeeks": 3,
+          "tickerMessage": "White House spokesperson reaffirms President's 'full confidence' in SecDef.",
+          "outcomeSummary": "Palace intrigue pauses—for now."
+        }
+      },
+      {
+        "id": "background_counter_brief",
+        "label": "Authorize allies to brief reporters on your bipartisan Senate firewall",
+        "subtitle": "Signals you cannot be pushed out easily; stokes Cabinet rivalry.",
+        "stance": "POLITICAL",
+        "effect": {
+          "statDeltas": { "senateApproval": 6, "potusApproval": -4, "cabinetInstability": 6 },
+          "followUpEventId": "med_03b",
+          "delayWeeks": 3,
+          "tickerMessage": "Senators warn White House against ousting Pentagon chief amid crises.",
+          "outcomeSummary": "Your Senate shield holds, though West Wing aides fume."
+        }
+      }
+    ]
+  },
+  {
+    "id": "med_03b",
+    "category": "MEDIA",
+    "title": "Tell-All Book Excerpt Drops",
+    "briefing": "A former NSC staffer's book hits bookstores claiming shouting matches inside the Situation Room over {BRANCH} deployments and questioning {POTUS}'s judgment.",
+    "speakerId": "stakeholder-vp",
+    "speakerName": "{VP}",
+    "speakerRole": "Vice President",
+    "urgency": "ELEVATED",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "refuse_palace_gossip",
+        "label": "Decline comment and keep focus strictly on {SYNDICATE} threats",
+        "subtitle": "Projects steady civilian control; calms markets and allies.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "alliedTrust": 4, "publicConfidence": 4, "cabinetInstability": -5, "legacyScore": 4 },
+          "followUpEventId": "med_03c",
+          "delayWeeks": 3,
+          "tickerMessage": "SecDef brushes off tell-all book, focuses press briefing on active ops.",
+          "outcomeSummary": "Professional restraint earns quiet respect across Washington."
+        }
+      },
+      {
+        "id": "issue_sharp_denial",
+        "label": "Issue a blistering official statement calling the book fabricated",
+        "subtitle": "Pleasantly received in the Oval Office; keeps the story alive.",
+        "stance": "POLITICAL",
+        "effect": {
+          "statDeltas": { "potusApproval": 6, "publicConfidence": -4, "cabinetInstability": 4 },
+          "followUpEventId": "med_03c",
+          "delayWeeks": 3,
+          "tickerMessage": "Pentagon blasts ex-NSC aide's memoir as 'reckless fiction.'",
+          "outcomeSummary": "Oval Office cheers your defense while book sales double."
+        }
+      }
+    ]
+  },
+  {
+    "id": "med_03c",
+    "category": "MEDIA",
+    "title": "Pentagon Press Corps Walkout Threat",
+    "briefing": "After weeks of White House friction, Pentagon beat reporters protest reduced briefing access and threaten to run empty-podium broadcasts.",
+    "speakerId": "press-corps",
+    "speakerName": "Hannah Lindqvist",
+    "speakerRole": "Pentagon Press Association",
+    "urgency": "ROUTINE",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "restore_daily_gaggles",
+        "label": "Restore weekly on-camera SecDef briefings and embed slots",
+        "subtitle": "Rebuilds public confidence and press fairness.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "publicConfidence": 7, "senateApproval": 3, "legacyScore": 3 },
+          "tickerMessage": "Pentagon restores regular on-camera press briefings and theater embeds.",
+          "outcomeSummary": "Coverage turns far more measured and grounded in facts."
+        }
+      },
+      {
+        "id": "bypass_to_direct_video",
+        "label": "Bypass traditional press corps with direct Pentagon digital briefings",
+        "subtitle": "Controls the message tightly; draws sharp editorial criticism.",
+        "stance": "POLITICAL",
+        "effect": {
+          "statDeltas": { "potusApproval": 4, "publicConfidence": -4, "pc": 4 },
+          "tickerMessage": "DoD shifts toward direct digital operational updates, sidelining press room.",
+          "outcomeSummary": "Message discipline peaks, though watchdogs cry foul."
+        }
+      }
+    ]
+  },
+  {
+    "id": "med_04a",
+    "category": "MEDIA",
+    "title": "Retired Generals' Open Letter",
+    "briefing": "Twelve retired four-star generals publish an op-ed arguing your current strategy in {REGION} risks overstretching {BRANCH} and neglecting peer deterrence.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Gen. Marcus Vance-Kerr",
+    "speakerRole": "Chairman, Joint Chiefs",
+    "urgency": "ELEVATED",
+    "conditions": [{ "stat": "maxFatigue", "op": "gte", "value": 30 }],
+    "choices": [
+      {
+        "id": "invite_elders_pentagon",
+        "label": "Invite the retired commanders to a closed Pentagon red-team session",
+        "subtitle": "Disarms critics and yields real strategic insights.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "readiness": 5, "publicConfidence": 5, "senateApproval": 4, "pc": -3 },
+          "followUpEventId": "med_04b",
+          "delayWeeks": 3,
+          "tickerMessage": "SecDef hosts retired four-stars for rare Pentagon red-team review.",
+          "outcomeSummary": "Critics emerge praising your openness to hard military advice."
+        }
+      },
+      {
+        "id": "rebut_civ_mil_norm",
+        "label": "Remind the public that civilian leadership—not retired pundits—sets policy",
+        "subtitle": "Upholds civilian supremacy; sparks cable-panel debate.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "potusApproval": 5, "publicConfidence": -3, "legacyScore": 2 },
+          "followUpEventId": "med_04b",
+          "delayWeeks": 3,
+          "tickerMessage": "Pentagon chief pushes back against retired generals' op-ed.",
+          "outcomeSummary": "Constitutional scholars back civilian control; TV panels buzz."
+        }
+      }
+    ]
+  },
+  {
+    "id": "med_04b",
+    "category": "MEDIA",
+    "title": "Prime-Time Documentary Crew Access",
+    "briefing": "A prestige news network requests 72-hour embedded access aboard a {BRANCH} command deck operating near {REGION} to show the human toll on troops.",
+    "speakerId": "press-corps",
+    "speakerName": "Hannah Lindqvist",
+    "speakerRole": "Executive Producer",
+    "urgency": "ROUTINE",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "approve_embed",
+        "label": "Approve vetted embed under strict operational-security ground rules",
+        "subtitle": "Strong boost to public confidence and recruitment.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "publicConfidence": 7, "fatigue": -3, "intel": -2 },
+          "followUpEventId": "med_04c",
+          "delayWeeks": 3,
+          "tickerMessage": "Network documentary crew embeds with forward U.S. command unit.",
+          "outcomeSummary": "Raw footage of professional crews resonates nationwide."
+        }
+      },
+      {
+        "id": "deny_embed",
+        "label": "Deny embed to maintain airtight OPSEC against {SYNDICATE}",
+        "subtitle": "Protects operational secrecy with minor PR chill.",
+        "stance": "COVERT",
+        "effect": {
+          "statDeltas": { "intel": 4, "publicConfidence": -3 },
+          "followUpEventId": "med_04c",
+          "delayWeeks": 3,
+          "tickerMessage": "Pentagon denies media embed request citing elevated theater threat.",
+          "outcomeSummary": "Commanders appreciate zero distraction on the watch floor."
+        }
+      }
+    ]
+  },
+  {
+    "id": "med_04c",
+    "category": "MEDIA",
+    "title": "National Defense Poll Surge",
+    "briefing": "Following the documentary and retired-officers debate, major polling shows American voters split on global commitments versus domestic priorities.",
+    "speakerId": "stakeholder-potus",
+    "speakerName": "{POTUS}",
+    "speakerRole": "President of the United States",
+    "urgency": "ROUTINE",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "reagan_library_speech",
+        "label": "Deliver a major strategic address explaining why deterrence prevents wars",
+        "subtitle": "Elevates your statesman profile and boosts Allied Trust.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "publicConfidence": 6, "alliedTrust": 6, "legacyScore": 5 },
+          "tickerMessage": "SecDef speech frames forward deterrence as cheapest insurance against war.",
+          "outcomeSummary": "Allied capitals and editorial pages applaud the clear doctrine."
+        }
+      },
+      {
+        "id": "focus_on_homeland_cyber",
+        "label": "Highlight domestic cyber defense & shipping-cost savings for families",
+        "subtitle": "Connects national security directly to kitchen-table economics.",
+        "stance": "POLITICAL",
+        "effect": {
+          "statDeltas": { "publicConfidence": 8, "houseApproval": 5, "potusApproval": 4 },
+          "tickerMessage": "Pentagon ties maritime and cyber defense directly to U.S. inflation control.",
+          "outcomeSummary": "Domestic approval jumps across battleground districts."
+        }
+      }
+    ]
+  },
+  {
+    "id": "med_05",
+    "category": "MEDIA",
+    "title": "Podcast Viral Hot-Mic",
+    "briefing": "A two-star {BRANCH} commander is caught on a hot mic mocking a key allied defense minister's readiness ahead of a joint {REGION} exercise.",
+    "speakerId": "stakeholder-secstate",
+    "speakerName": "{SEC_STATE}",
+    "speakerRole": "Secretary of State",
+    "urgency": "ELEVATED",
+    "choices": [
+      {
+        "id": "relieve_general",
+        "label": "Relieve the general of command immediately and apologize to the ally",
+        "subtitle": "Protects Allied Trust; causes grumbling in officer ranks.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "alliedTrust": 7, "secStateApproval": 6, "readiness": -3 },
+          "tickerMessage": "SecDef relieves two-star commander after leaked remarks about ally.",
+          "outcomeSummary": "Allied capital accepts the swift accountability."
+        }
+      },
+      {
+        "id": "private_reprimand",
+        "label": "Issue a formal private reprimand while keeping the experienced officer in place",
+        "subtitle": "Preserves theater command continuity; bruises diplomatic feelings.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "readiness": 3, "alliedTrust": -6, "secStateApproval": -4 },
+          "tickerMessage": "Pentagon retains commander with formal reprimand after hot-mic incident.",
+          "outcomeSummary": "Operational team stays intact, though bilateral talks cool."
+        }
+      }
+    ]
+  },
+  {
+    "id": "med_06",
+    "category": "MEDIA",
+    "title": "Investigative Piece on Contractor Lobbyists",
+    "briefing": "Reporters publish a database showing retired Pentagon officials joining defense firms that supply {BRANCH} drones.",
+    "speakerId": "press-corps",
+    "speakerName": "Hannah Lindqvist",
+    "speakerRole": "Investigative Desk",
+    "urgency": "ROUTINE",
+    "choices": [
+      {
+        "id": "impose_cooling_off_ban",
+        "label": "Enact a strict 5-year revolving-door lobbying ban for senior DoD staff",
+        "subtitle": "Major public trust win; narrows executive recruitment pool.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "publicConfidence": 7, "senateApproval": 4, "legacyScore": 4, "pc": -2 },
+          "tickerMessage": "SecDef institutes 5-year defense-contractor cooling-off ethics rule.",
+          "outcomeSummary": "Watchdog groups hail the bold anti-corruption benchmark."
+        }
+      },
+      {
+        "id": "defend_existing_rules",
+        "label": "Point to existing ethics statutes and move on",
+        "subtitle": "Avoids internal pushback; leaves modest media drag.",
+        "stance": "POLITICAL",
+        "effect": {
+          "statDeltas": { "publicConfidence": -4, "budget": 2 },
+          "tickerMessage": "Pentagon stands by current ethics rules amid revolving-door report.",
+          "outcomeSummary": "Story fades within days without disrupting staffing."
+        }
+      }
+    ]
+  },
+  {
+    "id": "med_07",
+    "category": "MEDIA",
+    "title": "Social Media Operational Security Breach",
+    "briefing": "Troops deployed to {REGION} accidentally exposed forward radar coordinates via a popular fitness-tracking app, and {SYNDICATE} channels are already reposting the heatmap.",
+    "speakerId": "dni-director",
+    "speakerName": "Director Priya Subramanian",
+    "speakerRole": "Director of National Intelligence",
+    "urgency": "ELEVATED",
+    "choices": [
+      {
+        "id": "ban_wearables_forward",
+        "label": "Ban all personal smart devices in deployed zones & reposition radars",
+        "subtitle": "Closes vulnerability instantly; bumps short-term fatigue.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "readiness": 4, "fatigue": 4, "budget": -2 },
+          "tickerMessage": "Pentagon bans personal GPS wearables in deployed theaters after heatmap leak.",
+          "outcomeSummary": "Radar batteries relocate safely before hostile drones can lock on."
+        }
+      },
+      {
+        "id": "spoof_decoy_heatmap",
+        "label": "Turn the leak into a honey-trap with spoofed decoy GPS signatures",
+        "subtitle": "Clever covert move that baits {SYNDICATE} recon assets.",
+        "stance": "COVERT",
+        "effect": {
+          "statDeltas": { "intel": 10, "pc": -2 },
+          "tickerMessage": "U.S. cyber units exploit fitness-app breach to map hostile targeting cells.",
+          "outcomeSummary": "Hostile spotters reveal themselves chasing phantom coordinates."
+        }
+      }
+    ]
+  },
+  {
+    "id": "med_08",
+    "category": "MEDIA",
+    "title": "Casualty Photograph Front-Page Controversy",
+    "briefing": "Following tough combat engagements, a Pulitzer-winning photojournalist captures solemn Dover Air Force Base transfer photos and sparks a national debate over war costs.",
+    "speakerId": "press-corps",
+    "speakerName": "Hannah Lindqvist",
+    "speakerRole": "Pentagon Press Corps",
+    "urgency": "ELEVATED",
+    "conditions": [{ "stat": "totalCasualties", "op": "gte", "value": 3 }],
+    "choices": [
+      {
+        "id": "attend_dover_solemnly",
+        "label": "Stand personally at Dover tarmac with bereaved families, cameras allowed",
+        "subtitle": "Honors sacrifice transparently; deepens bipartisan respect.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "publicConfidence": 7, "legacyScore": 6, "senateApproval": 4 },
+          "tickerMessage": "SecDef stands vigil at Dover dignified transfer alongside military families.",
+          "outcomeSummary": "A quiet, dignified image steadies a grieving nation."
+        }
+      },
+      {
+        "id": "restrict_media_tarmac",
+        "label": "Restrict media photography at Dover citing family privacy",
+        "subtitle": "Shields White House from harsh visuals; draws censorship accusations.",
+        "stance": "POLITICAL",
+        "effect": {
+          "statDeltas": { "potusApproval": 3, "publicConfidence": -7, "legacyScore": -4 },
+          "tickerMessage": "Pentagon limits press coverage at Dover Air Force Base transfers.",
+          "outcomeSummary": "Editorial outrage intensifies around perceived secrecy."
+        }
+      }
+    ]
+  },
+  {
+    "id": "med_09",
+    "category": "MEDIA",
+    "title": "Cable News Armchair Escalation",
+    "briefing": "Prime-time commentators accuse the Pentagon of 'leading from behind' after {SYNDICATE} releases a propaganda video taunting {BRANCH} patrols in {REGION}.",
+    "speakerId": "stakeholder-vp",
+    "speakerName": "{VP}",
+    "speakerRole": "Vice President",
+    "urgency": "ROUTINE",
+    "choices": [
+      {
+        "id": "ignore_pundits",
+        "label": "Ignore cable chatter and execute strictly on verified intelligence",
+        "subtitle": "Protects operational discipline; slightly dips short-term West Wing mood.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "alliedTrust": 4, "intel": 4, "potusApproval": -2, "legacyScore": 3 },
+          "tickerMessage": "Pentagon declines to rush strikes in response to syndicate propaganda.",
+          "outcomeSummary": "Commanders appreciate discipline over cable-news theater."
+        }
+      },
+      {
+        "id": "stage_show_of_force",
+        "label": "Fly a visible bomber deterrence patrol over {REGION} for the evening news",
+        "subtitle": "Projects instant muscle; consumes budget and fatigue.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "budget": -3, "fatigue": 4, "potusApproval": 5, "publicConfidence": 4 },
+          "tickerMessage": "U.S. strategic bombers execute high-visibility deterrence pass over theater.",
+          "outcomeSummary": "Cable panels pivot to praise American airpower."
+        }
+      }
+    ]
+  },
+  {
+    "id": "med_10",
+    "category": "MEDIA",
+    "title": "AI Autonomous Targeting Ethics Exposé",
+    "briefing": "A Silicon Valley whistleblower leaks internal slides showing Space Force testing AI-assisted target cueing against {SYNDICATE} launch trucks.",
+    "speakerId": "press-corps",
+    "speakerName": "Hannah Lindqvist",
+    "speakerRole": "Tech & Defense Reporter",
+    "urgency": "ELEVATED",
+    "choices": [
+      {
+        "id": "human_in_the_loop_pledge",
+        "label": "Publish a binding 'Human-in-the-Loop' lethal autonomy directive",
+        "subtitle": "Reassures allies and Congress while keeping AI intel fusion.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "alliedTrust": 7, "publicConfidence": 6, "senateApproval": 4, "intel": 3 },
+          "tickerMessage": "Pentagon codifies strict Human-in-the-Loop rule for AI targeting systems.",
+          "outcomeSummary": "NATO partners adopt your ethical standard as alliance doctrine."
+        }
+      },
+      {
+        "id": "keep_algorithm_classified",
+        "label": "Classify the entire program to prevent adversaries from learning limits",
+        "subtitle": "Retains tactical edge; fuels public anxiety over killer robots.",
+        "stance": "COVERT",
+        "effect": {
+          "statDeltas": { "readiness": 4, "intel": 6, "publicConfidence": -6, "alliedTrust": -4 },
+          "tickerMessage": "DoD classifies AI targeting protocols amid congressional ethics queries.",
+          "outcomeSummary": "Algorithmic edge remains secret, though NGOs launch campaigns."
+        }
+      }
+    ]
+  },
+  {
+    "id": "med_11",
+    "category": "MEDIA",
+    "title": "Financial Markets Spooked by DEFCON Rumor",
+    "briefing": "An unverified wire flash claiming the Pentagon raised DEFCON posture sends crude oil up 11% and global equities tumbling in afternoon trading.",
+    "speakerId": "stakeholder-potus",
+    "speakerName": "{POTUS}",
+    "speakerRole": "President of the United States",
+    "urgency": "CRITICAL",
+    "choices": [
+      {
+        "id": "calm_press_gaggle",
+        "label": "Step to the Pentagon podium within 15 minutes to clarify posture calmly",
+        "subtitle": "Steadies global markets and earns White House gratitude.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "publicConfidence": 6, "potusApproval": 6, "alliedTrust": 4 },
+          "tickerMessage": "Markets rebound after SecDef dispels false DEFCON escalation rumor.",
+          "outcomeSummary": "Equities recover before the closing bell."
+        }
+      },
+      {
+        "id": "strategic_ambiguity",
+        "label": "Maintain strategic ambiguity to keep {SYNDICATE} backers guessing",
+        "subtitle": "Rattles markets and allies; increases adversary caution.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "intel": 5, "publicConfidence": -5, "potusApproval": -4, "alliedTrust": -3 },
+          "tickerMessage": "Pentagon declines to confirm or deny readiness alert; oil remains elevated.",
+          "outcomeSummary": "Adversaries pull back radars, though Wall Street and the West Wing fume."
+        }
+      }
+    ]
+  },
+  {
+    "id": "med_12",
+    "category": "MEDIA",
+    "title": "Pentagon History Archive Interview",
+    "briefing": "A respected presidential historian requests an on-the-record exit-archive interview about how civilian leaders balance force and restraint during {YEAR}.",
+    "speakerId": "press-corps",
+    "speakerName": "Hannah Lindqvist",
+    "speakerRole": "Senior Defense Chronicler",
+    "urgency": "ROUTINE",
+    "choices": [
+      {
+        "id": "credit_joint_force",
+        "label": "Credit enlisted troops, allied partners, and bipartisan oversight",
+        "subtitle": "Builds enduring legacy score and Capitol Hill warmth.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "legacyScore": 6, "senateApproval": 4, "alliedTrust": 4 },
+          "tickerMessage": "SecDef emphasizes constitutional restraint and allied unity in landmark interview.",
+          "outcomeSummary": "Your quiet statesmanship becomes the defining narrative of the week."
+        }
+      },
+      {
+        "id": "highlight_personal_doctrine",
+        "label": "Outline an assertive 'Peace Through Unmatched Dominance' doctrine",
+        "subtitle": "Boosts hawkish clout and political capital.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "pc": 6, "potusApproval": 4, "alliedTrust": -2 },
+          "tickerMessage": "SecDef unveils muscular deterrence doctrine in national profile.",
+          "outcomeSummary": "Defense hawks rally behind your strategic vision."
+        }
+      }
+    ]
+  }
+]

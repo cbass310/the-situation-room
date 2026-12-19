@@ -1,0 +1,727 @@
+[
+  {
+    "id": "dip_01a",
+    "category": "DIPLOMACY",
+    "title": "Allied Overflight Corridor Ban",
+    "briefing": "A pivotal regional partner abruptly revokes overnight tanker and strike overflight rights for {BRANCH} missions into {REGION}, citing domestic election pressure.",
+    "speakerId": "stakeholder-secstate",
+    "speakerName": "{SEC_STATE}",
+    "speakerRole": "Secretary of State",
+    "urgency": "CRITICAL",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 4 }],
+    "choices": [
+      {
+        "id": "grant_missile_defense_battery",
+        "label": "Offer a Patriot/THAAD air-defense loan to reopen air corridors",
+        "subtitle": "Costs budget and slight readiness; restores allied trust.",
+        "stance": "DOVE",
+        "effect": {
+          "statDeltas": { "budget": -5, "alliedTrust": 8, "secStateApproval": 6, "readiness": -2 },
+          "followUpEventId": "dip_01b",
+          "delayWeeks": 3,
+          "tickerMessage": "Regional partner restores U.S. overflight rights under air-defense pact.",
+          "outcomeSummary": "Tanker corridors reopen before sortie schedules slip."
+        }
+      },
+      {
+        "id": "reroute_long_range",
+        "label": "Reroute {BRANCH} over international waters and signal basing review",
+        "subtitle": "Preserves leverage; hikes fuel burn and crew fatigue.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "budget": -3, "fatigue": 6, "alliedTrust": -6, "potusApproval": 4 },
+          "followUpEventId": "dip_01b",
+          "delayWeeks": 3,
+          "tickerMessage": "U.S. strike wings bypass allied airspace via extended maritime routes.",
+          "outcomeSummary": "Operations continue uninterrupted, though bilateral ties chill."
+        }
+      }
+    ]
+  },
+  {
+    "id": "dip_01b",
+    "category": "DIPLOMACY",
+    "title": "Host-Nation Status of Forces Dispute",
+    "briefing": "Following the airspace dispute, host-nation parliamentarians demand renegotiating the Status of Forces Agreement governing U.S. personnel stationed near {REGION}.",
+    "speakerId": "stakeholder-secstate",
+    "speakerName": "{SEC_STATE}",
+    "speakerRole": "Secretary of State",
+    "urgency": "ELEVATED",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "co_chair_sofa_review",
+        "label": "Dispatch Pentagon legal envoys to modernize joint base governance",
+        "subtitle": "Stabilizes long-term access with diplomatic grace.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "alliedTrust": 7, "secStateApproval": 5, "pc": -3 },
+          "followUpEventId": "dip_01c",
+          "delayWeeks": 3,
+          "tickerMessage": "U.S. and host nation launch joint SOFA modernization talks.",
+          "outcomeSummary": "Parliamentary moderates dial back base-eviction rhetoric."
+        }
+      },
+      {
+        "id": "float_base_relocation",
+        "label": "Leak contingency plans to shift the air wing to a rival neighbor",
+        "subtitle": "Hardball realpolitik leverage; risks souring regional trust.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "pc": 4, "alliedTrust": -5, "potusApproval": 4 },
+          "followUpEventId": "dip_01c",
+          "delayWeeks": 3,
+          "tickerMessage": "Pentagon evaluates alternate basing hubs amid SOFA impasse.",
+          "outcomeSummary": "Host-nation ministers hurriedly request a private meeting."
+        }
+      }
+    ]
+  },
+  {
+    "id": "dip_01c",
+    "category": "DIPLOMACY",
+    "title": "Bilateral Defense Pact Summit",
+    "briefing": "The three-week basing drama concludes at a summit in {REGION}. You can lock in a 10-year forward access treaty or keep lean rotational detachments.",
+    "speakerId": "stakeholder-secstate",
+    "speakerName": "{SEC_STATE}",
+    "speakerRole": "Secretary of State",
+    "urgency": "PRIORITY",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "sign_10yr_pact",
+        "label": "Sign 10-year Mutual Access & Logistics Pact",
+        "subtitle": "Locks in coalition dominance and readiness near {REGION}.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "alliedTrust": 10, "readiness": 6, "budget": -4, "legacyScore": 5 },
+          "tickerMessage": "U.S. inks 10-year regional logistics and overflight defense pact.",
+          "outcomeSummary": "Strategic basing secured for a decade."
+        }
+      },
+      {
+        "id": "rotational_lilypad",
+        "label": "Adopt low-footprint rotational 'lily-pad' basing to cut costs",
+        "subtitle": "Saves Treasury cash and satisfies isolationist skeptics.",
+        "stance": "DOVE",
+        "effect": {
+          "statDeltas": { "budget": 6, "houseApproval": 5, "alliedTrust": 2 },
+          "tickerMessage": "Pentagon transitions regional wing to agile rotational basing.",
+          "outcomeSummary": "Leaner footprint lowers overhead while keeping rapid surge access."
+        }
+      }
+    ]
+  },
+  {
+    "id": "dip_02a",
+    "category": "DIPLOMACY",
+    "title": "NATO Burden-Sharing Summit Clash",
+    "briefing": "At Brussels headquarters, several European allies lag below the 2% GDP defense floor while {SYNDICATE} probes critical infrastructure along the eastern flank.",
+    "speakerId": "stakeholder-potus",
+    "speakerName": "{POTUS}",
+    "speakerRole": "President of the United States",
+    "urgency": "ELEVATED",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 7 }],
+    "choices": [
+      {
+        "id": "incentivize_joint_procurement",
+        "label": "Offer co-production discounts to allies hitting 2.5% defense spend",
+        "subtitle": "Builds alliance muscle without triggering Article 5 doubts.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "alliedTrust": 8, "budget": 4, "secStateApproval": 5 },
+          "followUpEventId": "dip_02b",
+          "delayWeeks": 3,
+          "tickerMessage": "NATO ministers endorse U.S. co-production incentive tied to 2.5% pledge.",
+          "outcomeSummary": "European munition lines ramp up smoothly."
+        }
+      },
+      {
+        "id": "issue_ultimatum",
+        "label": "Warn laggard capitals that U.S. brigade rotations depend on budget hikes",
+        "subtitle": "Scores big with {POTUS} and House; rattles NATO unity.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "potusApproval": 7, "houseApproval": 6, "alliedTrust": -8 },
+          "followUpEventId": "dip_02b",
+          "delayWeeks": 3,
+          "tickerMessage": "SecDef delivers blunt NATO burden-sharing ultimatum in Brussels.",
+          "outcomeSummary": "Allied defense budgets spike, though diplomatic confidence wobbles."
+        }
+      }
+    ]
+  },
+  {
+    "id": "dip_02b",
+    "category": "DIPLOMACY",
+    "title": "Intelligence-Sharing Chilling Effect",
+    "briefing": "Two European intelligence services slow down sharing raw HUMINT leads on {SYNDICATE}, citing Washington political volatility and leaked memos.",
+    "speakerId": "dni-director",
+    "speakerName": "Director Priya Subramanian",
+    "speakerRole": "Director of National Intelligence",
+    "urgency": "ELEVATED",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "five_eyes_plus_fusion",
+        "label": "Create a direct military-to-military intel fusion cell bypassing politics",
+        "subtitle": "Restores raw target feeds swiftly.",
+        "stance": "COVERT",
+        "effect": {
+          "statDeltas": { "intel": 11, "alliedTrust": 6, "pc": -3 },
+          "followUpEventId": "dip_02c",
+          "delayWeeks": 3,
+          "tickerMessage": "Allied intelligence chiefs launch protected tactical fusion hub.",
+          "outcomeSummary": "Actionable intercepts resume flowing into the Situation Room."
+        }
+      },
+      {
+        "id": "rely_on_us_space",
+        "label": "Lean on sovereign U.S. Space Force orbital assets instead",
+        "subtitle": "Zero diplomatic concessions; puts extra load on Space Force.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "intel": 5, "fatigue": 5, "potusApproval": 3 },
+          "followUpEventId": "dip_02c",
+          "delayWeeks": 3,
+          "tickerMessage": "USSPACECOM expands independent orbital sweeps to cover allied intel gap.",
+          "outcomeSummary": "U.S. satellites bridge the blind spots at higher crew tempo."
+        }
+      }
+    ]
+  },
+  {
+    "id": "dip_02c",
+    "category": "DIPLOMACY",
+    "title": "Combined Joint Readiness Exercise",
+    "briefing": "NATO and Indo-Pacific observers ask to scale next month's joint deterrence drill to 40,000 personnel—a huge signal to adversaries, but costly.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Gen. Marcus Vance-Kerr",
+    "speakerRole": "Chairman, Joint Chiefs",
+    "urgency": "ROUTINE",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "launch_mega_exercise",
+        "label": "Authorize full-scale coalition war games",
+        "subtitle": "Surges Allied Trust and readiness; consumes budget.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "budget": -5, "alliedTrust": 9, "readiness": 6, "legacyScore": 4 },
+          "tickerMessage": "40,000-troop allied deterrence exercise showcases seamless joint command.",
+          "outcomeSummary": "Adversaries pull back forward patrols in response."
+        }
+      },
+      {
+        "id": "tabletop_command_drill",
+        "label": "Run a lean digital command-post tabletop simulation",
+        "subtitle": "Preserves cash and crew rest with modest diplomatic gains.",
+        "stance": "DOVE",
+        "effect": {
+          "statDeltas": { "budget": 2, "fatigue": -4, "alliedTrust": 3 },
+          "tickerMessage": "Coalition staffs complete lean digital command-post deterrence drill.",
+          "outcomeSummary": "Allied officers stay sharp without burning jet fuel."
+        }
+      }
+    ]
+  },
+  {
+    "id": "dip_03a",
+    "category": "DIPLOMACY",
+    "title": "Maritime Freedom of Navigation Confrontation",
+    "briefing": "A rival state's coast guard cutters aggressively shadow a U.S. destroyer escorting merchant vessels near {REGION}, coming within 40 yards of collision.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Gen. Marcus Vance-Kerr",
+    "speakerRole": "Chairman, Joint Chiefs",
+    "urgency": "CRITICAL",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 6 }],
+    "choices": [
+      {
+        "id": "hold_course_multilateral",
+        "label": "Hold course steadily and invite Japanese/UK frigates to join next transit",
+        "subtitle": "Deters aggression through multilateral unity.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "alliedTrust": 8, "publicConfidence": 4, "defcon": 0 },
+          "followUpEventId": "dip_03b",
+          "delayWeeks": 2,
+          "tickerMessage": "Multilateral allied flotilla joins U.S. Navy freedom-of-navigation transit.",
+          "outcomeSummary": "Rival cutters back off faced with four allied flags."
+        }
+      },
+      {
+        "id": "weapon_lock_warning",
+        "label": "Authorize fire-control radar warning sweep and low fighter flyby",
+        "subtitle": "Sends an unmistakable message; spikes DEFCON risk.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "potusApproval": 5, "alliedTrust": -4, "defcon": -1 },
+          "followUpEventId": "dip_03b",
+          "delayWeeks": 2,
+          "tickerMessage": "U.S. naval jets execute low pass over hostile shadow cutters in tense standoff.",
+          "outcomeSummary": "Hostile vessels veer away, though hotline cables flash red."
+        }
+      }
+    ]
+  },
+  {
+    "id": "dip_03b",
+    "category": "DIPLOMACY",
+    "title": "Emergency Deconfliction Hotline Call",
+    "briefing": "Your counterpart defense minister rings the encrypted Pentagon hotline demanding a 20-nautical-mile buffer zone around disputed shoals near {REGION}.",
+    "speakerId": "stakeholder-secstate",
+    "speakerName": "{SEC_STATE}",
+    "speakerRole": "Secretary of State",
+    "urgency": "CRITICAL",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "propose_incidents_at_sea",
+        "label": "Reject buffer zone, but propose a Cold War-style Incidents-at-Sea safety code",
+        "subtitle": "Upholds international law while lowering miscalculation risk.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "alliedTrust": 7, "secStateApproval": 7, "defcon": 1, "legacyScore": 4 },
+          "followUpEventId": "dip_03c",
+          "delayWeeks": 3,
+          "tickerMessage": "Pentagon proposes bilateral maritime collision-avoidance protocol.",
+          "outcomeSummary": "Both navies establish bridge-to-bridge radio frequencies."
+        }
+      },
+      {
+        "id": "hang_up_firm",
+        "label": "Refuse all negotiations until rival vessels halt harassment",
+        "subtitle": "Projects steel resolve; keeps theater on a hair trigger.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "potusApproval": 5, "secStateApproval": -5, "alliedTrust": -3 },
+          "followUpEventId": "dip_03c",
+          "delayWeeks": 3,
+          "tickerMessage": "Defense hotline call ends abruptly as U.S. rejects maritime buffer demand.",
+          "outcomeSummary": "Hawks applaud the firmness while shipping insurers hike rates."
+        }
+      }
+    ]
+  },
+  {
+    "id": "dip_03c",
+    "category": "DIPLOMACY",
+    "title": "Global Shipping Insurance Crisis",
+    "briefing": "Maritime insurers warn freight rates through {REGION} will double unless U.S. and allied navies establish a formal convoy escort corridor.",
+    "speakerId": "stakeholder-potus",
+    "speakerName": "{POTUS}",
+    "speakerRole": "President of the United States",
+    "urgency": "ELEVATED",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "allied_convoy_taskforce",
+        "label": "Stand up Combined Maritime Convoy Task Force with cost-sharing",
+        "subtitle": "Stabilizes global supply chains and Allied Trust.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "alliedTrust": 8, "publicConfidence": 6, "fatigue": 4, "legacyScore": 4 },
+          "tickerMessage": "Allied convoy escorts reopen commercial shipping lanes; freight rates drop.",
+          "outcomeSummary": "Global supply chains breathe again under allied naval cover."
+        }
+      },
+      {
+        "id": "armed_merchant_subsidy",
+        "label": "Subsidize private maritime security teams to spare Navy hull fatigue",
+        "subtitle": "Protects fleet readiness at modest treasury cost.",
+        "stance": "DOVE",
+        "effect": {
+          "statDeltas": { "budget": -4, "fatigue": -4, "houseApproval": 4 },
+          "tickerMessage": "Pentagon backs private maritime defense teams to ease Navy escort tempo.",
+          "outcomeSummary": "Destroyer crews recover while commercial transit continues."
+        }
+      }
+    ]
+  },
+  {
+    "id": "dip_04a",
+    "category": "DIPLOMACY",
+    "title": "UN Security Council Condemnation Draft",
+    "briefing": "Following counter-syndicate strikes near {REGION}, adversaries introduce a UN Security Council resolution condemning U.S. unilateral force.",
+    "speakerId": "stakeholder-secstate",
+    "speakerName": "{SEC_STATE}",
+    "speakerRole": "Secretary of State",
+    "urgency": "ELEVATED",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 10 }],
+    "choices": [
+      {
+        "id": "present_syndicate_dossier",
+        "label": "Declassify {SYNDICATE} terror-financing evidence at the UN podium",
+        "subtitle": "Flips swing delegations and isolates hostile sponsors.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "alliedTrust": 7, "secStateApproval": 6, "intel": -3 },
+          "followUpEventId": "dip_04b",
+          "delayWeeks": 2,
+          "tickerMessage": "U.S. unveils declassified syndicate dossier before UN Security Council.",
+          "outcomeSummary": "Swing nations abstain, gutting the hostile resolution."
+        }
+      },
+      {
+        "id": "veto_without_debate",
+        "label": "Instruct UN Ambassador to cast an immediate, blunt U.S. veto",
+        "subtitle": "Fast and unyielding; costs diplomatic goodwill.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "potusApproval": 4, "alliedTrust": -6, "secStateApproval": -4 },
+          "followUpEventId": "dip_04b",
+          "delayWeeks": 2,
+          "tickerMessage": "United States vetoes UN Security Council censure resolution.",
+          "outcomeSummary": "Resolution dead on arrival; European capitals urge restraint."
+        }
+      }
+    ]
+  },
+  {
+    "id": "dip_04b",
+    "category": "DIPLOMACY",
+    "title": "Humanitarian Aid Corridor Request",
+    "briefing": "International aid agencies ask {BRANCH} to enforce a 72-hour tactical pause in {REGION} so medical convoys can reach displaced civilians.",
+    "speakerId": "stakeholder-secstate",
+    "speakerName": "{SEC_STATE}",
+    "speakerRole": "Secretary of State",
+    "urgency": "ELEVATED",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "grant_verified_pause",
+        "label": "Authorize 72-hour humanitarian corridor monitored by Space Force drones",
+        "subtitle": "Big Allied Trust and public win; {SYNDICATE} may reposition.",
+        "stance": "DOVE",
+        "effect": {
+          "statDeltas": { "alliedTrust": 8, "publicConfidence": 7, "intel": 4, "legacyScore": 4 },
+          "followUpEventId": "dip_04c",
+          "delayWeeks": 3,
+          "tickerMessage": "U.S. enforces 72-hour aerial-monitored humanitarian corridor.",
+          "outcomeSummary": "Aid reaches civilians while overhead drones map hostile movements."
+        }
+      },
+      {
+        "id": "maintain_pressure",
+        "label": "Deny pause, warning {SYNDICATE} will use convoys as human shields",
+        "subtitle": "Maintains military tempo; draws sharp international criticism.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "readiness": 3, "alliedTrust": -7, "publicConfidence": -5 },
+          "followUpEventId": "dip_04c",
+          "delayWeeks": 3,
+          "tickerMessage": "Pentagon declines operational pause citing syndicate exploitation risk.",
+          "outcomeSummary": "Tactical squeeze continues amid diplomatic outcry."
+        }
+      }
+    ]
+  },
+  {
+    "id": "dip_04c",
+    "category": "DIPLOMACY",
+    "title": "Regional Peace & Stabilization Accord",
+    "briefing": "Regional mediators propose a framework committing local armies to police {SYNDICATE} smuggling hubs if the U.S. supplies training and orbital intelligence.",
+    "speakerId": "stakeholder-secstate",
+    "speakerName": "{SEC_STATE}",
+    "speakerRole": "Secretary of State",
+    "urgency": "PRIORITY",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "back_regional_force",
+        "label": "Endorse 'By, With, and Through' regional security force",
+        "subtitle": "Reduces U.S. troop fatigue and boosts legacy score.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "alliedTrust": 9, "fatigue": -7, "budget": -3, "legacyScore": 6 },
+          "tickerMessage": "Regional partners assume local counter-syndicate policing backed by U.S. ISR.",
+          "outcomeSummary": "Sustainable regional deterrence relieves American forces."
+        }
+      },
+      {
+        "id": "insist_us_lead",
+        "label": "Keep direct U.S. operational control until every leader is neutralized",
+        "subtitle": "Ensures precision; keeps full burden on U.S. branches.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "intel": 7, "fatigue": 5, "alliedTrust": -3 },
+          "tickerMessage": "Pentagon retains direct theater command over counter-syndicate operations.",
+          "outcomeSummary": "Command unity stays tight, though deployment fatigue grows."
+        }
+      }
+    ]
+  },
+  {
+    "id": "dip_05",
+    "category": "DIPLOMACY",
+    "title": "Allied Submarine Technology Pact",
+    "briefing": "Indo-Pacific partners ask to expand nuclear-powered submarine and undersea drone co-development to deter strait blockades.",
+    "speakerId": "stakeholder-secstate",
+    "speakerName": "{SEC_STATE}",
+    "speakerRole": "Secretary of State",
+    "urgency": "ROUTINE",
+    "choices": [
+      {
+        "id": "approve_tech_sharing",
+        "label": "Approve undersea autonomy and shipyard co-production transfer",
+        "subtitle": "Elevates Allied Trust and Indo-Pacific deterrence.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "alliedTrust": 9, "readiness": 4, "budget": -4, "legacyScore": 4 },
+          "tickerMessage": "U.S. expands allied nuclear-submarine and undersea drone pact.",
+          "outcomeSummary": "Undersea deterrence across the First Island Chain leaps forward."
+        }
+      },
+      {
+        "id": "restrict_crown_jewels",
+        "label": "Protect domestic shipyard capacity and limit sharing to surface sensors",
+        "subtitle": "Saves budget and pleases shipyard lawmakers; disappoints allies.",
+        "stance": "POLITICAL",
+        "effect": {
+          "statDeltas": { "houseApproval": 5, "budget": 3, "alliedTrust": -5 },
+          "tickerMessage": "Pentagon scales back allied submarine tech transfer to prioritize U.S. yards.",
+          "outcomeSummary": "Domestic yards stay focused on U.S. hulls."
+        }
+      }
+    ]
+  },
+  {
+    "id": "dip_06",
+    "category": "DIPLOMACY",
+    "title": "Sanctions-Busting Ghost Tanker",
+    "briefing": "Navy maritime patrol aircraft track a stateless ghost tanker carrying sanctioned fuel and drone parts for {SYNDICATE} through {REGION}.",
+    "speakerId": "dni-director",
+    "speakerName": "Director Priya Subramanian",
+    "speakerRole": "Director of National Intelligence",
+    "urgency": "ELEVATED",
+    "choices": [
+      {
+        "id": "coalition_boarding",
+        "label": "Coordinate a joint allied Coast Guard & Navy legal boarding seizure",
+        "subtitle": "Cuts syndicate cash and strengthens international maritime law.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "intel": 9, "alliedTrust": 6, "budget": 3 },
+          "tickerMessage": "Allied naval team boards and seizes syndicate ghost tanker in chokepoint.",
+          "outcomeSummary": "Manifests expose shell-company ledgers and drone suppliers."
+        }
+      },
+      {
+        "id": "tag_and_track",
+        "label": "Tag the hull covertly and track it straight to the hidden off-load pier",
+        "subtitle": "Higher intel jackpot; lets the shipment slip through.",
+        "stance": "COVERT",
+        "effect": {
+          "statDeltas": { "intel": 15, "alliedTrust": -2 },
+          "tickerMessage": "Covert tracking beacon maps secret syndicate port infrastructure.",
+          "outcomeSummary": "Space Force locks onto previously invisible warehouse coordinates."
+        }
+      }
+    ]
+  },
+  {
+    "id": "dip_07",
+    "category": "DIPLOMACY",
+    "title": "Embassy Evacuation Contingency",
+    "briefing": "Escalating unrest near {REGION} triggers warning cables from the U.S. Ambassador requesting pre-positioned Marine tiltrotors for a possible non-combatant evacuation.",
+    "speakerId": "stakeholder-secstate",
+    "speakerName": "{SEC_STATE}",
+    "speakerRole": "Secretary of State",
+    "urgency": "CRITICAL",
+    "choices": [
+      {
+        "id": "preposition_marines",
+        "label": "Pre-position amphibious Marine detachment offshore immediately",
+        "subtitle": "Eliminates catastrophic embassy disaster risk; costs readiness/cash.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "budget": -3, "fatigue": 4, "secStateApproval": 7, "publicConfidence": 5 },
+          "tickerMessage": "Amphibious Marine readiness group stages offshore for diplomatic contingency.",
+          "outcomeSummary": "Embassy staff remain protected with 20-minute extraction cover."
+        }
+      },
+      {
+        "id": "order_quiet_drawdown",
+        "label": "Order non-essential embassy personnel home via commercial flights now",
+        "subtitle": "Zero military exposure; signals nervousness to regional allies.",
+        "stance": "DOVE",
+        "effect": {
+          "statDeltas": { "alliedTrust": -4, "fatigue": -2, "potusApproval": -2 },
+          "tickerMessage": "State Department conducts quiet drawdown of non-essential regional staff.",
+          "outcomeSummary": "Americans exit safely before violence flares."
+        }
+      }
+    ]
+  },
+  {
+    "id": "dip_08",
+    "category": "DIPLOMACY",
+    "title": "Allied Cyber Grid Blackout",
+    "briefing": "A NATO ally's national banking and power grid suffers a crippling ransomware attack bearing the exact code signature of {SYNDICATE}.",
+    "speakerId": "dni-director",
+    "speakerName": "Director Priya Subramanian",
+    "speakerRole": "Director of National Intelligence",
+    "urgency": "CRITICAL",
+    "choices": [
+      {
+        "id": "deploy_hunt_forward",
+        "label": "Fly Space Force / Cyber Hunt-Forward teams to the allied capital tonight",
+        "subtitle": "Massive Allied Trust surge and fresh malware signatures.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "alliedTrust": 10, "intel": 10, "fatigue": 4, "legacyScore": 4 },
+          "tickerMessage": "U.S. Cyber Hunt-Forward teams restore allied power grid within 18 hours.",
+          "outcomeSummary": "Allied Parliament gives U.S. cyber defenders a standing ovation."
+        }
+      },
+      {
+        "id": "retaliatory_counterhack",
+        "label": "Launch covert counter-hack frying the perpetrators' server farms",
+        "subtitle": "Harsh deterrence; carries attribution blowback risk.",
+        "stance": "COVERT",
+        "effect": {
+          "statDeltas": { "intel": 8, "potusApproval": 5, "alliedTrust": 2, "defcon": 0 },
+          "tickerMessage": "Mystery outage cripples hostile cyber-extremist server clusters.",
+          "outcomeSummary": "Attacker infrastructure melts down overnight."
+        }
+      }
+    ]
+  },
+  {
+    "id": "dip_09",
+    "category": "DIPLOMACY",
+    "title": "Arctic Icebreaker Corridor Rivalry",
+    "briefing": "Rival nuclear icebreakers begin charting undersea fiber-optic cables in the High North, prompting Nordic allies to request expanded U.S. polar patrols.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Gen. Marcus Vance-Kerr",
+    "speakerRole": "Chairman, Joint Chiefs",
+    "urgency": "ROUTINE",
+    "choices": [
+      {
+        "id": "joint_arctic_patrol",
+        "label": "Co-fund Nordic-U.S. polar surveillance and cable-protection patrols",
+        "subtitle": "Secures undersea data lifelines and Arctic allies.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "budget": -4, "alliedTrust": 7, "intel": 6 },
+          "tickerMessage": "U.S. and Nordic allies deploy joint undersea cable surveillance in Arctic.",
+          "outcomeSummary": "Transatlantic communications cables stay shielded from sabotage."
+        }
+      },
+      {
+        "id": "satellite_only_watch",
+        "label": "Monitor polar shipping strictly via Space Force orbital radar",
+        "subtitle": "Preserves naval hulls for warmer chokepoints.",
+        "stance": "DOVE",
+        "effect": {
+          "statDeltas": { "budget": 1, "intel": 4, "alliedTrust": -2 },
+          "tickerMessage": "Space Force assumes primary Arctic shipping monitoring duties.",
+          "outcomeSummary": "Orbital tracking catches surface transits while conserving fleet funds."
+        }
+      }
+    ]
+  },
+  {
+    "id": "dip_10",
+    "category": "DIPLOMACY",
+    "title": "G7 Strategic Minerals Reserve",
+    "briefing": "Adversaries threaten export controls on gallium and rare-earth magnets vital to {BRANCH} stealth radar production.",
+    "speakerId": "stakeholder-secstate",
+    "speakerName": "{SEC_STATE}",
+    "speakerRole": "Secretary of State",
+    "urgency": "ELEVATED",
+    "choices": [
+      {
+        "id": "g7_stockpile_pact",
+        "label": "Co-invest $5B with G7 allies in allied rare-earth refining",
+        "subtitle": "Bulletproofs tech upgrades and cements coalition solidarity.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "budget": -5, "alliedTrust": 8, "readiness": 5, "legacyScore": 3 },
+          "tickerMessage": "G7 defense chiefs forge allied strategic minerals supply pact.",
+          "outcomeSummary": "Critical defense supply chains decouple from hostile chokeholds."
+        }
+      },
+      {
+        "id": "dpa_domestic_mining",
+        "label": "Invoke Defense Production Act for crash domestic refining",
+        "subtitle": "Wins House praise; takes longer to calm allied markets.",
+        "stance": "POLITICAL",
+        "effect": {
+          "statDeltas": { "budget": -4, "houseApproval": 6, "readiness": 3 },
+          "tickerMessage": "Pentagon invokes Defense Production Act for domestic radar minerals.",
+          "outcomeSummary": "Domestic industrial base cheers the emergency investment."
+        }
+      }
+    ]
+  },
+  {
+    "id": "dip_11",
+    "category": "DIPLOMACY",
+    "title": "Back-Channel Geneva Ceasefire Feelers",
+    "briefing": "Swiss diplomats pass a quiet message suggesting state patrons of {SYNDICATE} will rein in attacks in {REGION} if the U.S. pauses naval patrols for 30 days.",
+    "speakerId": "stakeholder-secstate",
+    "speakerName": "{SEC_STATE}",
+    "speakerRole": "Secretary of State",
+    "urgency": "ELEVATED",
+    "choices": [
+      {
+        "id": "test_backchannel",
+        "label": "Authorize {SEC_STATE} to test the Geneva channel with strict verification",
+        "subtitle": "Could de-escalate DEFCON without surrendering deterrence.",
+        "stance": "DOVE",
+        "effect": {
+          "statDeltas": { "secStateApproval": 7, "alliedTrust": 6, "defcon": 1, "potusApproval": -2 },
+          "tickerMessage": "Quiet Geneva security talks yield temporary reduction in theater tensions.",
+          "outcomeSummary": "De-escalation buys breathing room for force recovery."
+        }
+      },
+      {
+        "id": "reject_patron_trap",
+        "label": "Reject the pause as a stalling tactic and keep full naval pressure",
+        "subtitle": "Prevents syndicate regrouping; frustrates diplomatic doves.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "potusApproval": 5, "readiness": 3, "secStateApproval": -5 },
+          "tickerMessage": "Pentagon rejects Geneva patrol pause, vows relentless deterrence.",
+          "outcomeSummary": "Patrols remain locked on hostile smuggling lanes."
+        }
+      }
+    ]
+  },
+  {
+    "id": "dip_12",
+    "category": "DIPLOMACY",
+    "title": "Allied Defense Minister Emergency Visit",
+    "briefing": "With Allied Trust sagging below 55%, a senior European defense minister flies to the Pentagon asking whether Washington still honors collective defense commitments.",
+    "speakerId": "stakeholder-secstate",
+    "speakerName": "{SEC_STATE}",
+    "speakerRole": "Secretary of State",
+    "urgency": "CRITICAL",
+    "conditions": [{ "stat": "alliedTrust", "op": "lte", "value": 58 }],
+    "choices": [
+      {
+        "id": "ironclad_reaffirmation",
+        "label": "Hold a full-honors Pentagon arrival and reaffirm ironclad mutual defense",
+        "subtitle": "Major Allied Trust rebound; slight political capital outlay.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "alliedTrust": 12, "secStateApproval": 6, "pc": -4, "legacyScore": 4 },
+          "tickerMessage": "SecDef reaffirms ironclad collective defense pledges at Pentagon summit.",
+          "outcomeSummary": "Coalition anxieties recede as allied markets rally."
+        }
+      },
+      {
+        "id": "conditional_support",
+        "label": "Tie future U.S. deployments explicitly to reciprocal regional access",
+        "subtitle": "Plays well domestically; yields smaller diplomatic recovery.",
+        "stance": "POLITICAL",
+        "effect": {
+          "statDeltas": { "alliedTrust": 3, "houseApproval": 5, "potusApproval": 4 },
+          "tickerMessage": "Pentagon links forward defense guarantees to allied reciprocal commitments.",
+          "outcomeSummary": "Transactional clarity reassures Capitol Hill while allies stay wary."
+        }
+      }
+    ]
+  }
+]

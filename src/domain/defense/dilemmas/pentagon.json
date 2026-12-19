@@ -1,0 +1,729 @@
+[
+  {
+    "id": "pen_01a",
+    "category": "PENTAGON",
+    "title": "Inter-Branch Turf War Over Space & Air",
+    "briefing": "Space Force and Air Force four-stars clash loudly in the Tank over who owns next-generation orbital hypersonic tracking satellites covering {REGION}.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Gen. Marcus Vance-Kerr",
+    "speakerRole": "Chairman, Joint Chiefs",
+    "urgency": "ELEVATED",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 3 }],
+    "choices": [
+      {
+        "id": "award_space_force",
+        "label": "Award unified orbital tracking authority to U.S. Space Force",
+        "subtitle": "Accelerates syndicate intel penetration; ruffles Air Force brass.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "intel": 9, "readiness": 2, "pc": -2 },
+          "setFlags": ["turf_space_won"],
+          "followUpEventId": "pen_01b",
+          "delayWeeks": 3,
+          "tickerMessage": "SecDef consolidates hypersonic orbital tracking under Space Force.",
+          "outcomeSummary": "Satellite tasking streamlines immediately across theaters."
+        }
+      },
+      {
+        "id": "award_air_force",
+        "label": "Keep sensor-to-shooter fusion inside Air Force strike commands",
+        "subtitle": "Sharpens strike readiness; frustrates Space Force leaders.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "readiness": 6, "intel": 2, "budget": -2 },
+          "setFlags": ["turf_air_won"],
+          "followUpEventId": "pen_01b",
+          "delayWeeks": 3,
+          "tickerMessage": "Air Force retains integrated sensor-to-shooter kill-chain authority.",
+          "outcomeSummary": "Precision sortie response times drop by 40%."
+        }
+      }
+    ]
+  },
+  {
+    "id": "pen_01b",
+    "category": "PENTAGON",
+    "title": "Service Chief Back-Channel Lobbying",
+    "briefing": "The losing branch from last month's orbital turf ruling quietly leaks an unfunded-priorities wish list straight to Senate appropriators behind your back.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Gen. Marcus Vance-Kerr",
+    "speakerRole": "Chairman, Joint Chiefs",
+    "urgency": "ELEVATED",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "reassert_goldwater_nichols",
+        "label": "Summon all five Service Chiefs and ban end-runs around the SecDef budget",
+        "subtitle": "Enforces Goldwater-Nichols civilian discipline.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "pc": 5, "legacyScore": 4, "senateApproval": -2 },
+          "followUpEventId": "pen_01c",
+          "delayWeeks": 3,
+          "tickerMessage": "SecDef cracks down on unauthorized Pentagon service lobbying on the Hill.",
+          "outcomeSummary": "Joint Staff snaps back into crisp civilian alignment."
+        }
+      },
+      {
+        "id": "coopt_wish_list",
+        "label": "Fold their best munitions line into your official quarterly ask",
+        "subtitle": "Heals inter-service morale at modest budget outlay.",
+        "stance": "POLITICAL",
+        "effect": {
+          "statDeltas": { "readiness": 5, "senateApproval": 4, "budget": -4 },
+          "followUpEventId": "pen_01c",
+          "delayWeeks": 3,
+          "tickerMessage": "Pentagon unifies service wish lists into joint modernization push.",
+          "outcomeSummary": "All five service chiefs rally behind a unified front."
+        }
+      }
+    ]
+  },
+  {
+    "id": "pen_01c",
+    "category": "PENTAGON",
+    "title": "Joint All-Domain Command Demo",
+    "briefing": "Space Force satellites, Navy destroyers, and Air Force stealth fighters link into a single live-fire kill web during a surprise {REGION} readiness test.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Gen. Marcus Vance-Kerr",
+    "speakerRole": "Chairman, Joint Chiefs",
+    "urgency": "PRIORITY",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "field_jadc2_now",
+        "label": "Certify Joint All-Domain Command & Control for immediate theater ops",
+        "subtitle": "Big readiness and intel surge across every branch.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "readiness": 7, "intel": 8, "budget": -4, "legacyScore": 5 },
+          "tickerMessage": "Pentagon certifies live Joint All-Domain kill-web across five branches.",
+          "outcomeSummary": "Target acquisition latency drops from hours to seconds."
+        }
+      },
+      {
+        "id": "extend_cyber_hardening",
+        "label": "Delay rollout 30 days to stress-test against {SYNDICATE} jamming",
+        "subtitle": "Cautious engineering that prevents catastrophic spoofing.",
+        "stance": "DOVE",
+        "effect": {
+          "statDeltas": { "readiness": 4, "intel": 5, "alliedTrust": 4 },
+          "tickerMessage": "Joint Staff conducts red-team cyber hardening on new command network.",
+          "outcomeSummary": "Three zero-day flaws are patched before frontline deployment."
+        }
+      }
+    ]
+  },
+  {
+    "id": "pen_02a",
+    "category": "PENTAGON",
+    "title": "Recruiting Shortfall Crisis",
+    "briefing": "Army and Navy recruiting miss annual quotas by 18% as private tech and aviation salaries lure away skilled enlisted technicians needed for {BRANCH}.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Gen. Marcus Vance-Kerr",
+    "speakerRole": "Chairman, Joint Chiefs",
+    "urgency": "ELEVATED",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 6 }],
+    "choices": [
+      {
+        "id": "cyber_enlistment_bonuses",
+        "label": "Authorize $6B targeted cyber/aviation retention bonuses & lateral entry",
+        "subtitle": "Stabilizes readiness and relieves troop fatigue.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "budget": -6, "readiness": 7, "fatigue": -6, "publicConfidence": 4 },
+          "followUpEventId": "pen_02b",
+          "delayWeeks": 3,
+          "tickerMessage": "Pentagon unveils sweeping tech-specialist bonuses and direct-commission tracks.",
+          "outcomeSummary": "Re-enlistment surges among key radar, cyber, and pilot billets."
+        }
+      },
+      {
+        "id": "automation_pivot",
+        "label": "Freeze headcount targets and shift funds into unmanned loyal-wingman drones",
+        "subtitle": "Lean force structure; draws pushback from traditionalists.",
+        "stance": "COVERT",
+        "effect": {
+          "statDeltas": { "budget": -3, "readiness": 4, "intel": 5, "houseApproval": -3 },
+          "followUpEventId": "pen_02b",
+          "delayWeeks": 3,
+          "tickerMessage": "DoD offsets recruiting gap with accelerated unmanned systems fielding.",
+          "outcomeSummary": "Autonomous platforms begin covering routine patrol hours."
+        }
+      }
+    ]
+  },
+  {
+    "id": "pen_02b",
+    "category": "PENTAGON",
+    "title": "Military Housing Mold Scandal",
+    "briefing": "Leaked photos of decrepit barracks and privatized military family housing go viral right as your recruiting push gains traction.",
+    "speakerId": "press-corps",
+    "speakerName": "Hannah Lindqvist",
+    "speakerRole": "Pentagon Correspondent",
+    "urgency": "ELEVATED",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "emergency_barracks_overhaul",
+        "label": "Order immediate $4B barracks remediation and fine private landlords",
+        "subtitle": "Strong morale and Congressional win.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "budget": -4, "fatigue": -6, "publicConfidence": 7, "houseApproval": 5 },
+          "followUpEventId": "pen_02c",
+          "delayWeeks": 3,
+          "tickerMessage": "SecDef orders emergency barracks overhaul and penalizes housing contractors.",
+          "outcomeSummary": "Military families rally behind your decisive intervention."
+        }
+      },
+      {
+        "id": "inspector_review_board",
+        "label": "Establish a 6-month housing oversight board without tapping ops cash",
+        "subtitle": "Saves money now; leaves enlisted morale bruised.",
+        "stance": "POLITICAL",
+        "effect": {
+          "statDeltas": { "publicConfidence": -5, "fatigue": 4, "budget": 1 },
+          "followUpEventId": "pen_02c",
+          "delayWeeks": 3,
+          "tickerMessage": "Pentagon creates review board after barracks conditions scandal.",
+          "outcomeSummary": "Watchdogs criticize the sluggish response."
+        }
+      }
+    ]
+  },
+  {
+    "id": "pen_02c",
+    "category": "PENTAGON",
+    "title": "All-Volunteer Force Readiness Audit",
+    "briefing": "Joint Chiefs deliver the quarterly personnel readiness verdict. Active-duty brigades and carrier crews await your tempo guidance for {REGION}.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Gen. Marcus Vance-Kerr",
+    "speakerRole": "Chairman, Joint Chiefs",
+    "urgency": "ROUTINE",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "enforce_dwell_time",
+        "label": "Mandate strict 2-to-1 home-dwell recovery ratios between deployments",
+        "subtitle": "Sharp drop in fatigue and strong long-term readiness.",
+        "stance": "DOVE",
+        "effect": {
+          "statDeltas": { "fatigue": -10, "readiness": 6, "legacyScore": 4 },
+          "tickerMessage": "Pentagon enforces mandatory dwell-time recovery standards for deployed units.",
+          "outcomeSummary": "Burnout plunges across carrier air wings and Marine battalions."
+        }
+      },
+      {
+        "id": "activate_reserve_surge",
+        "label": "Call up specialized Guard & Reserve cyber/airlift squadrons to sustain tempo",
+        "subtitle": "Maintains maximum forward reach; costs Political Capital.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "readiness": 7, "pc": -5, "houseApproval": -3 },
+          "tickerMessage": "DoD mobilizes Guard and Reserve airlift and cyber specialists.",
+          "outcomeSummary": "Forward combatant commanders maintain full 24/7 tempo."
+        }
+      }
+    ]
+  },
+  {
+    "id": "pen_03a",
+    "category": "PENTAGON",
+    "title": "Carrier Dry-Dock Maintenance Backlog",
+    "briefing": "Two nuclear aircraft carriers face 8-month shipyard maintenance delays, threatening Navy presence in {REGION} unless emergency overtime shifts are funded.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Gen. Marcus Vance-Kerr",
+    "speakerRole": "Chief of Naval Operations Liaison",
+    "urgency": "ELEVATED",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 8 }],
+    "choices": [
+      {
+        "id": "allied_drydock_agreement",
+        "label": "Contract allied Japanese & European yards for surface escort maintenance",
+        "subtitle": "Frees U.S. docks for carriers and strengthens Allied Trust.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "budget": -3, "readiness": 6, "alliedTrust": 7, "houseApproval": -3 },
+          "followUpEventId": "pen_03b",
+          "delayWeeks": 3,
+          "tickerMessage": "U.S. Navy clears carrier backlog by routing escort repairs to allied yards.",
+          "outcomeSummary": "Fleet availability rebounds months ahead of forecast."
+        }
+      },
+      {
+        "id": "triple_shift_domestic_yards",
+        "label": "Authorize $7B triple-shift overtime at Norfolk and Puget Sound",
+        "subtitle": "Expensive, but wins big Congressional shipyard applause.",
+        "stance": "POLITICAL",
+        "effect": {
+          "statDeltas": { "budget": -7, "readiness": 7, "houseApproval": 6, "senateApproval": 4 },
+          "followUpEventId": "pen_03b",
+          "delayWeeks": 3,
+          "tickerMessage": "Pentagon funds 24/7 domestic shipyard surge to clear carrier backlog.",
+          "outcomeSummary": "Domestic yards hum around the clock with bipartisan backing."
+        }
+      }
+    ]
+  },
+  {
+    "id": "pen_03b",
+    "category": "PENTAGON",
+    "title": "Submarine Counter-Sabotage Alert",
+    "briefing": "Naval Counterintelligence detects a {SYNDICATE}-linked shell vendor attempting to slip counterfeit microchips into submarine sonar boards.",
+    "speakerId": "dni-director",
+    "speakerName": "Director Priya Subramanian",
+    "speakerRole": "Director of National Intelligence",
+    "urgency": "CRITICAL",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "purge_entire_lot",
+        "label": "Quarantine and replace the entire suspect electronics lot immediately",
+        "subtitle": "Costs cash and short-term readiness; guarantees fleet integrity.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "budget": -4, "readiness": 4, "intel": 6 },
+          "followUpEventId": "pen_03c",
+          "delayWeeks": 3,
+          "tickerMessage": "NCIS intercepts compromised defense microchips before fleet installation.",
+          "outcomeSummary": "Submarine acoustic stealth remains uncompromised."
+        }
+      },
+      {
+        "id": "trace_supply_network",
+        "label": "Let counterintel run a sting operation to expose the entire smuggling ring",
+        "subtitle": "Huge intel haul against {SYNDICATE}; slight schedule risk.",
+        "stance": "COVERT",
+        "effect": {
+          "statDeltas": { "intel": 13, "readiness": -2 },
+          "followUpEventId": "pen_03c",
+          "delayWeeks": 3,
+          "tickerMessage": "Joint sting dismantles hostile defense-supply-chain espionage ring.",
+          "outcomeSummary": "Captured brokers cough up syndicate financial routing tables."
+        }
+      }
+    ]
+  },
+  {
+    "id": "pen_03c",
+    "category": "PENTAGON",
+    "title": "Trusted Foundry Certification",
+    "briefing": "In the wake of the microchip scare, Pentagon engineers propose locking all {BRANCH} avionics and orbital chips to verified domestic/allied foundries.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Gen. Marcus Vance-Kerr",
+    "speakerRole": "Chairman, Joint Chiefs",
+    "urgency": "ROUTINE",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "mandate_trusted_silicon",
+        "label": "Mandate 100% Trusted Foundry silicon across all five branches",
+        "subtitle": "Permanent boost to readiness, intel security, and legacy.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "budget": -5, "readiness": 6, "intel": 6, "legacyScore": 4 },
+          "tickerMessage": "DoD mandates verified Trusted Foundry silicon for all weapons platforms.",
+          "outcomeSummary": "Supply-chain sabotage vectors are sealed shut."
+        }
+      },
+      {
+        "id": "tier_one_only",
+        "label": "Restrict mandate to nuclear and orbital platforms to control costs",
+        "subtitle": "Balanced fiscal compromise.",
+        "stance": "DOVE",
+        "effect": {
+          "statDeltas": { "budget": -2, "readiness": 3, "houseApproval": 4 },
+          "tickerMessage": "Pentagon prioritizes nuclear and orbital systems for trusted-chip mandate.",
+          "outcomeSummary": "Crown-jewel assets are hardened on a tight budget."
+        }
+      }
+    ]
+  },
+  {
+    "id": "pen_04a",
+    "category": "PENTAGON",
+    "title": "Hypersonic Test Flight Anomaly",
+    "briefing": "A high-profile {BRANCH} hypersonic booster tumbles into the Pacific during telemetry testing, drawing immediate scrutiny from {POTUS} and defense committees.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Gen. Marcus Vance-Kerr",
+    "speakerRole": "Chairman, Joint Chiefs",
+    "urgency": "ELEVATED",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 10 }],
+    "choices": [
+      {
+        "id": "double_down_iteration",
+        "label": "Embrace rapid-fail iterative testing and double next-quarter test launches",
+        "subtitle": "Costs cash now; accelerates true breakthrough tech.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "budget": -5, "readiness": 5, "potusApproval": 3 },
+          "followUpEventId": "pen_04b",
+          "delayWeeks": 3,
+          "tickerMessage": "Pentagon accelerates iterative hypersonic test cadence after booster anomaly.",
+          "outcomeSummary": "Engineers isolate thermal-shielding flaw within two weeks."
+        }
+      },
+      {
+        "id": "pivot_to_counter_hypersonic",
+        "label": "Reallocate half the budget into Space Force glide-phase interceptors",
+        "subtitle": "Defense-first doctrine popular with allies and Senate.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "alliedTrust": 6, "senateApproval": 5, "intel": 5 },
+          "followUpEventId": "pen_04b",
+          "delayWeeks": 3,
+          "tickerMessage": "DoD shifts priority toward orbital hypersonic missile defense layer.",
+          "outcomeSummary": "Allied capitals welcome the defensive umbrella."
+        }
+      }
+    ]
+  },
+  {
+    "id": "pen_04b",
+    "category": "PENTAGON",
+    "title": "DARPA Autonomous Swarm Prototype",
+    "briefing": "DARPA demonstrates 200 attritable solar drones capable of blanketing {REGION} chokepoints for 96 hours at 1% the cost of a manned fighter patrol.",
+    "speakerId": "dni-director",
+    "speakerName": "Director Priya Subramanian",
+    "speakerRole": "DARPA / IC Liaison",
+    "urgency": "ROUTINE",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "mass_produce_swarm",
+        "label": "Order immediate low-rate production of 2,000 attritable swarms",
+        "subtitle": "Major readiness & intel dividend against {SYNDICATE}.",
+        "stance": "COVERT",
+        "effect": {
+          "statDeltas": { "budget": -6, "intel": 10, "readiness": 6 },
+          "followUpEventId": "pen_04c",
+          "delayWeeks": 3,
+          "tickerMessage": "Pentagon fast-tracks mass production of DARPA autonomous recon swarms.",
+          "outcomeSummary": "Persistent eyes saturate hostile smuggling corridors."
+        }
+      },
+      {
+        "id": "field_test_marines",
+        "label": "Assign a single Marine littoral regiment to combat-test prototypes first",
+        "subtitle": "Lower cost with focused tactical feedback.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "budget": -2, "intel": 5, "readiness": 3 },
+          "followUpEventId": "pen_04c",
+          "delayWeeks": 3,
+          "tickerMessage": "Marines receive experimental DARPA drone swarms for field trials.",
+          "outcomeSummary": "Tactical feedback refines swarm resilience against jamming."
+        }
+      }
+    ]
+  },
+  {
+    "id": "pen_04c",
+    "category": "PENTAGON",
+    "title": "Breakthrough Deterrence Demonstration",
+    "briefing": "Your R&D bet pays off: live telemetry confirms Mach-7 tracking and autonomous swarm handoff over open ocean. {POTUS} wants to know whether to unveil it publicly.",
+    "speakerId": "stakeholder-potus",
+    "speakerName": "{POTUS}",
+    "speakerRole": "President of the United States",
+    "urgency": "PRIORITY",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "public_deterrence_unveil",
+        "label": "Release unclassified test footage to reset adversary deterrence calculus",
+        "subtitle": "Surges public confidence, POTUS approval, and Allied Trust.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "publicConfidence": 8, "potusApproval": 6, "alliedTrust": 6, "legacyScore": 5 },
+          "tickerMessage": "Pentagon unveils successful Mach-7 tracking and autonomous swarm test.",
+          "outcomeSummary": "Rival defense ministries scramble to reassess U.S. technological lead."
+        }
+      },
+      {
+        "id": "keep_black_ace",
+        "label": "Keep the breakthrough strictly black-program as a wartime ace-in-the-hole",
+        "subtitle": "Maximizes hidden intel and readiness advantage.",
+        "stance": "COVERT",
+        "effect": {
+          "statDeltas": { "readiness": 8, "intel": 8, "legacyScore": 3 },
+          "tickerMessage": "Joint Staff quietly integrates classified next-gen sensor suite into ops.",
+          "outcomeSummary": "Adversaries remain completely blind to the new capability."
+        }
+      }
+    ]
+  },
+  {
+    "id": "pen_05",
+    "category": "PENTAGON",
+    "title": "Stealth Bomber Fleet Software Glitch",
+    "briefing": "Air Force maintainers discover an avionics firmware bug affecting 30% of heavy stealth aircraft just as {REGION} tensions rise.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Gen. Marcus Vance-Kerr",
+    "speakerRole": "Chairman, Joint Chiefs",
+    "urgency": "ELEVATED",
+    "choices": [
+      {
+        "id": "safety_standdown",
+        "label": "Order a 48-hour fleet safety stand-down and hot-patch every jet",
+        "subtitle": "Prevents mishaps and restores high readiness cleanly.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "readiness": 5, "fatigue": -3, "budget": -2 },
+          "tickerMessage": "Air Force completes 48-hour stealth avionics firmware patch with zero mishaps.",
+          "outcomeSummary": "Stealth wings return to full mission-capable status."
+        }
+      },
+      {
+        "id": "fly_with_manual_override",
+        "label": "Keep alert sorties flying on backup avionics while patching incrementally",
+        "subtitle": "Zero gap in deterrence; elevates crew strain.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "fatigue": 6, "potusApproval": 3, "readiness": -2 },
+          "tickerMessage": "Air Force sustains continuous alert posture during rolling avionics update.",
+          "outcomeSummary": "Deterrence never blinked, though flight crews are exhausted."
+        }
+      }
+    ]
+  },
+  {
+    "id": "pen_06",
+    "category": "PENTAGON",
+    "title": "Cyber Command Zero-Day Dilemma",
+    "briefing": "U.S. Cyber Command discovers a critical router vulnerability used by both {SYNDICATE} and millions of American hospitals.",
+    "speakerId": "dni-director",
+    "speakerName": "Director Priya Subramanian",
+    "speakerRole": "Director of National Intelligence",
+    "urgency": "CRITICAL",
+    "choices": [
+      {
+        "id": "disclose_patch_immediately",
+        "label": "Disclose the flaw immediately so U.S. hospitals and banks can patch",
+        "subtitle": "Protects the homeland and boosts public trust.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "publicConfidence": 8, "alliedTrust": 6, "legacyScore": 4 },
+          "tickerMessage": "Pentagon Equities Process discloses critical router zero-day to protect hospitals.",
+          "outcomeSummary": "Homeland critical infrastructure patches before ransomware hits."
+        }
+      },
+      {
+        "id": "retain_for_syndicate_exploit",
+        "label": "Hold the exploit 30 days to penetrate {SYNDICATE} command nodes first",
+        "subtitle": "Huge intel jump; risks severe fallout if leaked.",
+        "stance": "COVERT",
+        "effect": {
+          "statDeltas": { "intel": 15, "publicConfidence": -4, "senateApproval": -3 },
+          "tickerMessage": "Intelligence surge breaks encrypted hostile syndicate routing tables.",
+          "outcomeSummary": "Space Force pulls treasure troves of targeting data before disclosing."
+        }
+      }
+    ]
+  },
+  {
+    "id": "pen_07",
+    "category": "PENTAGON",
+    "title": "Special Operations Fatigue Warning",
+    "briefing": "SOCOM psychologists warn that back-to-back direct-action deployments by Marine Raiders and JSOC teams are driving fatigue to unsafe levels.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Gen. Marcus Vance-Kerr",
+    "speakerRole": "Chairman, Joint Chiefs",
+    "urgency": "ELEVATED",
+    "conditions": [{ "stat": "maxFatigue", "op": "gte", "value": 35 }],
+    "choices": [
+      {
+        "id": "rotate_and_rest_socom",
+        "label": "Order mandatory 14-day stand-down & mental-performance recovery cycle",
+        "subtitle": "Cuts fatigue dramatically and preserves elite operator retention.",
+        "stance": "DOVE",
+        "effect": {
+          "statDeltas": { "fatigue": -12, "readiness": 6, "publicConfidence": 4 },
+          "tickerMessage": "SecDef mandates combat-stress recovery rotation for special operations units.",
+          "outcomeSummary": "Elite teams return sharper and fully combat-effective."
+        }
+      },
+      {
+        "id": "augment_with_conventional",
+        "label": "Keep raiders forward but offload security perimeters to Army/Navy units",
+        "subtitle": "Maintains high tempo with moderate relief.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "fatigue": -4, "budget": -3, "readiness": 3 },
+          "tickerMessage": "Joint Staff pairs conventional logistics with forward special operations teams.",
+          "outcomeSummary": "Operational pressure continues without snapping the force."
+        }
+      }
+    ]
+  },
+  {
+    "id": "pen_08",
+    "category": "PENTAGON",
+    "title": "Satellite Constellation Orbital Debris",
+    "briefing": "An adversary anti-satellite test shatters a defunct weather craft into 1,500 trackable fragments threatening Space Force ISR orbits over {REGION}.",
+    "speakerId": "dni-director",
+    "speakerName": "Director Priya Subramanian",
+    "speakerRole": "USSPACECOM Watch Officer",
+    "urgency": "CRITICAL",
+    "choices": [
+      {
+        "id": "maneuver_and_condemn",
+        "label": "Burn station-keeping fuel to dodge debris & rally UN space-norms censure",
+        "subtitle": "Protects orbital assets and rallies global allies.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "budget": -3, "alliedTrust": 8, "intel": 4 },
+          "tickerMessage": "Space Force dodges hostile ASAT debris field as 60 nations condemn test.",
+          "outcomeSummary": "All orbital relays survive intact while the perpetrator faces isolation."
+        }
+      },
+      {
+        "id": "launch_rapid_replacements",
+        "label": "Trigger commercial rapid-launch contracts to put 12 resilient micro-sats up",
+        "subtitle": "Expensive, but expands Space Force coverage dramatically.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "budget": -6, "intel": 12, "readiness": 5 },
+          "tickerMessage": "USSPACECOM executes 72-hour responsive orbital launch of 12 micro-satellites.",
+          "outcomeSummary": "Constellation redundancy leaves adversaries stunned."
+        }
+      }
+    ]
+  },
+  {
+    "id": "pen_09",
+    "category": "PENTAGON",
+    "title": "Strategic Fuel Reserve Fire",
+    "briefing": "A sabotage-suspected blaze damages an Indo-Pacific bulk fuel depot supplying Navy and Air Force tankers.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Gen. Marcus Vance-Kerr",
+    "speakerRole": "Defense Logistics Agency",
+    "urgency": "ELEVATED",
+    "choices": [
+      {
+        "id": "disperse_fuel_hubs",
+        "label": "Invest $5B in hardened, distributed regional fuel bladders across allied islands",
+        "subtitle": "Eliminates single-point failure vulnerability.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "budget": -5, "readiness": 6, "alliedTrust": 5 },
+          "tickerMessage": "Pentagon transitions theater logistics to distributed allied fuel hubs.",
+          "outcomeSummary": "Logistics resilience across the Pacific doubles."
+        }
+      },
+      {
+        "id": "charter_commercial_tankers",
+        "label": "Charter commercial afloat tankers for rapid low-cost backfill",
+        "subtitle": "Fast fix that preserves R&D cash.",
+        "stance": "DOVE",
+        "effect": {
+          "statDeltas": { "budget": -2, "readiness": 2 },
+          "tickerMessage": "Military Sealift Command charters commercial tankers to backfill fuel depot.",
+          "outcomeSummary": "Sortie schedules resume within 36 hours."
+        }
+      }
+    ]
+  },
+  {
+    "id": "pen_10",
+    "category": "PENTAGON",
+    "title": "Nuclear Triad Modernization Cost Spike",
+    "briefing": "New silo and ballistic-submarine modernization estimates jump $8B, forcing a tough choice between strategic deterrence and conventional {BRANCH} readiness.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Gen. Marcus Vance-Kerr",
+    "speakerRole": "STRATCOM Commander",
+    "urgency": "ELEVATED",
+    "choices": [
+      {
+        "id": "fully_fund_triad",
+        "label": "Protect nuclear triad timelines in full; trim conventional overhead",
+        "subtitle": "Reinforces ultimate strategic deterrence and Senate hawk support.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "budget": -7, "senateApproval": 6, "alliedTrust": 4, "readiness": 3 },
+          "tickerMessage": "Pentagon protects nuclear triad modernization schedule in full.",
+          "outcomeSummary": "Extended deterrence umbrella holds rock-solid."
+        }
+      },
+      {
+        "id": "stretch_silo_schedule",
+        "label": "Stretch land-based silo replacement by 2 years to fund active theater ops",
+        "subtitle": "Frees cash for immediate counter-syndicate missions.",
+        "stance": "DOVE",
+        "effect": {
+          "statDeltas": { "budget": 5, "readiness": 5, "senateApproval": -4 },
+          "tickerMessage": "DoD stretches ICBM silo timeline to bolster near-term theater readiness.",
+          "outcomeSummary": "Frontline commands gain badly needed munitions and parts."
+        }
+      }
+    ]
+  },
+  {
+    "id": "pen_11",
+    "category": "PENTAGON",
+    "title": "Pentagon Wargame Red-Team Shock",
+    "briefing": "A classified weekend wargame in the basement reveals U.S. long-range anti-ship missiles would run dry within 14 days of a high-intensity strait blockade.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Gen. Marcus Vance-Kerr",
+    "speakerRole": "Chairman, Joint Chiefs",
+    "urgency": "CRITICAL",
+    "choices": [
+      {
+        "id": "crash_missile_surge",
+        "label": "Authorize emergency $6B multi-shift anti-ship missile production lines",
+        "subtitle": "Fixes the magazine-depth gap before a flashpoint hits.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "budget": -6, "readiness": 9, "legacyScore": 4 },
+          "tickerMessage": "Pentagon doubles long-range anti-ship missile output after classified wargame.",
+          "outcomeSummary": "Carrier air wings and bombers gain deep wartime magazines."
+        }
+      },
+      {
+        "id": "brief_allies_to_co_produce",
+        "label": "Share wargame findings with allies to open joint European & Japanese factories",
+        "subtitle": "Lower U.S. cost and stronger coalition supply depth.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "budget": -2, "alliedTrust": 8, "readiness": 5 },
+          "tickerMessage": "Allied defense industries open co-production lines for precision missiles.",
+          "outcomeSummary": "Coalition industrial base steps up to share the load."
+        }
+      }
+    ]
+  },
+  {
+    "id": "pen_12",
+    "category": "PENTAGON",
+    "title": "Joint Chiefs Continuity Briefing",
+    "briefing": "The Chairman of the Joint Chiefs submits the annual posture assessment: overall force readiness stands strong, and he asks where to concentrate doctrine for the coming year.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Gen. Marcus Vance-Kerr",
+    "speakerRole": "Chairman, Joint Chiefs",
+    "urgency": "ROUTINE",
+    "choices": [
+      {
+        "id": "intel_first_doctrine",
+        "label": "Prioritize Orbital ISR, Cyber, and Special Operations precision",
+        "subtitle": "Boosts intel penetration and reduces heavy troop wear.",
+        "stance": "COVERT",
+        "effect": {
+          "statDeltas": { "intel": 9, "fatigue": -4, "readiness": 3 },
+          "tickerMessage": "Annual Defense Posture prioritizes orbital intelligence and precision raids.",
+          "outcomeSummary": "Sensors and raiders operate with surgical efficiency."
+        }
+      },
+      {
+        "id": "heavy_deterrence_doctrine",
+        "label": "Prioritize Carrier Groups, Stealth Wings, and Forward Deterrence",
+        "subtitle": "Maximizes readiness and allied reassurance.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "readiness": 7, "alliedTrust": 5, "budget": -3 },
+          "tickerMessage": "Annual Defense Posture reinforces forward naval and air deterrence.",
+          "outcomeSummary": "Heavy combat power reassures frontline allies."
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,730 @@
+[
+  {
+    "id": "cong_01a",
+    "category": "CONGRESS",
+    "title": "Continuing Resolution Cliff",
+    "briefing": "House deficit hawks threaten to attach a 9% Pentagon procurement freeze to the stopgap funding bill unless {BRANCH} cancels a contested munitions line operating near {REGION}.",
+    "speakerId": "stakeholder-house",
+    "speakerName": "Speaker Denise Okafor",
+    "speakerRole": "Speaker of the House",
+    "urgency": "ELEVATED",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 3 }],
+    "choices": [
+      {
+        "id": "accept_freeze",
+        "label": "Accept targeted procurement freeze",
+        "subtitle": "Protects Capitol Hill goodwill, delays munitions stockpiles.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "houseApproval": 7, "readiness": -4, "budget": -5 },
+          "setFlags": ["cr_freeze_accepted"],
+          "followUpEventId": "cong_01b",
+          "delayWeeks": 3,
+          "tickerMessage": "SecDef accepts House procurement pause to avert government shutdown.",
+          "outcomeSummary": "Shutdown averted, though defense primes warn of stockpile shortfalls."
+        }
+      },
+      {
+        "id": "rally_defense_hawks",
+        "label": "Rally Senate defense hawks for clean supplemental",
+        "subtitle": "Spends Political Capital to protect {BRANCH} funding.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "pc": -6, "senateApproval": 5, "houseApproval": -5, "budget": 6 },
+          "setFlags": ["cr_clean_fight"],
+          "followUpEventId": "cong_01b",
+          "delayWeeks": 3,
+          "tickerMessage": "Pentagon lobbies Senate to strip House defense cuts from funding bill.",
+          "outcomeSummary": "Budget shielded for now; House leadership vows retaliation during markup."
+        }
+      }
+    ]
+  },
+  {
+    "id": "cong_01b",
+    "category": "CONGRESS",
+    "title": "Munitions Depot Audit Hearing",
+    "briefing": "Following the Continuing Resolution clash, the House Armed Services subcommittee summons you over precision-guided inventory reserves supporting {REGION} contingencies.",
+    "speakerId": "stakeholder-house",
+    "speakerName": "Speaker Denise Okafor",
+    "speakerRole": "House Appropriations Chair",
+    "urgency": "ELEVATED",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "declassify_shortfall",
+        "label": "Declassify reserve tables to force bipartisan urgency",
+        "subtitle": "Boosts appropriations leverage but exposes readiness gaps to {SYNDICATE}.",
+        "stance": "POLITICAL",
+        "effect": {
+          "statDeltas": { "houseApproval": 5, "senateApproval": 4, "intel": -5, "budget": 8 },
+          "followUpEventId": "cong_01c",
+          "delayWeeks": 3,
+          "tickerMessage": "Pentagon declassifies munitions reserve charts on Capitol Hill.",
+          "outcomeSummary": "Lawmakers unlock emergency munitions replenishment funds."
+        }
+      },
+      {
+        "id": "closed_scif_brief",
+        "label": "Restrict testimony to a closed SCIF session",
+        "subtitle": "Preserves operational security; frustrates grandstanding members.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "houseApproval": -3, "alliedTrust": 3, "readiness": 3 },
+          "followUpEventId": "cong_01c",
+          "delayWeeks": 3,
+          "tickerMessage": "SecDef moves munitions testimony behind SCIF doors.",
+          "outcomeSummary": "Operational security preserved as committees negotiate quietly."
+        }
+      }
+    ]
+  },
+  {
+    "id": "cong_01c",
+    "category": "CONGRESS",
+    "title": "NDAA Conference Final Markup",
+    "briefing": "The three-week budget battle reaches conference committee. {BRANCH} commanders await final language authorizing multi-year contracts for {REGION} deterrence.",
+    "speakerId": "stakeholder-senate",
+    "speakerName": "Leader Thomas Caldwell",
+    "speakerRole": "Senate Majority Leader",
+    "urgency": "PRIORITY",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "sign_compromise_ndaa",
+        "label": "Endorse bipartisan NDAA with base-closure concessions",
+        "subtitle": "Locks in steady budget growth and strong Senate standing.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "budget": 11, "senateApproval": 7, "houseApproval": 4, "legacyScore": 3 },
+          "tickerMessage": "Bipartisan NDAA clears conference with multi-year procurement authority.",
+          "outcomeSummary": "A landmark legislative win stabilizes Pentagon funding."
+        }
+      },
+      {
+        "id": "veto_threat_ndaa",
+        "label": "Urge {POTUS} to threaten veto unless full R&D riders survive",
+        "subtitle": "High-stakes brinkmanship for maximum modernization.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "budget": 15, "readiness": 5, "houseApproval": -8, "pc": -5 },
+          "tickerMessage": "White House threatens NDAA veto; Congress yields on Pentagon R&D lines.",
+          "outcomeSummary": "Full modernization secured at the price of bitter Capitol Hill resentment."
+        }
+      }
+    ]
+  },
+  {
+    "id": "cong_02a",
+    "category": "CONGRESS",
+    "title": "War Powers Subpoena Warning",
+    "briefing": "Constitutional watchdogs in the Senate demand the full Office of Legal Counsel memo justifying {BRANCH} forward deployments in {REGION} against {SYNDICATE}.",
+    "speakerId": "stakeholder-senate",
+    "speakerName": "Leader Thomas Caldwell",
+    "speakerRole": "Senate Foreign Relations",
+    "urgency": "CRITICAL",
+    "conditions": [{ "stat": "deployedCount", "op": "gte", "value": 1 }],
+    "choices": [
+      {
+        "id": "release_olc_memo",
+        "label": "Deliver redacted OLC legal memo to Gang of Eight",
+        "subtitle": "Cools impeachment chatter; irritates West Wing counsel.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "senateApproval": 6, "potusApproval": -4, "impeachmentPressure": -6 },
+          "followUpEventId": "cong_02b",
+          "delayWeeks": 3,
+          "tickerMessage": "DoD transmits War Powers legal justification to Gang of Eight.",
+          "outcomeSummary": "Senate oversight eases as legal counsel reviews the memo."
+        }
+      },
+      {
+        "id": "assert_exec_privilege",
+        "label": "Invoke executive privilege over internal NSC advice",
+        "subtitle": "Protects Oval Office autonomy; escalates Congressional friction.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "potusApproval": 6, "senateApproval": -7, "impeachmentPressure": 9 },
+          "followUpEventId": "cong_02b",
+          "delayWeeks": 3,
+          "tickerMessage": "Administration invokes executive privilege against Senate War Powers demand.",
+          "outcomeSummary": "The White House applauds your loyalty while the Senate prepares subpoenas."
+        }
+      }
+    ]
+  },
+  {
+    "id": "cong_02b",
+    "category": "CONGRESS",
+    "title": "AUMF Sunset Clause Ambush",
+    "briefing": "Bipartisan senators introduce a 180-day sunset clause that would automatically cut off fuel and logistics funds for {REGION} missions unless formally renewed.",
+    "speakerId": "stakeholder-senate",
+    "speakerName": "Leader Thomas Caldwell",
+    "speakerRole": "Senate Majority Leader",
+    "urgency": "CRITICAL",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "negotiate_narrow_aumf",
+        "label": "Co-author a narrow syndicate-specific AUMF",
+        "subtitle": "Legitimizes operations against {SYNDICATE} within clear legal bounds.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "senateApproval": 6, "houseApproval": 5, "pc": -4, "legacyScore": 4 },
+          "followUpEventId": "cong_02c",
+          "delayWeeks": 3,
+          "tickerMessage": "Pentagon backs tailored AUMF targeting hostile syndicate networks.",
+          "outcomeSummary": "Lawmakers praise constitutional partnership."
+        }
+      },
+      {
+        "id": "oppose_sunset",
+        "label": "Testify that sunset clauses telegraph withdrawal dates to enemies",
+        "subtitle": "Strong deterrence message; hardens partisan opposition.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "potusApproval": 5, "alliedTrust": 3, "houseApproval": -6, "impeachmentPressure": 6 },
+          "followUpEventId": "cong_02c",
+          "delayWeeks": 3,
+          "tickerMessage": "SecDef warns Senate that AUMF sunset deadlines embolden adversaries.",
+          "outcomeSummary": "Hawks cheer the testimony; constitutionalists file a privileged resolution."
+        }
+      }
+    ]
+  },
+  {
+    "id": "cong_02c",
+    "category": "CONGRESS",
+    "title": "Privileged War Powers Floor Vote",
+    "briefing": "The War Powers showdown culminates in a televised floor vote forcing members to go on record over {BRANCH} missions in {REGION}.",
+    "speakerId": "stakeholder-house",
+    "speakerName": "Speaker Denise Okafor",
+    "speakerRole": "Speaker of the House",
+    "urgency": "CRITICAL",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "personal_hill_whip",
+        "label": "Spend the night whipping undecided moderates on Capitol Hill",
+        "subtitle": "High Political Capital burn to defeat the pullout resolution.",
+        "stance": "POLITICAL",
+        "effect": {
+          "statDeltas": { "pc": -9, "houseApproval": 6, "senateApproval": 5, "impeachmentPressure": -10 },
+          "tickerMessage": "War Powers pullout resolution narrowly defeated after SecDef marathon whip.",
+          "outcomeSummary": "Operational continuity preserved with fresh bipartisan guardrails."
+        }
+      },
+      {
+        "id": "accept_reporting_mandate",
+        "label": "Accept bi-weekly public casualty & cost disclosures to pass a truce",
+        "subtitle": "Restores trust with Congress while exposing operational tempo.",
+        "stance": "DOVE",
+        "effect": {
+          "statDeltas": { "houseApproval": 8, "senateApproval": 7, "publicConfidence": 4, "potusApproval": -4 },
+          "tickerMessage": "Pentagon agrees to enhanced War Powers reporting regime.",
+          "outcomeSummary": "Constitutional crisis defused; oversight committee stands down."
+        }
+      }
+    ]
+  },
+  {
+    "id": "cong_03a",
+    "category": "CONGRESS",
+    "title": "Defense Contractor Cost Overrun",
+    "briefing": "A flagship prime contractor for {BRANCH} sensors is $4.2B over budget and 14 months behind schedule, yet employs 18,000 voters in the Appropriations Chair's district.",
+    "speakerId": "stakeholder-house",
+    "speakerName": "Speaker Denise Okafor",
+    "speakerRole": "House Leadership",
+    "urgency": "ROUTINE",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 6 }],
+    "choices": [
+      {
+        "id": "clawback_penalties",
+        "label": "Enforce fixed-price clawback penalties and re-compete the contract",
+        "subtitle": "Saves Treasury billions; angers district lawmakers.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "budget": 7, "houseApproval": -6, "publicConfidence": 5, "legacyScore": 3 },
+          "followUpEventId": "cong_03b",
+          "delayWeeks": 3,
+          "tickerMessage": "Pentagon enforces fixed-price clawback on over-budget defense prime.",
+          "outcomeSummary": "Taxpayers applaud while defense lobbyists swarm Capitol Hill."
+        }
+      },
+      {
+        "id": "waive_overrun",
+        "label": "Grant a quiet Nunn-McCurdy waiver to protect Hill votes",
+        "subtitle": "Costs Treasury cash; buys Congressional loyalty.",
+        "stance": "POLITICAL",
+        "effect": {
+          "statDeltas": { "budget": -6, "houseApproval": 7, "senateApproval": 4, "publicConfidence": -4 },
+          "followUpEventId": "cong_03b",
+          "delayWeeks": 3,
+          "tickerMessage": "DoD issues waiver to keep flagship sensor contract on schedule.",
+          "outcomeSummary": "Appropriations leaders quietly thank you for protecting local jobs."
+        }
+      }
+    ]
+  },
+  {
+    "id": "cong_03b",
+    "category": "CONGRESS",
+    "title": "IG Procurement Investigation",
+    "briefing": "The Pentagon Inspector General opens a formal review into subcontractor lobbying tied to last month's {BRANCH} procurement decision.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Gen. Marcus Vance-Kerr",
+    "speakerRole": "Chairman, Joint Chiefs",
+    "urgency": "ELEVATED",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "full_ig_access",
+        "label": "Grant IG unrestricted access to acquisition emails",
+        "subtitle": "Short-term bruising, long-term institutional shield.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "publicConfidence": 5, "senateApproval": 4, "pc": -3 },
+          "followUpEventId": "cong_03c",
+          "delayWeeks": 3,
+          "tickerMessage": "SecDef pledges full transparency with Pentagon IG procurement audit.",
+          "outcomeSummary": "Auditors commend cooperation; contractors scramble to settle."
+        }
+      },
+      {
+        "id": "fire_acquisitions_chief",
+        "label": "Replace the Undersecretary for Acquisition to close the story fast",
+        "subtitle": "Protects your office; disrupts ongoing {BRANCH} deliveries.",
+        "stance": "POLITICAL",
+        "effect": {
+          "statDeltas": { "readiness": -4, "houseApproval": 4, "potusApproval": 3 },
+          "followUpEventId": "cong_03c",
+          "delayWeeks": 3,
+          "tickerMessage": "Pentagon ousts top acquisition official amid contractor audit.",
+          "outcomeSummary": "Capitol Hill moves on, though delivery timelines slip."
+        }
+      }
+    ]
+  },
+  {
+    "id": "cong_03c",
+    "category": "CONGRESS",
+    "title": "Procurement Reform Package",
+    "briefing": "Following the IG report, Congress asks whether to fast-track modular Silicon Valley defense startups alongside legacy primes for {BRANCH}.",
+    "speakerId": "stakeholder-senate",
+    "speakerName": "Leader Thomas Caldwell",
+    "speakerRole": "Senate Armed Services",
+    "urgency": "ROUTINE",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "open_commercial_tech",
+        "label": "Champion rapid commercial-tech acquisition pathways",
+        "subtitle": "Accelerates readiness and intel tech at modest political cost.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "readiness": 6, "intel": 6, "budget": 4, "houseApproval": -3 },
+          "tickerMessage": "Congress clears rapid defense-tech procurement authority for Pentagon.",
+          "outcomeSummary": "Agile drone and orbital software vendors enter service within weeks."
+        }
+      },
+      {
+        "id": "protect_industrial_base",
+        "label": "Split orders 50/50 with legacy shipyards and aerospace unions",
+        "subtitle": "Maximizes bipartisan Hill backing across swing states.",
+        "stance": "POLITICAL",
+        "effect": {
+          "statDeltas": { "houseApproval": 6, "senateApproval": 6, "budget": -3, "readiness": 3 },
+          "tickerMessage": "Pentagon balances commercial defense startups with legacy industrial base.",
+          "outcomeSummary": "Broad legislative coalition locks in multi-year sustainment."
+        }
+      }
+    ]
+  },
+  {
+    "id": "cong_04a",
+    "category": "CONGRESS",
+    "title": "Flag Officer Promotion Hold",
+    "briefing": "A lone senator places a blanket hold on 140 senior military promotions—including the incoming {BRANCH} theater commander for {REGION}—demanding a policy rider.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Gen. Marcus Vance-Kerr",
+    "speakerRole": "Chairman, Joint Chiefs",
+    "urgency": "ELEVATED",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 8 }],
+    "choices": [
+      {
+        "id": "publicly_blast_hold",
+        "label": "Hold a Pentagon briefing accusing the hold of harming readiness",
+        "subtitle": "Rallies military families and public; infuriates Senate faction.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "publicConfidence": 6, "readiness": 3, "senateApproval": -5 },
+          "followUpEventId": "cong_04b",
+          "delayWeeks": 2,
+          "tickerMessage": "SecDef warns Senate promotion blockade undermines operational command.",
+          "outcomeSummary": "Veterans groups mobilize pressure on Capitol Hill."
+        }
+      },
+      {
+        "id": "backchannel_senate_deal",
+        "label": "Ask Senate Majority Leader to schedule individual floor votes",
+        "subtitle": "Slow and costly in PC, avoids a public civil-military clash.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "pc": -5, "senateApproval": 4, "readiness": 2 },
+          "followUpEventId": "cong_04b",
+          "delayWeeks": 2,
+          "tickerMessage": "Senate begins individual cloture votes for top combatant commanders.",
+          "outcomeSummary": "Key command billets inch forward without breaking Senate norms."
+        }
+      }
+    ]
+  },
+  {
+    "id": "cong_04b",
+    "category": "CONGRESS",
+    "title": "Acting Commander Burnout",
+    "briefing": "Two weeks into the promotion standoff, acting deputies at {BRANCH} are pulling double-hatted shifts while {SYNDICATE} probes command response times in {REGION}.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Gen. Marcus Vance-Kerr",
+    "speakerRole": "Chairman, Joint Chiefs",
+    "urgency": "ELEVATED",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "emergency_temporary_delegation",
+        "label": "Issue emergency statutory delegation orders to stabilize C2",
+        "subtitle": "Restores operational focus immediately; tests Senate patience.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "readiness": 5, "fatigue": -4, "senateApproval": -3 },
+          "followUpEventId": "cong_04c",
+          "delayWeeks": 3,
+          "tickerMessage": "Pentagon activates temporary statutory command delegations.",
+          "outcomeSummary": "Theater headquarters regains decisive command rhythm."
+        }
+      },
+      {
+        "id": "offer_policy_review",
+        "label": "Offer a 90-day policy review panel to break the Senate logjam",
+        "subtitle": "Calms the holdout senator; frustrates {POTUS} base.",
+        "stance": "DOVE",
+        "effect": {
+          "statDeltas": { "senateApproval": 7, "potusApproval": -4, "readiness": 4 },
+          "followUpEventId": "cong_04c",
+          "delayWeeks": 3,
+          "tickerMessage": "Pentagon proposes review panel to clear blocked officer promotions.",
+          "outcomeSummary": "Negotiations reopen on the Senate floor."
+        }
+      }
+    ]
+  },
+  {
+    "id": "cong_04c",
+    "category": "CONGRESS",
+    "title": "Midnight Cloture Breakthrough",
+    "briefing": "The Senate finally moves to lift the blanket hold on all 140 flag officers. Leadership asks for your public endorsement of the Senate rules compromise.",
+    "speakerId": "stakeholder-senate",
+    "speakerName": "Leader Thomas Caldwell",
+    "speakerRole": "Senate Majority Leader",
+    "urgency": "ROUTINE",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "praise_bipartisan_confirmation",
+        "label": "Praise bipartisan Senate leadership on the Capitol steps",
+        "subtitle": "Maxes out Senate goodwill and boosts force morale.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "senateApproval": 8, "readiness": 6, "fatigue": -5, "legacyScore": 4 },
+          "tickerMessage": "Senate confirms 140 flag officers in sweeping midnight voice vote.",
+          "outcomeSummary": "Full Joint Staff leadership is restored across every theater."
+        }
+      },
+      {
+        "id": "demand_permanent_reform",
+        "label": "Demand permanent rules preventing single-senator military holds",
+        "subtitle": "Wins acclaim from uniformed ranks; irks Senate traditionalists.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "readiness": 7, "publicConfidence": 5, "senateApproval": -4 },
+          "tickerMessage": "SecDef calls for permanent Senate ban on military promotion holds.",
+          "outcomeSummary": "Officers celebrate your backing while Senate institutionalists bristle."
+        }
+      }
+    ]
+  },
+  {
+    "id": "cong_05",
+    "category": "CONGRESS",
+    "title": "Debt Ceiling Treasury Crunch",
+    "briefing": "With Pentagon liquid reserves running tight, Treasury warns that extraordinary measures could delay {BRANCH} contractor disbursements unless you trim overseas exercises.",
+    "speakerId": "stakeholder-house",
+    "speakerName": "Speaker Denise Okafor",
+    "speakerRole": "Speaker of the House",
+    "urgency": "ELEVATED",
+    "conditions": [{ "stat": "budget", "op": "lte", "value": 55 }],
+    "choices": [
+      {
+        "id": "pause_exercises",
+        "label": "Defer non-essential exercises to preserve war-chest liquidity",
+        "subtitle": "Rebuilds Treasury cushion; dips allied deterrence perception.",
+        "stance": "DOVE",
+        "effect": {
+          "statDeltas": { "budget": 12, "houseApproval": 5, "alliedTrust": -4, "readiness": -3 },
+          "tickerMessage": "Pentagon defers peacetime exercises during debt-ceiling standoff.",
+          "outcomeSummary": "Treasury reserves stabilize through the fiscal squeeze."
+        }
+      },
+      {
+        "id": "warn_adversary_window",
+        "label": "Warn Congress that default hands {SYNDICATE} a strategic window",
+        "subtitle": "Applies intense pressure to pass an emergency defense rider.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "budget": 16, "pc": -5, "houseApproval": -4, "alliedTrust": 3 },
+          "tickerMessage": "SecDef warns Hill that funding disruption emboldens hostile networks.",
+          "outcomeSummary": "Emergency defense carve-out clears both chambers."
+        }
+      }
+    ]
+  },
+  {
+    "id": "cong_06",
+    "category": "CONGRESS",
+    "title": "Foreign Military Sales Veto Threat",
+    "briefing": "Key partners near {REGION} request precision interceptors to counter {SYNDICATE}, but a Senate bloc threatens a Joint Resolution of Disapproval over human-rights concerns.",
+    "speakerId": "stakeholder-secstate",
+    "speakerName": "Secretary Julian Mercer",
+    "speakerRole": "Secretary of State",
+    "urgency": "ELEVATED",
+    "choices": [
+      {
+        "id": "add_end_use_monitoring",
+        "label": "Attach strict U.S. end-use monitoring teams to the arms transfer",
+        "subtitle": "Satisfies Senate watchdogs while bolstering regional allies.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "alliedTrust": 6, "senateApproval": 5, "budget": 4 },
+          "tickerMessage": "Pentagon pairs regional interceptor sale with strict end-use safeguards.",
+          "outcomeSummary": "Allied air defenses strengthen without fracturing Capitol Hill."
+        }
+      },
+      {
+        "id": "invoke_emergency_arms_act",
+        "label": "Invoke emergency Arms Export Control Act bypass",
+        "subtitle": "Fastest delivery to {REGION}; sparks bipartisan Senate anger.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "alliedTrust": 8, "senateApproval": -8, "impeachmentPressure": 5 },
+          "tickerMessage": "Administration bypasses Congress on emergency regional munitions transfer.",
+          "outcomeSummary": "Interceptors arrive within 72 hours; Senate vows retaliatory restrictions."
+        }
+      }
+    ]
+  },
+  {
+    "id": "cong_07",
+    "category": "CONGRESS",
+    "title": "Black-Budget Satellite Line Scrutiny",
+    "briefing": "Intelligence committee skeptics question a classified $9B orbital constellation requested to track {SYNDICATE} communications across {REGION}.",
+    "speakerId": "dni-director",
+    "speakerName": "Director Priya Subramanian",
+    "speakerRole": "Director of National Intelligence",
+    "urgency": "ROUTINE",
+    "choices": [
+      {
+        "id": "brief_live_intercept",
+        "label": "Play a live encrypted {SYNDICATE} intercept inside the Capitol SCIF",
+        "subtitle": "Convinces committee skeptics; costs slight budget outlay.",
+        "stance": "COVERT",
+        "effect": {
+          "statDeltas": { "intel": 12, "senateApproval": 5, "budget": -5 },
+          "tickerMessage": "Intelligence committees approve classified orbital surveillance expansion.",
+          "outcomeSummary": "Space Force gains dedicated low-earth-orbit tasking."
+        }
+      },
+      {
+        "id": "trim_constellation",
+        "label": "Scale back the constellation to a lean $3B dual-use pilot",
+        "subtitle": "Protects defense cash flow with modest intel gains.",
+        "stance": "DOVE",
+        "effect": {
+          "statDeltas": { "intel": 5, "houseApproval": 4, "budget": 3 },
+          "tickerMessage": "Pentagon adopts lean commercial-orbital surveillance pilot.",
+          "outcomeSummary": "Fiscal hawks applaud restrained intelligence spending."
+        }
+      }
+    ]
+  },
+  {
+    "id": "cong_08",
+    "category": "CONGRESS",
+    "title": "BRAC Base Closure Firestorm",
+    "briefing": "Pentagon logistics planners identify $10B in excess domestic base overhead that could fund {BRANCH} modernization—if Congress allows a Base Realignment round.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Gen. Marcus Vance-Kerr",
+    "speakerRole": "Chairman, Joint Chiefs",
+    "urgency": "ROUTINE",
+    "choices": [
+      {
+        "id": "push_brac_savings",
+        "label": "Submit a formal BRAC closure list to Congress",
+        "subtitle": "Big treasury gain; triggers fierce House backlash.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "budget": 10, "readiness": 4, "houseApproval": -7, "legacyScore": 3 },
+          "tickerMessage": "Pentagon submits politically explosive base closure list to Capitol Hill.",
+          "outcomeSummary": "Long-term defense efficiency rises despite furious town halls."
+        }
+      },
+      {
+        "id": "shelve_brac",
+        "label": "Shelve base closures and preserve House coalition goodwill",
+        "subtitle": "Keeps local delegations happy at modest sustainment drag.",
+        "stance": "POLITICAL",
+        "effect": {
+          "statDeltas": { "houseApproval": 6, "budget": -4 },
+          "tickerMessage": "SecDef shelves domestic base realignments after Hill consultations.",
+          "outcomeSummary": "Appropriations committee rewards the political pragmatism."
+        }
+      }
+    ]
+  },
+  {
+    "id": "cong_09",
+    "category": "CONGRESS",
+    "title": "Veterans Healthcare & Combat Pay Rider",
+    "briefing": "After elevated operational tempo in {REGION}, lawmakers propose a bipartisan combat pay and trauma-care surge funded out of Pentagon reserve accounts.",
+    "speakerId": "stakeholder-senate",
+    "speakerName": "Leader Thomas Caldwell",
+    "speakerRole": "Senate Majority Leader",
+    "urgency": "ROUTINE",
+    "choices": [
+      {
+        "id": "back_troop_pay",
+        "label": "Enthusiastically endorse the combat pay & family care package",
+        "subtitle": "Reduces force fatigue and lifts public confidence.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "budget": -5, "fatigue": -8, "readiness": 5, "publicConfidence": 7, "senateApproval": 5 },
+          "tickerMessage": "SecDef champions bipartisan combat pay and trauma-care surge.",
+          "outcomeSummary": "Retention and troop morale surge across all five branches."
+        }
+      },
+      {
+        "id": "insist_va_offset",
+        "label": "Support the pay raise only if funded outside Pentagon ops accounts",
+        "subtitle": "Protects warfighting budget; looks stingy on cable news.",
+        "stance": "POLITICAL",
+        "effect": {
+          "statDeltas": { "budget": 2, "publicConfidence": -5, "houseApproval": 3 },
+          "tickerMessage": "Pentagon demands separate Treasury offset for combat pay bill.",
+          "outcomeSummary": "Ops accounts stay intact, though veterans groups grumble."
+        }
+      }
+    ]
+  },
+  {
+    "id": "cong_10",
+    "category": "CONGRESS",
+    "title": "Codifying Cyber Rules of Engagement",
+    "briefing": "House Oversight demands binding statutory limits on offensive U.S. cyber strikes against {SYNDICATE} infrastructure routed through third-party civilian servers.",
+    "speakerId": "stakeholder-house",
+    "speakerName": "Speaker Denise Okafor",
+    "speakerRole": "House Intelligence Oversight",
+    "urgency": "ELEVATED",
+    "choices": [
+      {
+        "id": "joint_cyber_framework",
+        "label": "Co-sign a proportional cyber-ROE charter with Congress",
+        "subtitle": "Builds Allied Trust and legal clarity; slightly slows cyber retaliation.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "houseApproval": 6, "alliedTrust": 5, "intel": 4 },
+          "tickerMessage": "Pentagon and Congress ratify proportional cyber engagement charter.",
+          "outcomeSummary": "Clear legal footing strengthens joint cyber partnerships."
+        }
+      },
+      {
+        "id": "defend_persistent_engagement",
+        "label": "Defend 'Defend Forward' persistent engagement without statutory handcuffs",
+        "subtitle": "Maximizes offensive Space/Cyber freedom; irks privacy caucuses.",
+        "stance": "COVERT",
+        "effect": {
+          "statDeltas": { "intel": 9, "potusApproval": 4, "houseApproval": -5 },
+          "tickerMessage": "SecDef rejects statutory caps on offensive cyber counter-strikes.",
+          "outcomeSummary": "Cyber operators retain unmatched maneuver speed."
+        }
+      }
+    ]
+  },
+  {
+    "id": "cong_11",
+    "category": "CONGRESS",
+    "title": "Emergency Supplemental Showdown",
+    "briefing": "Elevated DEFCON tension prompts {POTUS} to request a $22B emergency defense supplemental. House leadership demands domestic border or deficit offsets before scheduling a vote.",
+    "speakerId": "stakeholder-potus",
+    "speakerName": "{POTUS}",
+    "speakerRole": "President of the United States",
+    "urgency": "CRITICAL",
+    "conditions": [{ "stat": "defcon", "op": "lte", "value": 3 }],
+    "choices": [
+      {
+        "id": "broker_grand_bargain",
+        "label": "Broker a quiet bipartisan compromise between White House and Speaker",
+        "subtitle": "Unlocks major funds and boosts your bipartisan legacy.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "budget": 18, "houseApproval": 6, "senateApproval": 6, "pc": -6, "legacyScore": 5 },
+          "tickerMessage": "Bipartisan $18B emergency defense supplemental clears Capitol Hill.",
+          "outcomeSummary": "Pentagon war chest replenished as deterrence holds."
+        }
+      },
+      {
+        "id": "reprogram_existing_funds",
+        "label": "Reprogram $10B internally under Title 10 emergency authority",
+        "subtitle": "Bypasses gridlock fast; triggers sharp Appropriations protest.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "budget": 10, "potusApproval": 5, "houseApproval": -7, "impeachmentPressure": 6 },
+          "tickerMessage": "DoD invokes Title 10 reprogramming to bypass stalled supplemental.",
+          "outcomeSummary": "Cash flows to theater immediately, widening the rift with Congress."
+        }
+      }
+    ]
+  },
+  {
+    "id": "cong_12",
+    "category": "CONGRESS",
+    "title": "Gang of Eight Covert Finding Review",
+    "briefing": "Congressional leaders convene in the Capitol bunker to review covert reconnaissance operations shadowing {SYNDICATE} financiers in {REGION}.",
+    "speakerId": "stakeholder-senate",
+    "speakerName": "Leader Thomas Caldwell",
+    "speakerRole": "Gang of Eight",
+    "urgency": "ELEVATED",
+    "choices": [
+      {
+        "id": "expand_covert_finding",
+        "label": "Pitch expanded covert financial sabotage authorities",
+        "subtitle": "Accelerates syndicate intel penetration at PC cost.",
+        "stance": "COVERT",
+        "effect": {
+          "statDeltas": { "intel": 14, "pc": -4, "senateApproval": 2 },
+          "tickerMessage": "Gang of Eight clears expanded Title 50 financial disruption ops.",
+          "outcomeSummary": "Shadow bank ledgers tied to hostile syndicates begin cracking open."
+        }
+      },
+      {
+        "id": "keep_strict_recon",
+        "label": "Limit finding strictly to passive SIGINT collection",
+        "subtitle": "Minimizes blowback and satisfies constitutional watchdogs.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "intel": 6, "senateApproval": 5, "houseApproval": 4 },
+          "tickerMessage": "Gang of Eight endorses disciplined passive SIGINT mandate.",
+          "outcomeSummary": "Oversight trust rises with zero diplomatic blowback."
+        }
+      }
+    ]
+  }
+]

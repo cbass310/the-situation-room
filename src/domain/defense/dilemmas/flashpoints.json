@@ -1,0 +1,1084 @@
+[
+  {
+    "id": "fp_me_1",
+    "category": "FLASHPOINT",
+    "arcId": "MIDDLE_EAST_NUCLEAR",
+    "stage": 1,
+    "title": "FLASHPOINT I: Deep Centrifuge Breakout",
+    "briefing": "IAEA inspectors are expelled overnight as orbital telemetry detects 90% weapons-grade uranium enrichment deep inside Fordow mountain tunnels. Israel places F-35I strike wings on 6-hour alert.",
+    "speakerId": "dni-director",
+    "speakerName": "Director Priya Subramanian",
+    "speakerRole": "Director of National Intelligence",
+    "urgency": "FLASHPOINT",
+    "choices": [
+      {
+        "id": "me1_cyber_stuxnet",
+        "label": "Deploy Space/Cyber zero-day to stall centrifuges while urging Israeli restraint",
+        "subtitle": "Buys diplomatic time without immediate open war.",
+        "stance": "COVERT",
+        "effect": {
+          "statDeltas": { "intel": 8, "alliedTrust": 5, "defcon": -1 },
+          "followUpEventId": "fp_me_2",
+          "delayWeeks": 3,
+          "tickerMessage": "FLASHPOINT: Mysterious centrifuge cascade stall hits Persian Gulf nuclear site.",
+          "outcomeSummary": "Breakout window slowed by weeks as regional forces mobilize."
+        }
+      },
+      {
+        "id": "me1_carrier_surge",
+        "label": "Surge a second U.S. Carrier Strike Group into the Persian Gulf",
+        "subtitle": "Visible iron deterrence; escalates regional tension.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "potusApproval": 5, "fatigue": 6, "budget": -5, "defcon": -1 },
+          "actionTags": ["ESCALATE_FLASHPOINT"],
+          "followUpEventId": "fp_me_2",
+          "delayWeeks": 3,
+          "tickerMessage": "FLASHPOINT: Twin U.S. carriers enter Strait of Hormuz amid nuclear breakout alert.",
+          "outcomeSummary": "Crude surges 18% as naval task forces lock radars."
+        }
+      }
+    ]
+  },
+  {
+    "id": "fp_me_2",
+    "category": "FLASHPOINT",
+    "arcId": "MIDDLE_EAST_NUCLEAR",
+    "stage": 2,
+    "title": "FLASHPOINT II: Strait of Hormuz Mining",
+    "briefing": "Fast-attack minelayers sow acoustic naval mines across the Strait of Hormuz, halting 20% of world oil transit. Tehran warns any U.S. minesweeping triggers ballistic salvoes.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Gen. Marcus Vance-Kerr",
+    "speakerRole": "Chairman, Joint Chiefs",
+    "urgency": "FLASHPOINT",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "me2_allied_minesweep",
+        "label": "Lead a UK-Gulf-U.S. coalition minesweeping armada under Aegis air cover",
+        "subtitle": "Multilateral shield preserves Allied Trust and oil lanes.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "alliedTrust": 8, "fatigue": 5, "budget": -4 },
+          "followUpEventId": "fp_me_3",
+          "delayWeeks": 3,
+          "tickerMessage": "FLASHPOINT: Coalition minesweepers breach Strait of Hormuz under Aegis umbrella.",
+          "outcomeSummary": "Shipping lanes inch open while coastal batteries lock on."
+        }
+      },
+      {
+        "id": "me2_sink_minelayers",
+        "label": "Order unilateral U.S. airstrikes sinking every naval minelayer at pier",
+        "subtitle": "Crushes coastal threat fast; invites immediate ballistic retaliation.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "potusApproval": 6, "alliedTrust": -6, "impeachmentPressure": 8 },
+          "actionTags": ["ESCALATE_FLASHPOINT"],
+          "followUpEventId": "fp_me_3",
+          "delayWeeks": 3,
+          "tickerMessage": "FLASHPOINT: U.S. stealth strikes destroy Persian Gulf minelaying flotilla.",
+          "outcomeSummary": "Minelayers sunk; regional missile silos open hatches."
+        }
+      }
+    ]
+  },
+  {
+    "id": "fp_me_3",
+    "category": "FLASHPOINT",
+    "arcId": "MIDDLE_EAST_NUCLEAR",
+    "stage": 3,
+    "title": "FLASHPOINT III: Ballistic Salvo Intercept",
+    "briefing": "180 medium-range ballistic missiles arc across the night sky toward allied bases and Israeli airfields. Space Force infrared satellites cue THAAD and Navy SM-3 interceptors.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Gen. Marcus Vance-Kerr",
+    "speakerRole": "Chairman, Joint Chiefs",
+    "urgency": "FLASHPOINT",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "me3_integrated_shield",
+        "label": "Commit full U.S. integrated missile shield & demand an emergency 48h summit",
+        "subtitle": "97% intercept rate; showcases unmatched defense without blind escalation.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "alliedTrust": 9, "publicConfidence": 7, "budget": -6, "legacyScore": 5 },
+          "followUpEventId": "fp_me_4",
+          "delayWeeks": 2,
+          "tickerMessage": "FLASHPOINT: Joint U.S.-allied missile shield intercepts 174 of 180 ballistic missiles.",
+          "outcomeSummary": "A dazzling defensive triumph gives diplomats one last lever."
+        }
+      },
+      {
+        "id": "me3_deep_retaliation",
+        "label": "Launch simultaneous B-2 bunker-buster sorties deep into hardened missile bases",
+        "subtitle": "Decimates launch capacity; triggers Congressional War Powers outcry.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "readiness": -5, "houseApproval": -9, "impeachmentPressure": 14, "cabinetInstability": 10 },
+          "actionTags": ["ESCALATE_FLASHPOINT"],
+          "followUpEventId": "fp_me_4",
+          "delayWeeks": 2,
+          "tickerMessage": "FLASHPOINT: B-2 stealth bombers strike hardened nuclear-corridor missile depots.",
+          "outcomeSummary": "Hardened depots collapse as Washington erupts over unauthorized war."
+        }
+      }
+    ]
+  },
+  {
+    "id": "fp_me_4",
+    "category": "FLASHPOINT",
+    "arcId": "MIDDLE_EAST_NUCLEAR",
+    "stage": 4,
+    "title": "FLASHPOINT IV: Midnight Oval Office Nuclear Option",
+    "briefing": "Intelligence flashes that a final underground centrifuge hall remains intact. Inside a tense Situation Room, {POTUS} demands options for a tactical earth-penetrating nuclear strike—sending {VP} and {SEC_STATE} pale.",
+    "speakerId": "stakeholder-vp",
+    "speakerName": "{VP}",
+    "speakerRole": "Vice President",
+    "urgency": "FLASHPOINT",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "me4_conventional_offramp",
+        "label": "Refuse nuclear escalation and present a devastating conventional + diplomatic off-ramp",
+        "subtitle": "Holds the nuclear taboo and prepares a decisive Stage 5 summit.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "alliedTrust": 8, "senateApproval": 8, "potusApproval": -6, "legacyScore": 7 },
+          "followUpEventId": "fp_me_5",
+          "delayWeeks": 2,
+          "tickerMessage": "FLASHPOINT: Pentagon holds nuclear threshold; emergency Oman back-channel opens.",
+          "outcomeSummary": "Cool heads hold the brink for 48 decisive hours."
+        }
+      },
+      {
+        "id": "me4_cabinet_whisper",
+        "label": "Alert the Vice President privately that the Cabinet may need to invoke Section 4",
+        "subtitle": "Directly primes the 25th Amendment constitutional safeguard.",
+        "stance": "COVERT",
+        "effect": {
+          "statDeltas": { "cabinetInstability": 25, "vpApproval": 8, "potusApproval": -12 },
+          "followUpEventId": "fp_me_5",
+          "delayWeeks": 2,
+          "tickerMessage": "FLASHPOINT: Late-night Cabinet cars arrive unannounced at Pentagon river entrance.",
+          "outcomeSummary": "The constitutional clock begins ticking behind closed doors."
+        }
+      }
+    ]
+  },
+  {
+    "id": "fp_me_5",
+    "category": "FLASHPOINT",
+    "arcId": "MIDDLE_EAST_NUCLEAR",
+    "stage": 5,
+    "title": "CLIMAX: The Persian Gulf Nuclear Brink",
+    "briefing": "Zero Hour over the Persian Gulf. Allied jets are fueled, Oman mediators hold a verifiable dismantlement draft, and {VP} stands outside with a signed 25th Amendment folder.",
+    "speakerId": "stakeholder-secstate",
+    "speakerName": "{SEC_STATE}",
+    "speakerRole": "Secretary of State",
+    "urgency": "FLASHPOINT",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "me5_historic_accord",
+        "label": "Enforce air-sea quarantine to lock in verifiable IAEA dismantlement (Historic Hero)",
+        "subtitle": "Resolves the Middle East Nuclear Crisis through ironclad deterrence & diplomacy.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "defcon": 1, "alliedTrust": 14, "legacyScore": 16, "publicConfidence": 12 },
+          "actionTags": ["CONTAIN_FLASHPOINT", "TRIGGER_HISTORIC_HERO"],
+          "tickerMessage": "HISTORIC BREAKTHROUGH: Verified Persian Gulf Nuclear Freeze halts war at the brink!",
+          "outcomeSummary": "Enrichment halts under international inspectors; the world breathes again."
+        }
+      },
+      {
+        "id": "me5_invoke_25th",
+        "label": "Sign the 25th Amendment Section 4 Cabinet declaration with {VP} to halt reckless launch",
+        "subtitle": "Triggers the 25th Amendment Constitutional Endgame & 21-day Congressional vote.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "cabinetInstability": 40, "legacyScore": 10 },
+          "actionTags": ["CONTAIN_FLASHPOINT", "TRIGGER_25TH_AMENDMENT"],
+          "tickerMessage": "CONSTITUTIONAL FLASH: Cabinet invokes 25th Amendment Section 4 during DEFCON crisis!",
+          "outcomeSummary": "The Acting President immediately suspends nuclear launch orders."
+        }
+      },
+      {
+        "id": "me5_unilateral_war",
+        "label": "Execute unauthorized full-theater bombing without Congressional AUMF",
+        "subtitle": "Destroys facilities at steep cost—triggers House Impeachment & Senate Trial.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "impeachmentPressure": 45, "alliedTrust": -14 },
+          "actionTags": ["ESCALATE_FLASHPOINT", "TRIGGER_IMPEACHMENT_TRIAL"],
+          "tickerMessage": "FLASH: House drafts immediate Articles of Impeachment over unauthorized Persian Gulf war!",
+          "outcomeSummary": "Hardened sites are ruined as Capitol Hill convenes emergency impeachment proceedings."
+        }
+      }
+    ]
+  },
+  {
+    "id": "fp_ip_1",
+    "category": "FLASHPOINT",
+    "arcId": "INDO_PACIFIC_STRAIT",
+    "stage": 1,
+    "title": "FLASHPOINT I: First Island Chain Quarantine",
+    "briefing": "Over 90 naval surface vessels and maritime militia encircle Taiwan under the pretext of 'customs quarantine drills.' Tokyo activates southwestern island radar batteries.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Gen. Marcus Vance-Kerr",
+    "speakerRole": "INDOPACOM Watch",
+    "urgency": "FLASHPOINT",
+    "choices": [
+      {
+        "id": "ip1_us_japan_freedom",
+        "label": "Execute joint U.S.-Japan-Australia strait freedom-of-navigation transit",
+        "subtitle": "Demonstrates allied cohesion; keeps semiconductor lanes open.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "alliedTrust": 9, "defcon": -1, "fatigue": 5 },
+          "followUpEventId": "fp_ip_2",
+          "delayWeeks": 3,
+          "tickerMessage": "FLASHPOINT: Joint U.S.-Japan naval group transits contested Indo-Pacific strait.",
+          "outcomeSummary": "Commercial LNG tankers follow allied destroyers safely into port."
+        }
+      },
+      {
+        "id": "ip1_sub_ambush_posture",
+        "label": "Deploy Virginia-class attack submarines covertly beneath the blockade line",
+        "subtitle": "Silent lethal leverage with zero public chest-thumping.",
+        "stance": "COVERT",
+        "effect": {
+          "statDeltas": { "intel": 10, "readiness": 3, "defcon": -1 },
+          "followUpEventId": "fp_ip_2",
+          "delayWeeks": 3,
+          "tickerMessage": "FLASHPOINT: U.S. attack submarines vanish beneath First Island Chain waters.",
+          "outcomeSummary": "Adversary ASW patrols detect acoustic ghosts and slow encirclement."
+        }
+      }
+    ]
+  },
+  {
+    "id": "fp_ip_2",
+    "category": "FLASHPOINT",
+    "arcId": "INDO_PACIFIC_STRAIT",
+    "stage": 2,
+    "title": "FLASHPOINT II: Undersea Chip-Supply Cable Cut",
+    "briefing": "Sabotage severs 11 of 14 subsea cables connecting Taipei to Japan and Guam while cyber probes hammer Okinawa airbase logistics.",
+    "speakerId": "dni-director",
+    "speakerName": "Director Priya Subramanian",
+    "speakerRole": "Director of National Intelligence",
+    "urgency": "FLASHPOINT",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "ip2_orbital_bridge",
+        "label": "Bridge Taiwanese & Japanese command links via Space Force LEO satellites",
+        "subtitle": "Breaks the digital siege cleanly.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "alliedTrust": 8, "intel": 7, "budget": -4 },
+          "followUpEventId": "fp_ip_3",
+          "delayWeeks": 3,
+          "tickerMessage": "FLASHPOINT: Space Force orbital mesh defeats Indo-Pacific communications blackout.",
+          "outcomeSummary": "Global semiconductor fabs and allied radar remain fully online."
+        }
+      },
+      {
+        "id": "ip2_dispersed_airpower",
+        "label": "Disperse Air Force F-35s to 18 Japanese & Philippine agile airstrips",
+        "subtitle": "Neutralizes preemptive missile threat; strains logistics.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "readiness": 6, "fatigue": 7, "budget": -5 },
+          "followUpEventId": "fp_ip_3",
+          "delayWeeks": 3,
+          "tickerMessage": "FLASHPOINT: U.S. Air Force executes Agile Combat Employment dispersal across Pacific.",
+          "outcomeSummary": "Rival missile planners lose fixed-base target lock."
+        }
+      }
+    ]
+  },
+  {
+    "id": "fp_ip_3",
+    "category": "FLASHPOINT",
+    "arcId": "INDO_PACIFIC_STRAIT",
+    "stage": 3,
+    "title": "FLASHPOINT III: Mid-Air Fighter Intercept Collision",
+    "briefing": "An aggressive rival interceptor clips a U.S. reconnaissance aircraft over international waters near Yonaguni Island. Crew ditches safely into Japanese rescue choppers.",
+    "speakerId": "stakeholder-secstate",
+    "speakerName": "{SEC_STATE}",
+    "speakerRole": "Secretary of State",
+    "urgency": "FLASHPOINT",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "ip3_release_cockpit_video",
+        "label": "Release cockpit video globally & convene emergency Quad security council",
+        "subtitle": "Wins world opinion and rallies Indo-Pacific allies.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "alliedTrust": 10, "publicConfidence": 7, "senateApproval": 6 },
+          "followUpEventId": "fp_ip_4",
+          "delayWeeks": 2,
+          "tickerMessage": "FLASHPOINT: Released cockpit footage sparks global condemnation of reckless air intercept.",
+          "outcomeSummary": "Japan, Australia, and Manila unify behind U.S. deterrence."
+        }
+      },
+      {
+        "id": "ip3_free_fire_escorts",
+        "label": "Authorize armed stealth escorts with aggressive ROE to shoot down any closing jet",
+        "subtitle": "Maximum deterrence; places Pacific on hair-trigger war footing.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "potusApproval": 6, "alliedTrust": -5, "cabinetInstability": 12 },
+          "actionTags": ["ESCALATE_FLASHPOINT"],
+          "followUpEventId": "fp_ip_4",
+          "delayWeeks": 2,
+          "tickerMessage": "FLASHPOINT: Pentagon shifts Pacific air escorts to weapons-free engagement posture.",
+          "outcomeSummary": "Airspace empties instantly as global stock markets plunge 6%."
+        }
+      }
+    ]
+  },
+  {
+    "id": "fp_ip_4",
+    "category": "FLASHPOINT",
+    "arcId": "INDO_PACIFIC_STRAIT",
+    "stage": 4,
+    "title": "FLASHPOINT IV: Amphibious Fleet Mobilization",
+    "briefing": "Commercial ferry piers convert into military roll-on embarkation zones along the Fujian coast. You have 72 hours before peak amphibious tide window opens.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Gen. Marcus Vance-Kerr",
+    "speakerRole": "Chairman, Joint Chiefs",
+    "urgency": "FLASHPOINT",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "ip4_hellscape_deterrence",
+        "label": "Unveil mass unmanned sea-and-air 'Hellscape' defense web alongside Tokyo",
+        "subtitle": "Makes amphibious crossing mathematically suicidal without firing first.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "alliedTrust": 9, "readiness": 6, "budget": -6, "legacyScore": 6 },
+          "followUpEventId": "fp_ip_5",
+          "delayWeeks": 2,
+          "tickerMessage": "FLASHPOINT: Thousands of allied autonomous sea drones deploy across Taiwan Strait.",
+          "outcomeSummary": "Embarkation commanders pause as crossing-loss projections skyrocket."
+        }
+      },
+      {
+        "id": "ip4_emergency_congress_aumf",
+        "label": "March to Capitol Hill demanding an immediate bipartisan Indo-Pacific AUMF",
+        "subtitle": "Grounds deterrence in full constitutional legitimacy.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "houseApproval": 7, "senateApproval": 8, "pc": -6 },
+          "followUpEventId": "fp_ip_5",
+          "delayWeeks": 2,
+          "tickerMessage": "FLASHPOINT: SecDef briefs joint Congressional leadership on Pacific tide window.",
+          "outcomeSummary": "Capitol Hill stands shoulder-to-shoulder with the Pentagon."
+        }
+      }
+    ]
+  },
+  {
+    "id": "fp_ip_5",
+    "category": "FLASHPOINT",
+    "arcId": "INDO_PACIFIC_STRAIT",
+    "stage": 5,
+    "title": "CLIMAX: High Tide in the Taiwan Strait",
+    "briefing": "Peak tide arrives. Rival destroyers probe the median line while back-channel envoys in Singapore offer a simultaneous fleet pullback if Washington guarantees a dignified off-ramp.",
+    "speakerId": "stakeholder-potus",
+    "speakerName": "{POTUS}",
+    "speakerRole": "President of the United States",
+    "urgency": "FLASHPOINT",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "ip5_singapore_deescalation",
+        "label": "Hold allied iron line until rival ferries stand down, then sign Singapore Mutual Pullback",
+        "subtitle": "Historic deterrence triumph preserving Taiwan & global trade without World War III.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "defcon": 1, "alliedTrust": 15, "legacyScore": 18, "publicConfidence": 12 },
+          "actionTags": ["CONTAIN_FLASHPOINT", "TRIGGER_HISTORIC_HERO"],
+          "tickerMessage": "HISTORIC PEACE: Singapore Mutual Pullback ends Indo-Pacific Strait Crisis intact!",
+          "outcomeSummary": "Deterrence held without a single shot fired between superpowers."
+        }
+      },
+      {
+        "id": "ip5_25th_restraint",
+        "label": "Join {VP} in invoking 25th Amendment Section 4 to block an unprovoked mainland strike order",
+        "subtitle": "Triggers 25th Amendment Constitutional Endgame.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "cabinetInstability": 40, "legacyScore": 11 },
+          "actionTags": ["CONTAIN_FLASHPOINT", "TRIGGER_25TH_AMENDMENT"],
+          "tickerMessage": "CONSTITUTIONAL FLASH: Cabinet triggers 25th Amendment Section 4 amid Pacific standoff!",
+          "outcomeSummary": "Nuclear-capable strike orders are frozen pending Congressional vote."
+        }
+      },
+      {
+        "id": "ip5_preemptive_port_strike",
+        "label": "Execute preemptive cruise-missile strike on mainland embarkation piers without AUMF",
+        "subtitle": "Ignites major conflict and triggers immediate Congressional Impeachment Trial.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "impeachmentPressure": 50, "alliedTrust": -15 },
+          "actionTags": ["ESCALATE_FLASHPOINT", "TRIGGER_IMPEACHMENT_TRIAL"],
+          "tickerMessage": "FLASH: Congress moves for immediate Impeachment over unauthorized Pacific strike!",
+          "outcomeSummary": "Capitol Hill erupts in constitutional crisis as theaters ignite."
+        }
+      }
+    ]
+  },
+  {
+    "id": "fp_ef_1",
+    "category": "FLASHPOINT",
+    "arcId": "EASTERN_FLANK_NATO",
+    "stage": 1,
+    "title": "FLASHPOINT I: Suwalki Corridor Gray-Zone Incursion",
+    "briefing": "Unmarked electronic-warfare columns and armed 'border volunteers' jam GPS across the Polish-Lithuanian Suwalki Gap while heavy armor masses across the frontier.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Gen. Marcus Vance-Kerr",
+    "speakerRole": "SACEUR / EUCOM",
+    "urgency": "FLASHPOINT",
+    "choices": [
+      {
+        "id": "ef1_nato_article4",
+        "label": "Back immediate NATO Article 4 consultations & airlift 82nd Airborne brigade to Poland",
+        "subtitle": "Rock-solid alliance reassurance.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "alliedTrust": 10, "fatigue": 5, "budget": -4, "defcon": -1 },
+          "followUpEventId": "fp_ef_2",
+          "delayWeeks": 3,
+          "tickerMessage": "FLASHPOINT: U.S. airborne units deploy to Suwalki Gap under NATO Article 4.",
+          "outcomeSummary": "Baltic capitals breathe easier as American boots touch Polish tarmac."
+        }
+      },
+      {
+        "id": "ef1_ew_counterstrike",
+        "label": "Use Space Force & Air Force electronic-warfare pods to blind border jammers covertly",
+        "subtitle": "Neutralizes gray-zone disruption without heavy troop commitment.",
+        "stance": "COVERT",
+        "effect": {
+          "statDeltas": { "intel": 9, "alliedTrust": 4, "defcon": -1 },
+          "followUpEventId": "fp_ef_2",
+          "delayWeeks": 3,
+          "tickerMessage": "FLASHPOINT: NATO electronic countermeasures restore Baltic air-navigation signals.",
+          "outcomeSummary": "Hostile radar screens dissolve into white noise."
+        }
+      }
+    ]
+  },
+  {
+    "id": "fp_ef_2",
+    "category": "FLASHPOINT",
+    "arcId": "EASTERN_FLANK_NATO",
+    "stage": 2,
+    "title": "FLASHPOINT II: Stray Cruise Missile Hits NATO Rail Hub",
+    "briefing": "A barrage aimed at Ukrainian supply lines veers 18 kilometers into Polish territory, striking a rail siding and wounding six NATO logistics soldiers.",
+    "speakerId": "stakeholder-secstate",
+    "speakerName": "{SEC_STATE}",
+    "speakerRole": "Secretary of State",
+    "urgency": "FLASHPOINT",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "ef2_integrated_air_shield",
+        "label": "Establish a NATO integrated air-defense buffer intercepting threats crossing into Polish airspace",
+        "subtitle": "Proportionate, defensive, and unifies all 32 allies.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "alliedTrust": 9, "senateApproval": 5, "budget": -4 },
+          "followUpEventId": "fp_ef_3",
+          "delayWeeks": 3,
+          "tickerMessage": "FLASHPOINT: NATO activates forward Patriot & Aegis Ashore air-defense shield.",
+          "outcomeSummary": "Every subsequent stray missile is vaporized cleanly before border crossing."
+        }
+      },
+      {
+        "id": "ef2_cross_border_strike",
+        "label": "Strike the launch battery across the frontier in immediate retaliation",
+        "subtitle": "High-octane retaliation; risks direct superpower escalation.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "potusApproval": 5, "alliedTrust": -6, "cabinetInstability": 10 },
+          "actionTags": ["ESCALATE_FLASHPOINT"],
+          "followUpEventId": "fp_ef_3",
+          "delayWeeks": 3,
+          "tickerMessage": "FLASHPOINT: Cross-border retaliatory strike destroys eastern missile battery.",
+          "outcomeSummary": "Moscow places nuclear rocket forces on special combat duty."
+        }
+      }
+    ]
+  },
+  {
+    "id": "fp_ef_3",
+    "category": "FLASHPOINT",
+    "arcId": "EASTERN_FLANK_NATO",
+    "stage": 3,
+    "title": "FLASHPOINT III: Black Sea Naval Mine & Grain Blockade",
+    "briefing": "Hostile submarines and Black Static cyber units shut down Ukrainian grain ports and harass NATO maritime patrol aircraft over international Black Sea waters.",
+    "speakerId": "dni-director",
+    "speakerName": "Director Priya Subramanian",
+    "speakerRole": "Director of National Intelligence",
+    "urgency": "FLASHPOINT",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "ef3_romanian_corridor",
+        "label": "Arm coastal allied batteries and escort grain ships via Romanian-Bulgarian littoral waters",
+        "subtitle": "Outmaneuvers the blockade legally under the Montreux Convention.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "alliedTrust": 8, "publicConfidence": 5, "intel": 6 },
+          "followUpEventId": "fp_ef_4",
+          "delayWeeks": 2,
+          "tickerMessage": "FLASHPOINT: Allied littoral corridor breaks Black Sea grain blockade.",
+          "outcomeSummary": "Global food prices stabilize as ships sail under NATO radar cover."
+        }
+      },
+      {
+        "id": "ef3_cyber_fleet_blackout",
+        "label": "Authorize Space/Cyber blackout of hostile Black Sea naval C2 relays",
+        "subtitle": "Cripples hostile fleet coordination with plausible deniability.",
+        "stance": "COVERT",
+        "effect": {
+          "statDeltas": { "intel": 11, "readiness": 3, "potusApproval": 4 },
+          "followUpEventId": "fp_ef_4",
+          "delayWeeks": 2,
+          "tickerMessage": "FLASHPOINT: Hostile Black Sea fleet suffers sweeping encrypted-comms failure.",
+          "outcomeSummary": "Enemy vessels return to harbor blind."
+        }
+      }
+    ]
+  },
+  {
+    "id": "fp_ef_4",
+    "category": "FLASHPOINT",
+    "arcId": "EASTERN_FLANK_NATO",
+    "stage": 4,
+    "title": "FLASHPOINT IV: Tactical Nuclear Deployment Threat",
+    "briefing": "Overhead imagery catches mobile tactical nuclear warhead convoys rolling out of western storage depots toward Belarus as an ultimatum demands NATO abandon eastern deployments.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Gen. Marcus Vance-Kerr",
+    "speakerRole": "STRATCOM / Joint Chiefs",
+    "urgency": "FLASHPOINT",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "ef4_firm_private_warning",
+        "label": "Deliver ice-cold private warning that any nuclear use triggers total conventional devastation of forces",
+        "subtitle": "Classic credible deterrence without public nuclear panic.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "alliedTrust": 10, "senateApproval": 7, "legacyScore": 6 },
+          "followUpEventId": "fp_ef_5",
+          "delayWeeks": 2,
+          "tickerMessage": "FLASHPOINT: Pentagon & Kremlin defense chiefs hold tense 45-minute crisis hotline call.",
+          "outcomeSummary": "Warhead convoys halt on railway sidings 80km short of the border."
+        }
+      },
+      {
+        "id": "ef4_dispersal_alert",
+        "label": "Put U.S. nuclear bomber wings on visible runway alert across Europe",
+        "subtitle": "Matches nuclear signaling; sends DEFCON and Cabinet nerves soaring.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "cabinetInstability": 16, "publicConfidence": -6, "potusApproval": 4 },
+          "actionTags": ["ESCALATE_FLASHPOINT"],
+          "followUpEventId": "fp_ef_5",
+          "delayWeeks": 2,
+          "tickerMessage": "FLASHPOINT: Strategic bombers roll onto European alert aprons amid nuclear standoff.",
+          "outcomeSummary": "World capitals brace as the Doomsday Clock ticks closer to midnight."
+        }
+      }
+    ]
+  },
+  {
+    "id": "fp_ef_5",
+    "category": "FLASHPOINT",
+    "arcId": "EASTERN_FLANK_NATO",
+    "stage": 5,
+    "title": "CLIMAX: Article 5 & The Eastern Flank",
+    "briefing": "All 32 NATO defense ministers wait on your video screen. The adversary blinks on warhead movements if NATO agrees to mutual border inspection zones—yet Washington hawks and {POTUS} are bitterly divided.",
+    "speakerId": "stakeholder-secstate",
+    "speakerName": "{SEC_STATE}",
+    "speakerRole": "Secretary of State",
+    "urgency": "FLASHPOINT",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "ef5_vienna_deterrence_accord",
+        "label": "Keep NATO forward brigades intact while locking in OSCE mutual pullbacks (Historic Hero)",
+        "subtitle": "Preserves every inch of NATO soil and averts European war.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "defcon": 1, "alliedTrust": 16, "legacyScore": 18, "senateApproval": 10 },
+          "actionTags": ["CONTAIN_FLASHPOINT", "TRIGGER_HISTORIC_HERO"],
+          "tickerMessage": "HISTORIC VICTORY: NATO Article 5 deterrence forces full Eastern Flank pullback!",
+          "outcomeSummary": "Warhead convoys return to garrison; NATO emerges stronger than ever."
+        }
+      },
+      {
+        "id": "ef5_25th_clause",
+        "label": "Join {VP} in invoking 25th Amendment Section 4 when {POTUS} threatens to pull out of NATO mid-crisis",
+        "subtitle": "Triggers 25th Amendment Section 4 Cabinet Vote Endgame.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "cabinetInstability": 40, "alliedTrust": 8, "legacyScore": 10 },
+          "actionTags": ["CONTAIN_FLASHPOINT", "TRIGGER_25TH_AMENDMENT"],
+          "tickerMessage": "CONSTITUTIONAL FLASH: Cabinet invokes 25th Amendment to preserve Article 5 command!",
+          "outcomeSummary": "Alliance deterrence stays unbroken through a historic constitutional transfer."
+        }
+      },
+      {
+        "id": "ef5_unilateral_armored_push",
+        "label": "Order unauthorized U.S. strikes deep into Belarus without Congressional AUMF",
+        "subtitle": "Triggers House Impeachment & Senate Trial Endgame.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "impeachmentPressure": 48, "alliedTrust": -12 },
+          "actionTags": ["ESCALATE_FLASHPOINT", "TRIGGER_IMPEACHMENT_TRIAL"],
+          "tickerMessage": "FLASH: House passes emergency Impeachment Articles over unauthorized European escalation!",
+          "outcomeSummary": "Constitutional crisis erupts on Capitol Hill."
+        }
+      }
+    ]
+  },
+  {
+    "id": "fp_kp_1",
+    "category": "FLASHPOINT",
+    "arcId": "KOREAN_PENINSULA_CRISIS",
+    "stage": 1,
+    "title": "FLASHPOINT I: Solid-Fuel ICBM Overflight",
+    "briefing": "Pyongyang launches a lofted solid-fuel ICBM directly over Hokkaido, triggering civil-defense sirens across Japan and emergency calls from Seoul.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Gen. Marcus Vance-Kerr",
+    "speakerRole": "USFK / INDOPACOM",
+    "urgency": "FLASHPOINT",
+    "choices": [
+      {
+        "id": "kp1_trilateral_shield",
+        "label": "Activate real-time U.S.-ROK-Japan missile tracking link & deploy SSBN port visit to Busan",
+        "subtitle": "Reassures Seoul and Tokyo without provoking an artillery barrage.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "alliedTrust": 9, "defcon": -1, "intel": 6 },
+          "followUpEventId": "fp_kp_2",
+          "delayWeeks": 3,
+          "tickerMessage": "FLASHPOINT: U.S. ballistic submarine surfaces at Busan in trilateral deterrence signal.",
+          "outcomeSummary": "South Korean and Japanese markets steady immediately."
+        }
+      },
+      {
+        "id": "kp1_intercept_next_test",
+        "label": "Order Aegis cruisers to shoot down any future missile crossing Japanese airspace",
+        "subtitle": "Bold line in the sand; raises miscalculation stakes.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "potusApproval": 5, "alliedTrust": 4, "defcon": -1 },
+          "actionTags": ["ESCALATE_FLASHPOINT"],
+          "followUpEventId": "fp_kp_2",
+          "delayWeeks": 3,
+          "tickerMessage": "FLASHPOINT: U.S. Navy Aegis cruisers enter Sea of Japan under live-intercept orders.",
+          "outcomeSummary": "Pyongyang threatens 'unprecedented retaliation' if tests are touched."
+        }
+      }
+    ]
+  },
+  {
+    "id": "fp_kp_2",
+    "category": "FLASHPOINT",
+    "arcId": "KOREAN_PENINSULA_CRISIS",
+    "stage": 2,
+    "title": "FLASHPOINT II: Northern Limit Line Artillery Duel",
+    "briefing": "Coastal guns fire 200 shells into the buffer zone near Yeonpyeong Island; South Korean K9 howitzers prepare massive counter-battery fire.",
+    "speakerId": "stakeholder-secstate",
+    "speakerName": "{SEC_STATE}",
+    "speakerRole": "Secretary of State",
+    "urgency": "FLASHPOINT",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "kp2_calibrated_counter",
+        "label": "Coordinate proportionate ROK counter-fire + overhead U.S. stealth fighter cap",
+        "subtitle": "Restores deterrence while preventing an all-out Seoul barrage.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "alliedTrust": 8, "readiness": 2, "fatigue": 4 },
+          "followUpEventId": "fp_kp_3",
+          "delayWeeks": 3,
+          "tickerMessage": "FLASHPOINT: U.S.-ROK joint air cap stabilizes Northern Limit Line after artillery exchange.",
+          "outcomeSummary": "Coastal guns go silent by dawn."
+        }
+      },
+      {
+        "id": "kp2_bunker_strike",
+        "label": "Join strike on northern artillery command caves with Air Force bunker-busters",
+        "subtitle": "Shatters local batteries; puts 28,000 U.S. troops on high combat alert.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "potusApproval": 4, "fatigue": 8, "impeachmentPressure": 8 },
+          "actionTags": ["ESCALATE_FLASHPOINT"],
+          "followUpEventId": "fp_kp_3",
+          "delayWeeks": 3,
+          "tickerMessage": "FLASHPOINT: Combined airstrikes hit hardened coastal artillery positions on Korean peninsula.",
+          "outcomeSummary": "DMZ divisions roll out of underground revetments."
+        }
+      }
+    ]
+  },
+  {
+    "id": "fp_kp_3",
+    "category": "FLASHPOINT",
+    "arcId": "KOREAN_PENINSULA_CRISIS",
+    "stage": 3,
+    "title": "FLASHPOINT III: Underground Nuclear Test Tunnel Prep",
+    "briefing": "Space Force radar detects fresh concrete sealing at Punggye-ri Tunnel 3—indicating a seventh nuclear detonation within 96 hours.",
+    "speakerId": "dni-director",
+    "speakerName": "Director Priya Subramanian",
+    "speakerRole": "Director of National Intelligence",
+    "urgency": "FLASHPOINT",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "kp3_left_of_launch_cyber",
+        "label": "Execute covert 'Left-of-Launch' cyber sabotage against telemetry cables",
+        "subtitle": "Disrupts test timing silently without kinetic war.",
+        "stance": "COVERT",
+        "effect": {
+          "statDeltas": { "intel": 10, "alliedTrust": 6, "legacyScore": 4 },
+          "followUpEventId": "fp_kp_4",
+          "delayWeeks": 2,
+          "tickerMessage": "FLASHPOINT: Suspected test-site power anomaly delays Korean nuclear detonation.",
+          "outcomeSummary": "Tunnel crews scramble to re-wire damaged firing circuits."
+        }
+      },
+      {
+        "id": "kp3_seoul_nuclear_consult",
+        "label": "Expand Nuclear Consultative Group with Seoul to quash domestic ROK nuke push",
+        "subtitle": "Cements non-proliferation and allied loyalty.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "alliedTrust": 10, "secStateApproval": 7, "pc": -4 },
+          "followUpEventId": "fp_kp_4",
+          "delayWeeks": 2,
+          "tickerMessage": "FLASHPOINT: U.S. and South Korea upgrade joint nuclear planning guarantee.",
+          "outcomeSummary": "Seoul halts independent nuclear weapon talk and rallies behind Washington."
+        }
+      }
+    ]
+  },
+  {
+    "id": "fp_kp_4",
+    "category": "FLASHPOINT",
+    "arcId": "KOREAN_PENINSULA_CRISIS",
+    "stage": 4,
+    "title": "FLASHPOINT IV: DMZ Armor Mobilization & Evacuation Order",
+    "briefing": "Four North Korean mechanized corps move to forward assembly areas. {POTUS} asks whether to initiate the Non-Combatant Evacuation of 200,000 Americans from Seoul—a signal Pyongyang may read as imminent invasion.",
+    "speakerId": "stakeholder-potus",
+    "speakerName": "{POTUS}",
+    "speakerRole": "President of the United States",
+    "urgency": "FLASHPOINT",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "kp4_hold_neo_open_panmunjom",
+        "label": "Hold mass evacuation to avoid panic; demand emergency general-officer talks at Panmunjom",
+        "subtitle": "Steady nerves prevent accidental Armageddon.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "alliedTrust": 9, "publicConfidence": 6, "legacyScore": 6 },
+          "followUpEventId": "fp_kp_5",
+          "delayWeeks": 2,
+          "tickerMessage": "FLASHPOINT: U.S. and DPRK generals enter rare emergency Panmunjom deconfliction talks.",
+          "outcomeSummary": "Mechanized corps halt engines just north of the DMZ."
+        }
+      },
+      {
+        "id": "kp4_begin_neo_airlift",
+        "label": "Order immediate mass airlift evacuation of U.S. families from South Korea",
+        "subtitle": "Protects civilians; triggers stock crash and extreme war alert.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "publicConfidence": -5, "alliedTrust": -8, "cabinetInstability": 14 },
+          "actionTags": ["ESCALATE_FLASHPOINT"],
+          "followUpEventId": "fp_kp_5",
+          "delayWeeks": 2,
+          "tickerMessage": "FLASHPOINT: C-17 transports begin emergency family evacuation from Osan Air Base.",
+          "outcomeSummary": "Global markets reel as the peninsula braces for impact."
+        }
+      }
+    ]
+  },
+  {
+    "id": "fp_kp_5",
+    "category": "FLASHPOINT",
+    "arcId": "KOREAN_PENINSULA_CRISIS",
+    "stage": 5,
+    "title": "CLIMAX: Midnight at the 38th Parallel",
+    "briefing": "Both sides stand finger-on-trigger at the DMZ. Beijing quietly signals Pyongyang will freeze its nuclear test and pull back corps if Washington signs a phased military hotline & maritime buffer pact.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Gen. Marcus Vance-Kerr",
+    "speakerRole": "Chairman, Joint Chiefs",
+    "urgency": "FLASHPOINT",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "kp5_panmunjom_freeze",
+        "label": "Seal the Panmunjom Hotline & Test-Freeze Pact backed by allied deterrence (Historic Hero)",
+        "subtitle": "Averts catastrophic Second Korean War and cements S-tier statesmanship.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "defcon": 1, "alliedTrust": 15, "legacyScore": 17, "publicConfidence": 12 },
+          "actionTags": ["CONTAIN_FLASHPOINT", "TRIGGER_HISTORIC_HERO"],
+          "tickerMessage": "HISTORIC BREAKTHROUGH: Panmunjom Freeze Accord pulls Korean Peninsula back from war!",
+          "outcomeSummary": "Artillery stands down and Seoul celebrates through the night."
+        }
+      },
+      {
+        "id": "kp5_25th_restraint",
+        "label": "Sign 25th Amendment Section 4 with {VP} to stop an impulsive 'bloody nose' first strike",
+        "subtitle": "Triggers 25th Amendment Constitutional Endgame.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "cabinetInstability": 42, "legacyScore": 10 },
+          "actionTags": ["CONTAIN_FLASHPOINT", "TRIGGER_25TH_AMENDMENT"],
+          "tickerMessage": "CONSTITUTIONAL FLASH: Cabinet invokes 25th Amendment to prevent unilateral Korean war!",
+          "outcomeSummary": "Seoul is spared catastrophic artillery retaliation."
+        }
+      },
+      {
+        "id": "kp5_bloody_nose_strike",
+        "label": "Launch unauthorized 'bloody nose' strikes on Punggye-ri without Congressional AUMF",
+        "subtitle": "Triggers House Impeachment & Senate Trial Endgame.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "impeachmentPressure": 48, "alliedTrust": -14 },
+          "actionTags": ["ESCALATE_FLASHPOINT", "TRIGGER_IMPEACHMENT_TRIAL"],
+          "tickerMessage": "FLASH: Congress initiates Impeachment proceedings over unauthorized Korean strike!",
+          "outcomeSummary": "Washington plunges into constitutional upheaval."
+        }
+      }
+    ]
+  },
+  {
+    "id": "fp_wh_1",
+    "category": "FLASHPOINT",
+    "arcId": "WESTERN_HEMISPHERE_ENERGY",
+    "stage": 1,
+    "title": "FLASHPOINT I: Essequibo Offshore Rig Seizure",
+    "briefing": "Venezuelan missile patrol boats surround two deepwater oil platforms in disputed Guyanese waters, threatening U.S. energy crews and sending Western Hemisphere crude soaring.",
+    "speakerId": "stakeholder-secstate",
+    "speakerName": "{SEC_STATE}",
+    "speakerRole": "Secretary of State",
+    "urgency": "FLASHPOINT",
+    "choices": [
+      {
+        "id": "wh1_oas_destroyer",
+        "label": "Pair an OAS diplomatic coalition with U.S. Navy destroyer & Coast Guard presence",
+        "subtitle": "Protects crews and upholds regional hemispheric law.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "alliedTrust": 8, "publicConfidence": 5, "defcon": -1 },
+          "followUpEventId": "fp_wh_2",
+          "delayWeeks": 3,
+          "tickerMessage": "FLASHPOINT: U.S. naval group enters Caribbean offshore energy corridor with OAS backing.",
+          "outcomeSummary": "Oil platform personnel remain safe under naval overwatch."
+        }
+      },
+      {
+        "id": "wh1_marine_rig_seizure",
+        "label": "Heli-insert Marines directly onto the offshore rigs overnight",
+        "subtitle": "Instant hard security; alarms Latin American neighbors.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "potusApproval": 6, "alliedTrust": -5, "fatigue": 5, "defcon": -1 },
+          "actionTags": ["ESCALATE_FLASHPOINT"],
+          "followUpEventId": "fp_wh_2",
+          "delayWeeks": 3,
+          "tickerMessage": "FLASHPOINT: U.S. Marines secure disputed Caribbean oil platforms in pre-dawn lift.",
+          "outcomeSummary": "Caracas condemns the move and mobilizes coastal armor."
+        }
+      }
+    ]
+  },
+  {
+    "id": "fp_wh_2",
+    "category": "FLASHPOINT",
+    "arcId": "WESTERN_HEMISPHERE_ENERGY",
+    "stage": 2,
+    "title": "FLASHPOINT II: Foreign Military Advisors Arrive in Caracas",
+    "briefing": "Space Force imagery confirms Russian air-defense specialists and Iranian fast-attack drone technicians unloading crates at La Guaira port.",
+    "speakerId": "dni-director",
+    "speakerName": "Director Priya Subramanian",
+    "speakerRole": "SOUTHCOM / IC",
+    "urgency": "FLASHPOINT",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "wh2_hemispheric_quarantine",
+        "label": "Declare a Cuban-Missile-style OAS maritime inspection quarantine on offensive arms",
+        "subtitle": "Lawful, decisive hemispheric deterrence.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "alliedTrust": 8, "senateApproval": 6, "intel": 7 },
+          "followUpEventId": "fp_wh_3",
+          "delayWeeks": 3,
+          "tickerMessage": "FLASHPOINT: Hemispheric maritime quarantine intercepts offensive missile freighters.",
+          "outcomeSummary": "Foreign arms ships reverse course back into the Atlantic."
+        }
+      },
+      {
+        "id": "wh2_covert_port_cyber",
+        "label": "Disable port cranes and air-defense radar networks covertly via Cyber Command",
+        "subtitle": "Paralyzes unloading silently without risking sea confrontation.",
+        "stance": "COVERT",
+        "effect": {
+          "statDeltas": { "intel": 11, "potusApproval": 4, "alliedTrust": 2 },
+          "followUpEventId": "fp_wh_3",
+          "delayWeeks": 3,
+          "tickerMessage": "FLASHPOINT: Unexplained port automation outage halts Caracas military unloading.",
+          "outcomeSummary": "Weapons crates sit stranded on docks."
+        }
+      }
+    ]
+  },
+  {
+    "id": "fp_wh_3",
+    "category": "FLASHPOINT",
+    "arcId": "WESTERN_HEMISPHERE_ENERGY",
+    "stage": 3,
+    "title": "FLASHPOINT III: Caribbean Tanker Sabotage & Fuel Shock",
+    "briefing": "Limpet mines cripple two crude tankers bound for Texas Gulf refineries, spiking U.S. diesel prices and sparking urgent House hearings.",
+    "speakerId": "stakeholder-house",
+    "speakerName": "Speaker Denise Okafor",
+    "speakerRole": "Speaker of the House",
+    "urgency": "FLASHPOINT",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "wh3_escort_and_sanction",
+        "label": "Institute armed Caribbean tanker convoys & freeze regime oil-export tankers globally",
+        "subtitle": "Protects U.S. energy supplies while choking adversary cash.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "publicConfidence": 7, "houseApproval": 7, "fatigue": 5 },
+          "followUpEventId": "fp_wh_4",
+          "delayWeeks": 2,
+          "tickerMessage": "FLASHPOINT: U.S. Navy Caribbean convoys restore Gulf refinery crude flow.",
+          "outcomeSummary": "Diesel prices cool as regime oil revenue evaporates."
+        }
+      },
+      {
+        "id": "wh3_bomb_coastal_depots",
+        "label": "Strike Venezuelan coastal patrol bases immediately without waiting for Congress",
+        "subtitle": "Swift vengeance; stirs fierce War Powers backlash on Capitol Hill.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "potusApproval": 5, "houseApproval": -9, "impeachmentPressure": 15 },
+          "actionTags": ["ESCALATE_FLASHPOINT"],
+          "followUpEventId": "fp_wh_4",
+          "delayWeeks": 2,
+          "tickerMessage": "FLASHPOINT: U.S. airstrikes hit Caribbean naval patrol bases; Hill demands War Powers vote.",
+          "outcomeSummary": "Patrol boats burn as Congressional watchdogs draft resolutions."
+        }
+      }
+    ]
+  },
+  {
+    "id": "fp_wh_4",
+    "category": "FLASHPOINT",
+    "arcId": "WESTERN_HEMISPHERE_ENERGY",
+    "stage": 4,
+    "title": "FLASHPOINT IV: Jungle Border Massing & Brazil Mediation",
+    "briefing": "Caracas threatens a land incursion into Essequibo within 48 hours unless offshore blocks are ceded. Brazil deploys armored brigades to its northern border and offers to co-mediate.",
+    "speakerId": "stakeholder-secstate",
+    "speakerName": "{SEC_STATE}",
+    "speakerRole": "Secretary of State",
+    "urgency": "FLASHPOINT",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "wh4_brazil_joint_guarantee",
+        "label": "Partner with Brazil & Colombia to guarantee Guyanese borders backed by U.S. ISR & airpower",
+        "subtitle": "Regional coalition isolates Caracas completely.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "alliedTrust": 11, "secStateApproval": 8, "legacyScore": 6 },
+          "followUpEventId": "fp_wh_5",
+          "delayWeeks": 2,
+          "tickerMessage": "FLASHPOINT: U.S.-Brazil-Colombia security bloc closes northern jungle border.",
+          "outcomeSummary": "Caracas generals warn their president an invasion is unwinnable."
+        }
+      },
+      {
+        "id": "wh4_army_invasion_plan",
+        "label": "Stage U.S. Army airborne & Marine expeditionary brigades in Puerto Rico for regime change",
+        "subtitle": "Overwhelming force; threatens domestic political explosion.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "budget": -6, "fatigue": 7, "senateApproval": -7, "cabinetInstability": 14 },
+          "actionTags": ["ESCALATE_FLASHPOINT"],
+          "followUpEventId": "fp_wh_5",
+          "delayWeeks": 2,
+          "tickerMessage": "FLASHPOINT: U.S. expeditionary divisions stage in Puerto Rico amid invasion rumors.",
+          "outcomeSummary": "Latin American capitals protest while Washington splits bitterly."
+        }
+      }
+    ]
+  },
+  {
+    "id": "fp_wh_5",
+    "category": "FLASHPOINT",
+    "arcId": "WESTERN_HEMISPHERE_ENERGY",
+    "stage": 5,
+    "title": "CLIMAX: The Caribbean Energy Showdown",
+    "briefing": "With global crude perched at $135/barrel, Brazilian mediators deliver a signed Caracas pullback agreement recognizing ICJ arbitration—yet hardliners push for an unauthorized ground occupation.",
+    "speakerId": "stakeholder-potus",
+    "speakerName": "{POTUS}",
+    "speakerRole": "President of the United States",
+    "urgency": "FLASHPOINT",
+    "rippleOnly": true,
+    "choices": [
+      {
+        "id": "wh5_brasilia_energy_accord",
+        "label": "Sign the Brasilia Hemispheric Energy & Border Accord (Historic Hero)",
+        "subtitle": "Secures Guyanese oil, stabilizes gas prices, and wins hemispheric acclaim.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "defcon": 1, "alliedTrust": 15, "publicConfidence": 13, "legacyScore": 17 },
+          "actionTags": ["CONTAIN_FLASHPOINT", "TRIGGER_HISTORIC_HERO"],
+          "tickerMessage": "HISTORIC ACCORD: Brasilia Pact ends Caribbean Energy Shock; crude plunges $35!",
+          "outcomeSummary": "Offshore production resumes at full capacity under hemispheric guarantee."
+        }
+      },
+      {
+        "id": "wh5_25th_clause",
+        "label": "Join {VP} in invoking 25th Amendment Section 4 to block an unhinged domestic/foreign crisis order",
+        "subtitle": "Triggers 25th Amendment Constitutional Endgame.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "cabinetInstability": 40, "legacyScore": 10 },
+          "actionTags": ["CONTAIN_FLASHPOINT", "TRIGGER_25TH_AMENDMENT"],
+          "tickerMessage": "CONSTITUTIONAL FLASH: Cabinet triggers 25th Amendment Section 4 during hemispheric crisis!",
+          "outcomeSummary": "Constitutional safeguards prevent a reckless ground quagmire."
+        }
+      },
+      {
+        "id": "wh5_unauthorized_occupation",
+        "label": "Launch an unauthorized Army occupation of oil ports without Congressional AUMF",
+        "subtitle": "Triggers House Impeachment & Senate Trial Endgame.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "impeachmentPressure": 50, "alliedTrust": -16 },
+          "actionTags": ["ESCALATE_FLASHPOINT", "TRIGGER_IMPEACHMENT_TRIAL"],
+          "tickerMessage": "FLASH: House votes Articles of Impeachment over unauthorized Caribbean invasion!",
+          "outcomeSummary": "Troops take the ports as Capitol Hill opens a historic impeachment trial."
+        }
+      }
+    ]
+  }
+]
