@@ -47,6 +47,7 @@ import {
   getNextActionableNode,
   neutralizeSyndicateTier,
 } from './intel';
+import { syncAdministrationIdentities } from './careerCycle';
 import {
   adjustStakeholderApproval,
   computeCongressionalApproval,
@@ -1343,7 +1344,7 @@ export function acknowledgeElectionTransition(
     );
   }
 
-  return {
+  const synced = syncAdministrationIdentities({
     ...state,
     careerPhase: 'ACTIVE_COMMAND',
     pendingElection: null,
@@ -1351,7 +1352,8 @@ export function acknowledgeElectionTransition(
       ...state.metrics,
       lameDuckTerm: tr.kind === 'PRESIDENTIAL' ? tr.incumbentReelected : state.metrics.lameDuckTerm,
     },
-  };
+  });
+  return synced;
 }
 
 /**
