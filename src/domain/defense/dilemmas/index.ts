@@ -30,9 +30,51 @@ export const WEEKLY_DILEMMAS: readonly DilemmaEvent[] = [
   ...SYNDICATE_DILEMMAS,
 ];
 
+export const DOW_REBRAND_DILEMMA: DilemmaEvent = {
+  id: 'exec_dow_rebrand',
+  category: 'EXECUTIVE',
+  title: 'Executive Order: The Department of War Rebrand',
+  briefing:
+    'The West Wing transmits a draft Executive Order renaming the Pentagon from the "Department of Defense" back to its pre-1947 title: the "Department of War" (DoW). {POTUS} insists the word "Defense" sounds weak on cable news and wants the new seal installed by Friday.',
+  speakerId: 'stakeholder-potus',
+  speakerName: '{POTUS}',
+  speakerRole: 'President of the United States',
+  urgency: 'CRITICAL',
+  unique: true,
+  choices: [
+    {
+      id: 'embrace_dow_rebrand',
+      label: 'Embrace the Rebrand — Restore "Department of War" (DoW)',
+      subtitle: '+10 POTUS, -8 SecState, -6 Allied Trust · Activates DoW branding across header, manual & cables.',
+      stance: 'HAWK',
+      effect: {
+        statDeltas: { potusApproval: 10, secStateApproval: -8, alliedTrust: -6, pc: 4 },
+        setFlags: ['dow_rebrand_active'],
+        actionTags: ['SET_DEPARTMENT_WAR'],
+        tickerMessage: 'EXECUTIVE ORDER: Pentagon formally rebranded as the Department of War (DoW)!',
+        outcomeSummary: 'New "Department of War" seals roll into the E-Ring. Hawks cheer; allied capitals issue alarmed statements.',
+      },
+    },
+    {
+      id: 'slow_walk_dow_rebrand',
+      label: 'Quietly Slow-Walk It — Retain "Department of Defense" (DoD)',
+      subtitle: '-6 POTUS, +6 Senate · Keeps institutional DoD branding and reassures treaty allies.',
+      stance: 'INSTITUTIONAL',
+      effect: {
+        statDeltas: { potusApproval: -6, senateApproval: 6, alliedTrust: 3, legacyScore: 3 },
+        setFlags: ['dod_rebrand_resisted'],
+        actionTags: ['KEEP_DEPARTMENT_DEFENSE'],
+        tickerMessage: 'Pentagon counsel quietly stalls proposed "Department of War" rename pending statutory review.',
+        outcomeSummary: 'Senate institutionalists thank you privately for holding the line on DoD norms.',
+      },
+    },
+  ],
+};
+
 export const ALL_DEFENSE_EVENTS: readonly DilemmaEvent[] = [
   ...WEEKLY_DILEMMAS,
   ...FLASHPOINT_EVENTS,
+  DOW_REBRAND_DILEMMA,
 ];
 
 export interface EventCatalogValidation {

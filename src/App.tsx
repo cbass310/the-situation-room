@@ -56,10 +56,41 @@ import {
   DossierInspectorModal,
   type InspectorTarget,
 } from './ui/DossierInspectorModal';
+import {
+  SettingsModal,
+  type AppSettings,
+  type TickerSpeed,
+} from './ui/SettingsModal';
+import { playWarRoomSfx } from './ui/audioSfx';
 
 type MobileTab = 'MAP' | 'DOSSIERS' | 'BRANCHES' | 'WASHINGTON';
 
 const kvStore = resolveDefaultKeyValueStore();
+const SETTINGS_STORAGE_KEY = 'situation_room_settings_v1';
+
+const DEFAULT_SETTINGS: AppSettings = {
+  theme: 'dark',
+  tickerSpeed: 'normal',
+  sfxEnabled: true,
+};
+
+function loadSettings(): AppSettings {
+  try {
+    const raw = kvStore.getItem(SETTINGS_STORAGE_KEY);
+    if (!raw) return DEFAULT_SETTINGS;
+    const parsed = JSON.parse(raw) as Partial<AppSettings>;
+    return {
+      theme: parsed.theme === 'light' ? 'light' : 'dark',
+      tickerSpeed:
+        parsed.tickerSpeed === 'slow' || parsed.tickerSpeed === 'fast'
+          ? parsed.tickerSpeed
+          : 'normal',
+      sfxEnabled: typeof parsed.sfxEnabled === 'boolean' ? parsed.sfxEnabled : true,
+    };
+  } catch {
+    return DEFAULT_SETTINGS;
+  }
+}
 
 function loadPersistedCampaign(): DefenseGameState | null {
   const res = loadFromStore<DefenseGameState>(
@@ -71,7 +102,14 @@ function loadPersistedCampaign(): DefenseGameState | null {
   return res.ok && res.envelope ? res.envelope.payload : null;
 }
 
+const TICKER_DURATION_BY_SPEED: Record<TickerSpeed, string> = {
+  slow: '180s',
+  normal: '110s',
+  fast: '55s',
+};
+
 export default function App() {
+  const [settings, setSettings] = useState<AppSettings>(loadSettings);
   const [state, setState] = useState<DefenseGameState>(() => {
     const saved = loadPersistedCampaign();
     if (saved) return saved;
@@ -97,7 +135,22 @@ export default function App() {
   }>({ open: false, regionId: 'RED_SEA' });
   const [showLiveOpModal, setShowLiveOpModal] = useState(false);
   const [showSaveModal, setShowSaveModal] = useState(false);
+  const [showSettingsModal, setShowSettingsModal] = useState(false);
   const [toastBanner, setToastBanner] = useState<string | null>(null);
+
+  // Sync theme attribute & CSS ticker speed + persist settings
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', settings.theme);
+    document.documentElement.style.setProperty(
+      '--ticker-duration',
+      TICKER_DURATION_BY_SPEED[settings.tickerSpeed]
+    );
+    try {
+      kvStore.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(settings));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [settings]);
 
   // Auto-persist active campaign state whenever meaningful progress happens
   useEffect(() => {
@@ -121,7 +174,41 @@ export default function App() {
     return () => window.clearTimeout(timer);
   }, [toastBanner]);
 
+  const handleToggleTheme = () => {
+    playWarRoomSfx('click', settings.sfxEnabled);
+    setSettings((prev) => ({
+      ...prev,
+      theme: prev.theme === 'dark' ? 'light' : 'dark',
+    }));
+  };
+
+  const handleGoHome = () => {
+    playWarRoomSfx('click', settings.sfxEnabled);
+    saveToStore(
+      kvStore,
+      SAVE_STORAGE_KEY,
+      SITUATION_ROOM_APP_ID,
+      SITUATION_ROOM_SCHEMA_VERSION,
+      state
+    );
+    setHasSavedCampaign(true);
+    setState((prev) => ({ ...prev, careerPhase: 'TITLE' }));
+  };
+
+  const handleResetCareer = () => {
+    playWarRoomSfx('alert', settings.sfxEnabled);
+    kvStore.removeItem(SAVE_STORAGE_KEY);
+    setHasSavedCampaign(false);
+    setInspectorTarget(null);
+    setState({
+      ...createInitialDefenseState(),
+      careerPhase: 'TITLE',
+    });
+    setToastBanner('Career reset. Ready for new confirmation.');
+  };
+
   const handleStartNew = (secDefName: string, archetype: PotusArchetypeId) => {
+    playWarRoomSfx('confirm', settings.sfxEnabled);
     const fresh = createInitialDefenseState({
       secDefName,
       potusArchetype: archetype,
@@ -131,6 +218,7 @@ export default function App() {
   };
 
   const handleResumeSaved = () => {
+    playWarRoomSfx('confirm', settings.sfxEnabled);
     const loaded = loadPersistedCampaign();
     if (loaded) {
       setState(loaded);
@@ -178,34 +266,42 @@ export default function App() {
   };
 
   const handleAdvanceWeek = () => {
+    playWarRoomSfx('tick', settings.sfxEnabled);
     setState((prev) => advanceDefenseWeek(prev, ALL_DEFENSE_EVENTS));
   };
 
   const handleUpgradeBranch = (branchId: MilitaryBranchId) => {
     const res = upgradeBranchTech(state, branchId);
     if (res.ok) {
+      playWarRoomSfx('confirm', settings.sfxEnabled);
       setState(res.nextState);
       setToastBanner(
         `${state.branches[branchId].shortName} modernized to Tech Level ${res.nextState.branches[branchId].techLevel}.`
       );
     } else if (res.reason) {
+      playWarRoomSfx('alert', settings.sfxEnabled);
       setToastBanner(res.reason);
     }
   };
 
   const handleRedeployBranch = (branchId: MilitaryBranchId, regionId: RegionId | null) => {
+    playWarRoomSfx('click', settings.sfxEnabled);
     setState((prev) => redeployBranch(prev, branchId, regionId));
   };
 
   const handleLobbyStakeholder = (stakeholderId: StakeholderId) => {
     const res = lobbyStakeholder(state, stakeholderId);
     if (res.ok) {
+      playWarRoomSfx('confirm', settings.sfxEnabled);
       setState(res.nextState);
+    } else {
+      playWarRoomSfx('alert', settings.sfxEnabled);
     }
     setToastBanner(res.message);
   };
 
   const handleOpenProposeOp = (branchId?: MilitaryBranchId) => {
+    playWarRoomSfx('click', settings.sfxEnabled);
     const opByBranch: Record<MilitaryBranchId, OperationTypeId> = {
       SPACE_FORCE: 'SPACE_RECON',
       AIR_FORCE: 'PRECISION_AIRSTRIKE',
@@ -221,6 +317,7 @@ export default function App() {
   };
 
   const handleTargetSyndicate = (syndicateId: SyndicateId, regionId: RegionId) => {
+    playWarRoomSfx('click', settings.sfxEnabled);
     setSelectedRegionId(regionId);
     setPitchModal({
       open: true,
@@ -236,14 +333,17 @@ export default function App() {
     setState(res.nextState);
     setPitchModal((prev) => ({ ...prev, open: false }));
     if (res.record) {
+      playWarRoomSfx('confirm', settings.sfxEnabled);
       setShowLiveOpModal(true);
     } else if (res.error) {
+      playWarRoomSfx('alert', settings.sfxEnabled);
       setToastBanner(res.error);
     }
   };
 
   const handleLobbyAumf = () => {
     const res = lobbyCongressForAumf(state);
+    playWarRoomSfx(res.passed ? 'confirm' : 'alert', settings.sfxEnabled);
     setState(res.nextState);
     setToastBanner(res.message);
   };
@@ -279,8 +379,14 @@ export default function App() {
     return (
       <ConfirmationHearingScreen
         state={state}
-        onAnswer={(optId) => setState((prev) => answerConfirmationQuestion(prev, optId))}
-        onTakeOath={() => setState((prev) => enterActiveCommandFromHearing(prev))}
+        onAnswer={(optId) => {
+          playWarRoomSfx('click', settings.sfxEnabled);
+          setState((prev) => answerConfirmationQuestion(prev, optId));
+        }}
+        onTakeOath={() => {
+          playWarRoomSfx('confirm', settings.sfxEnabled);
+          setState((prev) => enterActiveCommandFromHearing(prev));
+        }}
       />
     );
   }
@@ -301,14 +407,20 @@ export default function App() {
 
   return (
     <div className="h-dvh w-full flex flex-col overflow-hidden bg-[#0A0C10] text-slate-100">
-      {/* ZONE 1: TOP TELEMETRY BAR (Dynamic DEFCON glow + clickable pills) */}
+      {/* ZONE 1: TOP TELEMETRY BAR (Dynamic DoD/DoW + DEFCON glow + Utility Bar) */}
       <TopTelemetryBar
         state={state}
+        theme={settings.theme}
+        onToggleTheme={handleToggleTheme}
+        onGoHome={handleGoHome}
+        onOpenFieldManual={() => setToastBanner('SecDef Field Manual loading in Phase B.')}
+        onOpenSettings={() => setShowSettingsModal(true)}
         onAdvanceWeek={handleAdvanceWeek}
-        onOpenSaveModal={() => setShowSaveModal(true)}
-        onInspectSystemPill={(id) => setInspectorTarget({ kind: 'SYSTEM', id })}
+        onInspectSystemPill={(id) => {
+          playWarRoomSfx('click', settings.sfxEnabled);
+          setInspectorTarget({ kind: 'SYSTEM', id });
+        }}
         onRetire={() => setState((prev) => finalizeLegacyReport(prev, 'HONORABLE_RETIREMENT'))}
-        saveStatusText={toastBanner}
       />
 
       {/* Transient Receipt / Status Banner */}
@@ -348,6 +460,7 @@ export default function App() {
           <GlobalThreatMapCanvas
             state={state}
             selectedRegionId={selectedRegionId}
+            theme={settings.theme}
             onSelectRegion={setSelectedRegionId}
             onInspectRegion={(id) => setInspectorTarget({ kind: 'THEATER', id })}
             onProposeOpForRegion={(regId) => {
@@ -375,6 +488,7 @@ export default function App() {
           <GlobalThreatMapCanvas
             state={state}
             selectedRegionId={selectedRegionId}
+            theme={settings.theme}
             onSelectRegion={setSelectedRegionId}
             onInspectRegion={(id) => setInspectorTarget({ kind: 'THEATER', id })}
             onProposeOpForRegion={(regId) => {
@@ -466,6 +580,24 @@ export default function App() {
         />
       )}
 
+      {/* SETTINGS & SAVE MANAGEMENT MODAL */}
+      {showSettingsModal && (
+        <SettingsModal
+          settings={settings}
+          exportedJson={serializeSaveEnvelope(
+            SITUATION_ROOM_APP_ID,
+            SITUATION_ROOM_SCHEMA_VERSION,
+            state
+          )}
+          onChangeSettings={setSettings}
+          onSaveLocal={handleSaveLocal}
+          onLoadLocal={handleLoadLocal}
+          onImportJson={handleImportJson}
+          onResetCareer={handleResetCareer}
+          onClose={() => setShowSettingsModal(false)}
+        />
+      )}
+
       {/* COMMAND MODALS */}
       {pitchModal.open && (
         <OperationPitchModal
@@ -489,7 +621,10 @@ export default function App() {
         <DilemmaModal
           state={state}
           event={state.activeDilemma}
-          onChoose={(choiceId) => setState((prev) => applyDilemmaDecision(prev, choiceId))}
+          onChoose={(choiceId) => {
+            playWarRoomSfx('confirm', settings.sfxEnabled);
+            setState((prev) => applyDilemmaDecision(prev, choiceId));
+          }}
         />
       )}
 

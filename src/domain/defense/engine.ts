@@ -1043,6 +1043,11 @@ export function applyDilemmaDecision(
       0,
       100
     ),
+    departmentBrand: res.actionTags.includes('SET_DEPARTMENT_WAR')
+      ? 'DoW'
+      : res.actionTags.includes('KEEP_DEPARTMENT_DEFENSE')
+      ? 'DoD'
+      : nextAdmin.departmentBrand ?? 'DoD',
   };
 
   // Readiness/fatigue global deltas
@@ -1713,11 +1718,25 @@ export function advanceDefenseWeek(
       const statsSnap = buildDilemmaStatsSnapshot(nextState);
       const rng = createSeededRng(nextState.seed ^ 0x55aa1234);
 
+      // Early-term executive order: Department of War Rebrand for DISRUPTOR / IRON_HAWK (Weeks 2-4)
+      if (
+        (nextState.administration.potusArchetype === 'DISRUPTOR' ||
+          nextState.administration.potusArchetype === 'IRON_HAWK') &&
+        nextCal.weekInTerm >= 2 &&
+        nextCal.weekInTerm <= 4 &&
+        !nextState.rpg.triggeredEventIds.includes('exec_dow_rebrand')
+      ) {
+        const dowEvent = eventCatalog.find((e) => e.id === 'exec_dow_rebrand');
+        if (dowEvent) {
+          chosenEvent = hydrateDilemmaEvent(dowEvent, tokens);
+        }
+      }
+
       // Prioritize flashpoint escalation if any unresolved flashpoint crosses heat threshold
       const hotFlashpoint = Object.values(nextState.flashpoints).find(
         (fp) => !fp.resolved && fp.heat >= 45 + fp.stage * 10 && fp.stage < 5
       );
-      if (hotFlashpoint && nextCal.totalWeek % 3 === 0) {
+      if (!chosenEvent && hotFlashpoint && nextCal.totalWeek % 3 === 0) {
         const nextStage = hotFlashpoint.stage + 1;
         const fpEvent = eventCatalog.find(
           (e) =>
@@ -1732,7 +1751,7 @@ export function advanceDefenseWeek(
 
       if (!chosenEvent) {
         const eligible = selectEligibleDilemmas(eventCatalog, statsSnap, nextState.rpg).filter(
-          (e) => !e.arcId
+          (e) => !e.arcId && e.id !== 'exec_dow_rebrand'
         );
         if (eligible.length > 0) {
           chosenEvent = hydrateDilemmaEvent(rng.pick(eligible), tokens);

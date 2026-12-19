@@ -34,6 +34,21 @@ export function getPotusRules(archetype: PotusArchetypeId): PotusRuleModifiers {
   return POTUS_ARCHETYPE_RULES[archetype];
 }
 
+export function getDepartmentBranding(admin: AdministrationMatrix): {
+  code: 'DoD' | 'DoW';
+  fullName: string;
+  shortName: string;
+  isWarDept: boolean;
+} {
+  const isWar = admin.departmentBrand === 'DoW';
+  return {
+    code: isWar ? 'DoW' : 'DoD',
+    fullName: isWar ? 'Department of War' : 'Department of Defense',
+    shortName: isWar ? 'DEPT OF WAR' : 'DEPT OF DEFENSE',
+    isWarDept: isWar,
+  };
+}
+
 export function createInitialAdministration(
   potusArchetype: PotusArchetypeId = 'DIPLOMAT',
   seed = 104729
@@ -87,6 +102,7 @@ export function createInitialAdministration(
   return {
     potusArchetype,
     potusOrdinal: 48,
+    departmentBrand: 'DoD',
     partyControl: potusArchetype === 'DISRUPTOR' ? 'DIVIDED_HOUSE' : 'UNIFIED',
     cabinetInstability: potusArchetype === 'DISRUPTOR' ? 28 : 12,
     impeachmentPressure: 8,

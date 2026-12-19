@@ -6,6 +6,7 @@ import worldMapVectors from './worldMapVectors.json';
 interface GlobalThreatMapCanvasProps {
   state: DefenseGameState;
   selectedRegionId: RegionId;
+  theme?: 'dark' | 'light';
   onSelectRegion: (regionId: RegionId) => void;
   onInspectRegion: (regionId: RegionId) => void;
   onProposeOpForRegion: (regionId: RegionId) => void;
@@ -47,10 +48,12 @@ function projectLonLat(lon: number, lat: number, width: number, height: number):
 export function GlobalThreatMapCanvas({
   state,
   selectedRegionId,
+  theme = 'dark',
   onSelectRegion,
   onInspectRegion,
   onProposeOpForRegion,
 }: GlobalThreatMapCanvasProps) {
+  const isLight = theme === 'light';
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const labelOffsets: Partial<Record<RegionId, [number, number]>> = {
@@ -89,8 +92,8 @@ export function GlobalThreatMapCanvas({
 
       const elapsedSec = (now - startTime) / 1000;
 
-      // 1. Deep Obsidian Ocean Background
-      ctx.fillStyle = '#070A0F';
+      // 1. Ocean Background (Dark Obsidian vs Briefing Daylight)
+      ctx.fillStyle = isLight ? '#E6EEF6' : '#070A0F';
       ctx.fillRect(0, 0, width, height);
 
       // Atmospheric center glow keyed lightly to DEFCON level
@@ -99,6 +102,8 @@ export function GlobalThreatMapCanvas({
           ? 'rgba(255, 59, 48, 0.08)'
           : state.defcon === 3
           ? 'rgba(255, 176, 0, 0.07)'
+          : isLight
+          ? 'rgba(5, 150, 105, 0.05)'
           : 'rgba(51, 255, 102, 0.055)';
       const bgGrad = ctx.createRadialGradient(
         width * 0.54,
@@ -109,12 +114,12 @@ export function GlobalThreatMapCanvas({
         Math.max(width, height) * 0.68
       );
       bgGrad.addColorStop(0, glowColor);
-      bgGrad.addColorStop(1, 'rgba(5, 7, 10, 0.72)');
+      bgGrad.addColorStop(1, isLight ? 'rgba(203, 213, 225, 0.25)' : 'rgba(5, 7, 10, 0.72)');
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, width, height);
 
       // 2. Subtle Latitude / Longitude Graticule Lines
-      ctx.strokeStyle = 'rgba(51, 255, 102, 0.065)';
+      ctx.strokeStyle = isLight ? 'rgba(15, 23, 42, 0.08)' : 'rgba(51, 255, 102, 0.065)';
       ctx.lineWidth = 0.75;
       for (let lon = -150; lon <= 180; lon += 30) {
         const [gx] = projectLonLat(lon, 0, width, height);
@@ -132,7 +137,7 @@ export function GlobalThreatMapCanvas({
       }
       // Subtle Equator highlight
       const [, eqY] = projectLonLat(0, 0, width, height);
-      ctx.strokeStyle = 'rgba(51, 255, 102, 0.14)';
+      ctx.strokeStyle = isLight ? 'rgba(15, 118, 110, 0.24)' : 'rgba(51, 255, 102, 0.14)';
       ctx.setLineDash([4, 6]);
       ctx.beginPath();
       ctx.moveTo(0, eqY);
@@ -140,9 +145,9 @@ export function GlobalThreatMapCanvas({
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // 3. Real Natural Earth 110m Vector Coastlines (#111827 fill + crisp #33FF66 outline)
-      ctx.fillStyle = '#111827';
-      ctx.strokeStyle = 'rgba(51, 255, 102, 0.48)';
+      // 3. Real Natural Earth 110m Vector Coastlines
+      ctx.fillStyle = isLight ? '#CBD5E1' : '#111827';
+      ctx.strokeStyle = isLight ? 'rgba(15, 23, 42, 0.55)' : 'rgba(51, 255, 102, 0.48)';
       ctx.lineWidth = 0.95;
       for (const ring of LAND_POLYGONS) {
         ctx.beginPath();
@@ -157,7 +162,7 @@ export function GlobalThreatMapCanvas({
       }
 
       // 4. Subtle internal country borders
-      ctx.strokeStyle = 'rgba(51, 255, 102, 0.13)';
+      ctx.strokeStyle = isLight ? 'rgba(15, 23, 42, 0.18)' : 'rgba(51, 255, 102, 0.13)';
       ctx.lineWidth = 0.5;
       for (const line of BORDER_LINES) {
         ctx.beginPath();
@@ -178,7 +183,7 @@ export function GlobalThreatMapCanvas({
       ctx.save();
       ctx.translate(radarX, radarY);
       const sweepGrad = ctx.createRadialGradient(0, 0, 10, 0, 0, radarR);
-      sweepGrad.addColorStop(0, 'rgba(51, 255, 102, 0.08)');
+      sweepGrad.addColorStop(0, isLight ? 'rgba(5, 150, 105, 0.08)' : 'rgba(51, 255, 102, 0.08)');
       sweepGrad.addColorStop(1, 'rgba(51, 255, 102, 0.0)');
       ctx.fillStyle = sweepGrad;
       ctx.beginPath();
@@ -187,7 +192,7 @@ export function GlobalThreatMapCanvas({
       ctx.closePath();
       ctx.fill();
 
-      ctx.strokeStyle = 'rgba(51, 255, 102, 0.22)';
+      ctx.strokeStyle = isLight ? 'rgba(5, 150, 105, 0.25)' : 'rgba(51, 255, 102, 0.22)';
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(0, 0);
@@ -394,16 +399,18 @@ export function GlobalThreatMapCanvas({
         const lx = x + ox;
         const ly = y + oy;
         ctx.lineWidth = 3;
-        ctx.strokeStyle = 'rgba(7, 10, 15, 0.9)';
+        ctx.strokeStyle = isLight ? 'rgba(244, 246, 248, 0.92)' : 'rgba(7, 10, 15, 0.9)';
         ctx.strokeText(reg.code, lx, ly);
-        ctx.fillStyle = isSelected ? '#FFFFFF' : 'rgba(226, 232, 240, 0.9)';
+        ctx.fillStyle = isLight
+          ? isSelected ? '#0F172A' : '#1E293B'
+          : isSelected ? '#FFFFFF' : 'rgba(226, 232, 240, 0.9)';
         ctx.fillText(reg.code, lx, ly);
 
         if (deployedShort.length > 0) {
           ctx.font = '700 7.5px "JetBrains Mono", monospace';
           const text = deployedShort.join('/');
           ctx.strokeText(text, lx, ly + 9);
-          ctx.fillStyle = '#33FF66';
+          ctx.fillStyle = isLight ? '#047857' : '#33FF66';
           ctx.fillText(text, lx, ly + 9);
         }
       }
@@ -414,7 +421,7 @@ export function GlobalThreatMapCanvas({
 
     animFrame = requestAnimationFrame(render);
     return () => cancelAnimationFrame(animFrame);
-  }, [state, selectedRegionId]);
+  }, [state, selectedRegionId, isLight]);
 
   const handleCanvasClick = (e: React.MouseEvent<HTMLCanvasElement>) => {
     const canvas = canvasRef.current;
