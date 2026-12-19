@@ -1,10 +1,10 @@
 {
-  "id": "/",
+  "id": "/the-situation-room/",
   "name": "The Situation Room — National Security Command",
   "short_name": "Situation Room",
   "description": "Grand-strategy Pentagon command and Washington political simulation.",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#0A0C10",
@@ -12,7 +12,7 @@
   "categories": ["games", "strategy", "simulation"],
   "icons": [
     {
-      "src": "/icon.svg",
+      "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"

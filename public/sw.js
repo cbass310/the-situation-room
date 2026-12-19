@@ -1,6 +1,6 @@
 // The Situation Room — Offline PWA Service Worker
 const CACHE_NAME = 'situation-room-shell-v1-0-0';
-const CORE_SHELL_ASSETS = ['/manifest.json', '/icon.svg'];
+const CORE_SHELL_ASSETS = ['./manifest.json', './icon.svg'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -51,7 +51,7 @@ self.addEventListener('fetch', (event) => {
           }
           return networkRes;
         })
-        .catch(() => caches.match('/index.html').then((cached) => cached || caches.match('/')))
+        .catch(() => caches.match('./index.html').then((cached) => cached || caches.match('./')))
     );
     return;
   }

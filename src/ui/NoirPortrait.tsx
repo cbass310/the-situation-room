@@ -34,15 +34,19 @@ export function NoirPortrait({
       .join('')
       .toUpperCase();
 
+  const portraitSrc = dossier?.portraitUrl
+    ? `${import.meta.env.BASE_URL}${dossier.portraitUrl.replace(/^\//, '')}`
+    : undefined;
+
   return (
     <div
       className={`${dims} relative shrink-0 overflow-hidden rounded border bg-[#0A0C10] flex items-center justify-center font-mono font-bold select-none`}
       style={{ borderColor: `${borderHex}66` }}
     >
-      {dossier?.portraitUrl && !imgFailed ? (
+      {portraitSrc && !imgFailed ? (
         <img
-          src={dossier.portraitUrl}
-          alt={dossier.name}
+          src={portraitSrc}
+          alt={dossier?.name ?? fallbackName}
           onError={() => setImgFailed(true)}
           className={`w-full h-full object-cover object-top contrast-125 saturate-75 brightness-90 ${
             dossier.mirrored ? '-scale-x-100' : ''
