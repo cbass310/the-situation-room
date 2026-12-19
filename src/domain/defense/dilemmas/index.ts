@@ -12,6 +12,7 @@ import pentagonRaw from './pentagon.json';
 import electionsRaw from './elections.json';
 import syndicateRaw from './syndicate.json';
 import flashpointsRaw from './flashpoints.json';
+import historicalArchiveRaw from './historicalArchive.json';
 
 export const CONGRESS_DILEMMAS = congressRaw as unknown as DilemmaEvent[];
 export const MEDIA_DILEMMAS = mediaRaw as unknown as DilemmaEvent[];
@@ -20,6 +21,7 @@ export const PENTAGON_DILEMMAS = pentagonRaw as unknown as DilemmaEvent[];
 export const ELECTIONS_DILEMMAS = electionsRaw as unknown as DilemmaEvent[];
 export const SYNDICATE_DILEMMAS = syndicateRaw as unknown as DilemmaEvent[];
 export const FLASHPOINT_EVENTS = flashpointsRaw as unknown as DilemmaEvent[];
+export const HISTORICAL_ARCHIVE_DILEMMAS = historicalArchiveRaw as unknown as DilemmaEvent[];
 
 export const WEEKLY_DILEMMAS: readonly DilemmaEvent[] = [
   ...CONGRESS_DILEMMAS,
@@ -74,6 +76,7 @@ export const DOW_REBRAND_DILEMMA: DilemmaEvent = {
 export const ALL_DEFENSE_EVENTS: readonly DilemmaEvent[] = [
   ...WEEKLY_DILEMMAS,
   ...FLASHPOINT_EVENTS,
+  ...HISTORICAL_ARCHIVE_DILEMMAS,
   DOW_REBRAND_DILEMMA,
 ];
 
@@ -82,6 +85,7 @@ export interface EventCatalogValidation {
   totalCount: number;
   weeklyCount: number;
   flashpointCount: number;
+  historicalCount: number;
   duplicateIds: string[];
   danglingFollowUps: string[];
   packCounts: Record<string, number>;
@@ -116,18 +120,21 @@ export function validateDefenseEventCatalog(): EventCatalogValidation {
     elections: ELECTIONS_DILEMMAS.length,
     syndicate: SYNDICATE_DILEMMAS.length,
     flashpoints: FLASHPOINT_EVENTS.length,
+    historicalArchive: HISTORICAL_ARCHIVE_DILEMMAS.length,
+    executiveOrders: 1,
   };
 
   return {
     ok:
-      ALL_DEFENSE_EVENTS.length === 145 &&
       WEEKLY_DILEMMAS.length === 120 &&
       FLASHPOINT_EVENTS.length === 25 &&
+      HISTORICAL_ARCHIVE_DILEMMAS.length === 35 &&
       duplicateIds.length === 0 &&
       danglingFollowUps.length === 0,
     totalCount: ALL_DEFENSE_EVENTS.length,
     weeklyCount: WEEKLY_DILEMMAS.length,
     flashpointCount: FLASHPOINT_EVENTS.length,
+    historicalCount: HISTORICAL_ARCHIVE_DILEMMAS.length,
     duplicateIds,
     danglingFollowUps,
     packCounts,

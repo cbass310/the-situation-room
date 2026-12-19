@@ -1,0 +1,1660 @@
+[
+  {
+    "id": "hist_01",
+    "category": "HISTORICAL",
+    "historicalInspiration": "1948–49 Berlin Airlift (Operation Vittles)",
+    "title": "Humanitarian Blockade Break",
+    "briefing": "A rival regional power cuts rail and highway corridors to an encircled allied enclave of 2 million civilians near {REGION}. Air Force cargo wings warn a full airlift will push crew fatigue redlines, while hardliners demand an armored convoy push the checkpoint.",
+    "speakerId": "stakeholder-secstate",
+    "speakerName": "{SEC_STATE}",
+    "speakerRole": "Secretary of State",
+    "urgency": "CRITICAL",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 4 }],
+    "choices": [
+      {
+        "id": "launch_airlift",
+        "label": "Authorize round-the-clock humanitarian airlift",
+        "subtitle": "Denies the blockade without firing a shot; drains budget and spikes fatigue.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "budget": -5, "fatigue": 7, "alliedTrust": 10, "legacyScore": 6, "secStateApproval": 6 },
+          "setFlags": ["hist_airlift_ordered"],
+          "followUpEventId": "hist_29",
+          "delayWeeks": 4,
+          "tickerMessage": "C-17 cargo stream breaks {REGION} blockade around the clock without firing a round.",
+          "outcomeSummary": "Allied capitals hail the airbridge as a triumph of disciplined resolve.",
+          "networkHeadlines": {
+            "GNN": "BREAKING: U.S. cargo planes roar into besieged enclave every four minutes as crowds cheer below.",
+            "PNN": "Bold airbridge puts adversaries on notice—but critics ask how long America pays the fuel bill.",
+            "MS-NOW": "Diplomatic restraint wins praise from NATO allies as blockade triggers global condemnation."
+          }
+        }
+      },
+      {
+        "id": "armored_convoy",
+        "label": "Push an armed highway convoy to the checkpoint",
+        "subtitle": "Signals iron deterrence at high risk of direct clash.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "defcon": -1, "potusApproval": 7, "alliedTrust": -6, "pc": 4 },
+          "setFlags": ["hist_convoy_escalated"],
+          "tickerMessage": "U.S. armored column halts 300 meters from hostile roadblock in {REGION}.",
+          "outcomeSummary": "The checkpoint flinches open after a tense 14-hour standoff; DEFCON tightens.",
+          "networkHeadlines": {
+            "GNN": "FLASH: Tanks face off bumper-to-bumper on darkened highway; capitals brace for incident.",
+            "PNN": "Steel on the road works—adversary backs down when Washington refuses to blink.",
+            "MS-NOW": "Reckless convoy gamble bypasses coalition diplomacy and sparks War Powers questions."
+          }
+        }
+      },
+      {
+        "id": "un_corridor_talk",
+        "label": "Suspend transit and seek UN Security Council corridor",
+        "subtitle": "Avoids military wear, risks looking hesitant.",
+        "stance": "DOVE",
+        "effect": {
+          "statDeltas": { "alliedTrust": -3, "potusApproval": -5, "senateApproval": 4, "publicConfidence": -3 },
+          "tickerMessage": "Washington pursues emergency UN mediation while enclave stockpiles dwindle.",
+          "outcomeSummary": "A fragile temporary rail permit opens, though critics call it appeasement.",
+          "networkHeadlines": {
+            "GNN": "UN session stalls into marathon debate as enclave rations tighten into day five.",
+            "PNN": "Weakness invites aggression: White House hands blockade leverage to diplomats.",
+            "MS-NOW": "White House avoids kinetic escalation, insists international law must anchor relief."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hist_02",
+    "category": "HISTORICAL",
+    "historicalInspiration": "1951 Truman–MacArthur Civilian Control Crisis",
+    "title": "Rogue 4-Star Contradicts the President",
+    "briefing": "Your popular theater commander in {REGION} just bypassed the Pentagon to tell PNN that Washington is 'handcuffing our troops' and hinted he favors wider cross-border strikes. {POTUS} is incandescent and wants him relieved before dawn.",
+    "speakerId": "stakeholder-potus",
+    "speakerName": "{POTUS}",
+    "speakerRole": "President of the United States",
+    "urgency": "CRITICAL",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 6 }],
+    "choices": [
+      {
+        "id": "relieve_general",
+        "label": "Relieve the general immediately to uphold civilian control",
+        "subtitle": "Massive backlash from defense hawks, protects constitutional chain of command.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "potusApproval": 9, "legacyScore": 8, "publicConfidence": -6, "houseApproval": -5, "readiness": -4 },
+          "setFlags": ["hist_civilian_control_enforced"],
+          "tickerMessage": "Historic Pentagon shakeup: theater four-star relieved for violating civilian command.",
+          "outcomeSummary": "Angry mail floods Capitol Hill, yet every officer remembers who holds constitutional authority.",
+          "networkHeadlines": {
+            "GNN": "BREAKING: Decorated four-star fired overnight after explosive prime-time cable interview.",
+            "PNN": "Political purge at the Pentagon! Hero general silenced for telling hard truths.",
+            "MS-NOW": "Textbook defense of the Constitution: civilian control of the military is non-negotiable."
+          }
+        }
+      },
+      {
+        "id": "private_reprimand",
+        "label": "Issue a formal written reprimand and keep him in post",
+        "subtitle": "Spares troop morale and cable heat; risks looking weak to the Oval.",
+        "stance": "POLITICAL",
+        "effect": {
+          "statDeltas": { "potusApproval": -7, "readiness": 4, "pc": -3, "cabinetInstability": 6 },
+          "tickerMessage": "Pentagon issues sealed reprimand to outspoken theater commander; retains billet.",
+          "outcomeSummary": "PNN celebrates the save while West Wing aides openly question your loyalty.",
+          "networkHeadlines": {
+            "GNN": "Pentagon stops short of firing general amid behind-the-scenes White House rift.",
+            "PNN": "Common sense prevails as outspoken commander stays focused on winning the fight.",
+            "MS-NOW": "Half-measure sets dangerous precedent for uniformed officers politicking on television."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hist_03",
+    "category": "HISTORICAL",
+    "historicalInspiration": "1962 Cuban Missile Crisis (ExComm Quarantine vs. Airstrike)",
+    "title": "Thirteen Days: Quarantine or Preemptive Strike",
+    "briefing": "Recon satellites confirm mobile missile launchers nearing operational status within range of U.S. allies. The Joint Chiefs unanimously urge immediate airstrikes; Foggy Bottom pleads for a naval 'quarantine' and a secret backchannel swap.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Chairman, Joint Chiefs",
+    "speakerRole": "Joint Chiefs of Staff",
+    "urgency": "FLASHPOINT",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 8 }],
+    "choices": [
+      {
+        "id": "naval_quarantine",
+        "label": "Enforce a strict naval quarantine + secret backchannel",
+        "subtitle": "Buys time to de-escalate while projecting iron maritime resolve.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "alliedTrust": 8, "legacyScore": 10, "secStateApproval": 7, "budget": -3, "defcon": -1 },
+          "setFlags": ["hist_quarantine_chosen"],
+          "followUpEventId": "hist_05",
+          "delayWeeks": 5,
+          "tickerMessage": "U.S. Navy establishes defensive maritime quarantine line; secret talks open.",
+          "outcomeSummary": "Cargo vessels turn back at the line; historians will study this nerve for decades.",
+          "networkHeadlines": {
+            "GNN": "GLOBAL ALERT: Naval cordon seals approach lanes as backchannel diplomats race the clock.",
+            "PNN": "Navy draws a red line in the sea—now force those missile crates back onto ships.",
+            "MS-NOW": "Quarantine wording avoids automatic declaration of war and preserves diplomatic off-ramp."
+          }
+        }
+      },
+      {
+        "id": "preemptive_airstrike",
+        "label": "Order immediate precision airstrikes on the sites",
+        "subtitle": "Eliminates hardware fast; extreme risk of nuclear retaliation.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "defcon": -2, "potusApproval": 5, "alliedTrust": -10, "impeachmentPressure": 8, "intel": 8 },
+          "tickerMessage": "FLASH: U.S. strike packages hit missile pads before dawn; global markets halt.",
+          "outcomeSummary": "Launchers burn, but nuclear forces across two continents enter maximum alert.",
+          "networkHeadlines": {
+            "GNN": "FLASH: Air raid sirens echo as U.S. bombs suspected missile batteries without warning.",
+            "PNN": "Decisive strike destroys threat before launch window—deterrence restored overnight.",
+            "MS-NOW": "Critics warn unilateral first strike gambles millions of lives without Congressional vote."
+          }
+        }
+      },
+      {
+        "id": "public_trade_deal",
+        "label": "Offer an immediate public missile-for-missile stand-down",
+        "subtitle": "Drops DEFCON risk rapidly; hawks scream capitulation.",
+        "stance": "DOVE",
+        "effect": {
+          "statDeltas": { "defcon": 1, "potusApproval": -8, "pc": -7, "alliedTrust": -4, "legacyScore": 4 },
+          "tickerMessage": "White House unveils mutual basing pullback proposal to defuse missile crisis.",
+          "outcomeSummary": "War averted cleanly, though opposition lawmakers vow retribution in midterms.",
+          "networkHeadlines": {
+            "GNN": "Dramatic mutual drawdown offer stuns allies and halts naval mobilization.",
+            "PNN": "Unprecedented concession rewards blackmail—allied deterrence shattered.",
+            "MS-NOW": "Public transparency replaces brinkmanship and spares the world catastrophic escalation."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hist_04",
+    "category": "HISTORICAL",
+    "historicalInspiration": "1971 Pentagon Papers Leak",
+    "title": "Four Thousand Classified Pages Hit the Press",
+    "briefing": "A former defense analyst copied 4,000 pages of a top-secret internal war assessment documenting overly optimistic casualty projections. Two major newspapers plan to publish installments tomorrow morning unless Justice seeks an injunction.",
+    "speakerId": "stakeholder-house",
+    "speakerName": "{VP}",
+    "speakerRole": "Vice President",
+    "urgency": "CRITICAL",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 5 }],
+    "choices": [
+      {
+        "id": "seek_injunction",
+        "label": "Back DOJ emergency court injunction to halt publication",
+        "subtitle": "Defends secrecy norms; triggers ferocious First Amendment backlash.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "potusApproval": 5, "publicConfidence": -9, "senateApproval": -6, "legacyScore": -4, "impeachmentPressure": 5 },
+          "setFlags": ["hist_prior_restraint_fought"],
+          "followUpEventId": "hist_05",
+          "delayWeeks": 3,
+          "tickerMessage": "Administration asks federal court to block newspaper release of secret Pentagon history.",
+          "outcomeSummary": "Courts reject prior restraint within days, magnifying public distrust.",
+          "networkHeadlines": {
+            "GNN": "Constitutional clash: Government drags major papers into court over leaked war study.",
+            "PNN": "Classified theft jeopardizes living troops—leakers must be prosecuted to the fullest.",
+            "MS-NOW": "First Amendment under siege as Pentagon fights to hide embarrassing historical truth."
+          }
+        }
+      },
+      {
+        "id": "declassify_context",
+        "label": "Decline censorship and release a candid corrective memo",
+        "subtitle": "Absorbs short-term embarrassment to safeguard long-term credibility.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "potusApproval": -6, "publicConfidence": 6, "senateApproval": 7, "legacyScore": 8, "pc": 3 },
+          "tickerMessage": "Pentagon refuses court gag order, publishes honest timeline of strategic missteps.",
+          "outcomeSummary": "Editorial boards credit your candor even as West Wing aides fume.",
+          "networkHeadlines": {
+            "GNN": "Pentagon breaks with secrecy playbook, releases corrected war assessments voluntarily.",
+            "PNN": "Self-inflicted wound hands talking points to critics during active operations.",
+            "MS-NOW": "Rare win for transparency restores bipartisan respect for Defense leadership."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hist_05",
+    "category": "HISTORICAL",
+    "historicalInspiration": "1973 War Powers Resolution Showdown",
+    "title": "The Constitutional Clock Showdown",
+    "briefing": "A bipartisan coalition in both chambers introduces a binding resolution locking in strict 60-day pullout mandates for overseas force commitments. White House counsel argues it unconstitutionally strips Commander-in-Chief authority.",
+    "speakerId": "stakeholder-senate",
+    "speakerName": "Senate Majority Leader",
+    "speakerRole": "U.S. Senate",
+    "urgency": "CRITICAL",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 7 }],
+    "choices": [
+      {
+        "id": "co_author_reporting",
+        "label": "Negotiate strict consultation & reporting rules instead",
+        "subtitle": "Builds durable Congressional trust without crippling rapid response.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "houseApproval": 7, "senateApproval": 8, "impeachmentPressure": -8, "pc": 5, "potusApproval": -3 },
+          "tickerMessage": "White House and Senate agree on expanded War Powers consultation compact.",
+          "outcomeSummary": "A historic constitutional compromise cools impeachment chatter across Capitol Hill.",
+          "networkHeadlines": {
+            "GNN": "Bipartisan truce on Capitol Hill narrows battle lines over presidential war authority.",
+            "PNN": "Compromise invites Congressional micromanagement when seconds count in combat.",
+            "MS-NOW": "Oversight wins! Pentagon agrees to formal 48-hour briefings before major deployments."
+          }
+        }
+      },
+      {
+        "id": "veto_standoff",
+        "label": "Urge POTUS to veto and claim sweeping Article II power",
+        "subtitle": "Protects executive speed; inflames Congress and oversight watchdogs.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "potusApproval": 8, "houseApproval": -9, "senateApproval": -8, "impeachmentPressure": 10, "pc": -4 },
+          "tickerMessage": "Administration vows veto against Congressional limits on military deployments.",
+          "outcomeSummary": "Floor leaders begin counting veto-override votes in both parties.",
+          "networkHeadlines": {
+            "GNN": "BREAKING: Veto clash pits White House directly against bipartisan Senate coalition.",
+            "PNN": "Good! Fifty committees cannot command a battlefield better than the President.",
+            "MS-NOW": "Imperial presidency alert: Executive rejects core check-and-balance on starting wars."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hist_06",
+    "category": "HISTORICAL",
+    "historicalInspiration": "1979 NORAD Training-Tape False Alarm",
+    "title": "Three Minutes to Confirm Incoming Tracks",
+    "briefing": "At 03:12 AM, NORAD warning consoles light up with 2,200 simulated ballistic missile tracks. Bomber crews sprint to alert aircraft and the nuclear briefcase nears the Oval Office. Space Force says satellite infrared shows zero actual plumes—so far.",
+    "speakerId": "cjcs-general",
+    "speakerName": "NORAD Watch Commander",
+    "speakerRole": "Cheyenne Mountain Complex",
+    "urgency": "FLASHPOINT",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 9 }],
+    "choices": [
+      {
+        "id": "hold_for_dual_sensor",
+        "label": "Enforce strict dual-sensor verification before escalating",
+        "subtitle": "Demands iron nerves; prevents catastrophic accidental launch.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "legacyScore": 12, "alliedTrust": 6, "readiness": 3, "budget": -2 },
+          "tickerMessage": "NORAD training tape accidentally fed into live network; dual-sensor check averted panic.",
+          "outcomeSummary": "Six minutes later engineers isolate a stray wargame cassette. Cold sweat everywhere.",
+          "networkHeadlines": {
+            "GNN": "STUNNING DISCLOSURE: Computer glitch triggered brief nationwide missile alert overnight.",
+            "PNN": "Outdated Pentagon software demands emergency modernization funding immediately.",
+            "MS-NOW": "Cool-headed verification protocol just saved humanity from an accidental catastrophe."
+          }
+        }
+      },
+      {
+        "id": "scramble_alert_fleet",
+        "label": "Launch airborne command posts & scramble interceptors",
+        "subtitle": "Shows hair-trigger readiness but leaks panic globally.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "defcon": -1, "readiness": 5, "fatigue": 6, "publicConfidence": -7, "alliedTrust": -5 },
+          "tickerMessage": "Airborne command jets scramble over North America during unexplained radar surge.",
+          "outcomeSummary": "Adversaries briefly elevate readiness in response to our scramble before stand-down.",
+          "networkHeadlines": {
+            "GNN": "BREAKING: Doomsday plane spotted climbing out of Andrews during unexplained alert.",
+            "PNN": "Better airborne and wrong than caught flat-footed on the tarmac.",
+            "MS-NOW": "Erratic scramble sparks bipartisan demand for immediate Senate Armed Services probe."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hist_07",
+    "category": "HISTORICAL",
+    "historicalInspiration": "1960 U-2 Reconnaissance Shootdown",
+    "title": "High-Altitude Recon Aircraft Downed",
+    "briefing": "A covert reconnaissance jet vanished over denied airspace during a Space Force cloud-cover gap. Foreign state TV just displayed wreckage and hinted they hold the surviving pilot. Our cover story claims it was a 'stray weather glider.'",
+    "speakerId": "dni-director",
+    "speakerName": "Director of National Intelligence",
+    "speakerRole": "Intelligence Community",
+    "urgency": "CRITICAL",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 4 }],
+    "choices": [
+      {
+        "id": "admit_and_trade",
+        "label": "Drop the cover story and open quiet pilot-swap talks",
+        "subtitle": "Short-term sting, recovers the pilot and stops escalating lies.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "potusApproval": -4, "alliedTrust": 5, "legacyScore": 6, "intel": -3 },
+          "tickerMessage": "Washington acknowledges high-altitude recon flight; backchannel talks begin for pilot.",
+          "outcomeSummary": "Truth-telling short-circuits the propaganda trap and preserves summit channels.",
+          "networkHeadlines": {
+            "GNN": "White House admits downed aircraft was collecting intelligence—summit hangs by a thread.",
+            "PNN": "Get our pilot home fast, and never apologize for gathering vital threat intelligence.",
+            "MS-NOW": "Ending the flimsy weather-plane lie salvages credibility with European allies."
+          }
+        }
+      },
+      {
+        "id": "double_down_denial",
+        "label": "Stick firmly to plausible deniability",
+        "subtitle": "Protects intel methods temporarily; explodes if pilot is televised.",
+        "stance": "COVERT",
+        "effect": {
+          "statDeltas": { "intel": 6, "publicConfidence": -7, "alliedTrust": -7, "secStateApproval": -6 },
+          "tickerMessage": "Pentagon repeats weather-monitoring denial despite foreign wreckage footage.",
+          "outcomeSummary": "Forty-eight hours later the captured pilot is paraded on global TV.",
+          "networkHeadlines": {
+            "GNN": "HUMILIATING REVERSAL: Hostile TV airs live pilot confession debunking weather-plane claim.",
+            "PNN": "Adversary stages propaganda circus with American airman—sanctions demanded now.",
+            "MS-NOW": "Credibility crater: Why did officials double down on a story sure to collapse?"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hist_08",
+    "category": "HISTORICAL",
+    "historicalInspiration": "1964 Gulf of Tonkin Ambiguous Radar Incident",
+    "title": "Ghost Blips in Night Squalls",
+    "briefing": "A Navy destroyer patrolling near {REGION} reports frantic sonar returns and possible torpedo wakes in torrential rain. Daytime recon finds zero debris or hostile boats, yet hawks in Congress are already drafting a blank-check war resolution.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Chief of Naval Operations",
+    "speakerRole": "U.S. Navy",
+    "urgency": "CRITICAL",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 5 }],
+    "choices": [
+      {
+        "id": "demand_forensic_proof",
+        "label": "Demand 48-hour SIGINT verification before briefing Congress",
+        "subtitle": "Prevents rushing into war on faulty radar echoes.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "legacyScore": 10, "senateApproval": 6, "intel": 6, "potusApproval": -4 },
+          "tickerMessage": "Pentagon delays retaliation demand pending forensic review of destroyer sonar logs.",
+          "outcomeSummary": "Analysts prove the 'torpedoes' were storm clutter and overexcited watchstanders.",
+          "networkHeadlines": {
+            "GNN": "Navy review casts serious doubt on reports of unprovoked nighttime torpedo attack.",
+            "PNN": "Caution must not invite attacks on our sailors patrolling dangerous straits.",
+            "MS-NOW": "SecDef stops a blank-check war stampede by insisting on verified evidence first."
+          }
+        }
+      },
+      {
+        "id": "seek_blank_check",
+        "label": "Forward raw report to Congress to lock in wide authority",
+        "subtitle": "Huge immediate political latitude; catastrophic long-term blowback.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "pc": 10, "houseApproval": 6, "senateApproval": 6, "legacyScore": -12, "impeachmentPressure": 9 },
+          "setFlags": ["hist_tonkin_blank_check"],
+          "tickerMessage": "Congress fast-tracks sweeping regional force resolution after disputed naval incident.",
+          "outcomeSummary": "Broad authority granted—sowing seeds of a bitter credibility crisis ahead.",
+          "networkHeadlines": {
+            "GNN": "Congress approves sweeping retaliation authority in overwhelming late-night vote.",
+            "PNN": "United America sends unmistakable message: never fire near a U.S. warship.",
+            "MS-NOW": "Declassified doubts ignored as lawmakers rubber-stamp an open-ended conflict."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hist_09",
+    "category": "HISTORICAL",
+    "historicalInspiration": "1973 Yom Kippur DEFCON 3 Nuclear Alert",
+    "title": "Midnight Hotline & Readiness Escalation",
+    "briefing": "A major regional war threatens to drag superpowers directly into combat after an adversary hints at unilateral airborne intervention. The NSC debates jumping global strategic forces to DEFCON 3 overnight to force restraint.",
+    "speakerId": "stakeholder-vp",
+    "speakerName": "{VP}",
+    "speakerRole": "Vice President",
+    "urgency": "FLASHPOINT",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 10 }],
+    "choices": [
+      {
+        "id": "jump_defcon_3",
+        "label": "Order brief global DEFCON 3 posture shift",
+        "subtitle": "Freezes rival intervention cold; alarms allies and media.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "defcon": -1, "alliedTrust": -6, "potusApproval": 7, "pc": 5 },
+          "tickerMessage": "U.S. elevates strategic forces to DEFCON 3 overnight to deter superpower escalation.",
+          "outcomeSummary": "Rival transports stay grounded and ceasefire negotiations reopen by sunrise.",
+          "networkHeadlines": {
+            "GNN": "URGENT: U.S. military placed on elevated alert as Middle East ceasefire totters.",
+            "PNN": "Peace through unmistakable strength—rival power stood down within hours.",
+            "MS-NOW": "European capitals blindsided by unilateral alert jump without prior NATO notice."
+          }
+        }
+      },
+      {
+        "id": "hotline_ceasefire",
+        "label": "Keep DEFCON steady and push direct leader-to-leader hotline",
+        "subtitle": "Protects allied trust and calm markets; tests resolve.",
+        "stance": "DOVE",
+        "effect": {
+          "statDeltas": { "alliedTrust": 7, "secStateApproval": 7, "publicConfidence": 3, "readiness": -2 },
+          "tickerMessage": "Direct White House hotline secures mutual pause without strategic alert hike.",
+          "outcomeSummary": "Markets stay calm and NATO praises disciplined crisis communication.",
+          "networkHeadlines": {
+            "GNN": "Quiet hotline diplomacy pulls regional powers back from brink overnight.",
+            "PNN": "Hope diplomats got real guarantees—words alone do not stop airborne brigades.",
+            "MS-NOW": "Steady hand at the Pentagon avoids needless nuclear signaling."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hist_10",
+    "category": "HISTORICAL",
+    "historicalInspiration": "1947 National Security Act Service Unification",
+    "title": "Revolt of the Admirals & Joint Turf War",
+    "briefing": "Proposed budget reallocations shift $6B from heavy carrier construction toward long-range Air Force bombers and Space Force satellites. Three Navy admirals quietly leak white papers warning America is gutting sea control.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Secretary of the Navy",
+    "speakerRole": "Department of the Navy",
+    "urgency": "ELEVATED",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 4 }],
+    "choices": [
+      {
+        "id": "back_air_space",
+        "label": "Hold the line on modernization (Air & Space bias)",
+        "subtitle": "Cuts overhead and boosts high-tech deterrence; upsets Navy caucus.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "budget": 4, "intel": 6, "houseApproval": -4, "readiness": 3 },
+          "tickerMessage": "Pentagon defends bomber-and-orbital pivot despite loud Congressional shipbuilding revolt.",
+          "outcomeSummary": "Tech programs surge ahead while shipyard-state lawmakers freeze two riders.",
+          "networkHeadlines": {
+            "GNN": "Inter-service civil war erupts in House Armed Services hearings over carrier funding.",
+            "PNN": "China is building ships fast—starving our Navy now risks the Pacific.",
+            "MS-NOW": "Rare fiscal discipline inside the Pentagon challenges entrenched contractor lobbies."
+          }
+        }
+      },
+      {
+        "id": "balanced_triad",
+        "label": "Split the difference to keep all five branches unified",
+        "subtitle": "Costs extra billions, secures smooth bipartisan budget passage.",
+        "stance": "POLITICAL",
+        "effect": {
+          "statDeltas": { "budget": -6, "houseApproval": 6, "senateApproval": 6, "pc": 4 },
+          "tickerMessage": "SecDef unveils balanced five-branch investment pact ending Capitol Hill turf feud.",
+          "outcomeSummary": "Admirals and generals shake hands on camera; Treasury absorbs the tab.",
+          "networkHeadlines": {
+            "GNN": "Pentagon truce restores harmony between Navy and Air Force—at a $6B price tag.",
+            "PNN": "Good deal! Strong carriers AND stealth bombers keep every adversary guessing.",
+            "MS-NOW": "Another example of 'every branch wins' spending driving Pentagon budgets skyward."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hist_11",
+    "category": "HISTORICAL",
+    "historicalInspiration": "1961 Eisenhower Military-Industrial Complex Warning",
+    "title": "Defense Primes Demand Sole-Source Extension",
+    "briefing": "Two giant defense contractors threaten to lay off 14,000 workers in swing-state districts unless you waive competitive bidding on an aging weapons platform. Senate hawks rally behind them; fiscal watchdogs scream 'boondoggle.'",
+    "speakerId": "stakeholder-house",
+    "speakerName": "Speaker Denise Okafor",
+    "speakerRole": "U.S. House",
+    "urgency": "ELEVATED",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 6 }],
+    "choices": [
+      {
+        "id": "force_open_bid",
+        "label": "Reject waiver and force open competitive bidding",
+        "subtitle": "Saves $7B long-term; triggers brutal lobbying blitz.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "budget": 7, "legacyScore": 7, "houseApproval": -6, "pc": -4, "publicConfidence": 5 },
+          "tickerMessage": "Pentagon rejects sole-source waiver, mandates open bidding on major weapons line.",
+          "outcomeSummary": "Startups crowd the bid table as trade associations fund attack ads.",
+          "networkHeadlines": {
+            "GNN": "Stunning Pentagon move opens legacy multi-billion dollar contract to fierce competition.",
+            "PNN": "Defense disruption threatens vital American factory towns in crucial states.",
+            "MS-NOW": "Standing up to the military-industrial complex finally saves taxpayers billions."
+          }
+        }
+      },
+      {
+        "id": "approve_bridge_contract",
+        "label": "Sign a 2-year sole-source bridge contract",
+        "subtitle": "Locks in rapid Capitol Hill votes at steep taxpayer cost.",
+        "stance": "POLITICAL",
+        "effect": {
+          "statDeltas": { "budget": -5, "houseApproval": 7, "senateApproval": 5, "pc": 5, "legacyScore": -4 },
+          "tickerMessage": "Pentagon approves bridge extension keeping defense assembly lines running.",
+          "outcomeSummary": "Swing-state delegations celebrate; IG auditors file a scathing footnote.",
+          "networkHeadlines": {
+            "GNN": "Pentagon avoids layoffs with controversial no-bid contract extension.",
+            "PNN": "Keeping our industrial base warm protects readiness if major war erupts.",
+            "MS-NOW": "Revolving-door politics wins again as Pentagon writes another blank check."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hist_12",
+    "category": "HISTORICAL",
+    "historicalInspiration": "1975 Operation Frequent Wind (Saigon Evacuation)",
+    "title": "Rooftop Evacuation as Perimeter Collapses",
+    "briefing": "A partner government collapses weeks faster than intelligence forecast. Thousands of diplomats, contractors, and local interpreters crowd our embassy compound as hostile militias close within two miles. You must choose how wide to expand the airlift.",
+    "speakerId": "stakeholder-secstate",
+    "speakerName": "{SEC_STATE}",
+    "speakerRole": "Secretary of State",
+    "urgency": "CRITICAL",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 8 }],
+    "choices": [
+      {
+        "id": "surge_marines_all",
+        "label": "Surge Marine security to evacuate allies AND staff",
+        "subtitle": "Moral clarity and Allied Trust boost; elevated casualty exposure.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "alliedTrust": 10, "legacyScore": 9, "fatigue": 8, "readiness": -4, "budget": -4 },
+          "tickerMessage": "Marine helicopters extract 4,000 diplomats and local allies under tense skies.",
+          "outcomeSummary": "Every single interpreter clears the perimeter; global partners remember who kept faith.",
+          "networkHeadlines": {
+            "GNN": "DRAMATIC IMAGES: Marine choppers lift final allied families off embassy roof at dawn.",
+            "PNN": "Marines execute flawless extraction—now hold intel chiefs accountable for collapse.",
+            "MS-NOW": "Keeping our promise to local interpreters redeems a devastating strategic week."
+          }
+        }
+      },
+      {
+        "id": "us_citizens_only",
+        "label": "Restrict flights strictly to U.S. passport holders",
+        "subtitle": "Minimizes U.S. footprint and casualties; devastating Allied Trust hit.",
+        "stance": "DOVE",
+        "effect": {
+          "statDeltas": { "alliedTrust": -12, "legacyScore": -8, "readiness": 2, "potusApproval": -4 },
+          "tickerMessage": "Final evacuation chopper departs embassy compound with U.S. personnel only.",
+          "outcomeSummary": "Zero U.S. losses, yet allied intelligence services stop sharing human sources.",
+          "networkHeadlines": {
+            "GNN": "Heartbreaking scenes at embassy gate as thousands of local allies are left behind.",
+            "PNN": "American citizens came home safe, though chaotic optics will haunt this White House.",
+            "MS-NOW": "Betraying local partners will cripple future U.S. recruitment and alliances."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hist_13",
+    "category": "HISTORICAL",
+    "historicalInspiration": "1980 Operation Eagle Claw & 1986 Goldwater–Nichols Act",
+    "title": "Incompatible Radios & Inter-Branch Turf War",
+    "briefing": "A rehearsal for a hostage rescue near {REGION} stalls when Air Force, Navy, and Marine helicopters discover they cannot talk on the same encrypted radio channel—and each branch demands its own slice of command authority.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Vice Chairman, Joint Chiefs",
+    "speakerRole": "Pentagon Joint Staff",
+    "urgency": "CRITICAL",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 4 }],
+    "choices": [
+      {
+        "id": "enforce_joint_command",
+        "label": "Mandate unified Joint Command reform immediately",
+        "subtitle": "Painful short-term turf friction, massive permanent readiness boost.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "readiness": 9, "budget": -3, "legacyScore": 8, "pc": -3 },
+          "followUpEventId": "hist_15",
+          "delayWeeks": 4,
+          "tickerMessage": "SecDef enforces Goldwater-Nichols style unified command and radio standards.",
+          "outcomeSummary": "Service chiefs grumble behind closed doors, yet joint ops turn razor-sharp.",
+          "networkHeadlines": {
+            "GNN": "Pentagon orders sweeping overhaul ending decades of separate branch radio silos.",
+            "PNN": "One team, one fight! Unified command cuts bureaucracy and sharpens lethality.",
+            "MS-NOW": "Long-overdue modernization addresses failure modes that plagued past rescues."
+          }
+        }
+      },
+      {
+        "id": "delay_until_next_fy",
+        "label": "Patch radios locally and defer restructuring",
+        "subtitle": "Saves Political Capital today; leaves fatal systemic cracks open.",
+        "stance": "POLITICAL",
+        "effect": {
+          "statDeltas": { "pc": 4, "readiness": -4, "fatigue": 3 },
+          "tickerMessage": "Pentagon defers joint-command restructuring pending service-chief working group.",
+          "outcomeSummary": "Service chiefs exhale—while field operators quietly tape frequency charts to knees.",
+          "networkHeadlines": {
+            "GNN": "Pentagon stalls major joint-operations overhaul amid quiet pushback from top brass.",
+            "PNN": "Bureaucrats win another turf battle while special operators await real fixes.",
+            "MS-NOW": "Missed opportunity leaves inter-branch accountability dangerously fragmented."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hist_14",
+    "category": "HISTORICAL",
+    "historicalInspiration": "1986 Operation El Dorado Canyon (Overflight Refusal)",
+    "title": "Allied Capitals Slam Their Airspace Shut",
+    "briefing": "Two treaty allies unexpectedly deny overflight rights hours before a retaliatory Air Force bomber package leaves Europe—forcing a grueling 1,300-mile oceanic detour and double mid-air refueling.",
+    "speakerId": "stakeholder-secstate",
+    "speakerName": "{SEC_STATE}",
+    "speakerRole": "Secretary of State",
+    "urgency": "CRITICAL",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 5 }],
+    "choices": [
+      {
+        "id": "fly_long_detour",
+        "label": "Launch anyway via long-range oceanic tanker bridge",
+        "subtitle": "Executes strike on schedule; pushes crew fatigue and fuel costs up.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "fatigue": 7, "budget": -3, "potusApproval": 6, "alliedTrust": -4, "intel": 4 },
+          "tickerMessage": "Air Force bombers complete marathon oceanic detour after allies bar overflight.",
+          "outcomeSummary": "Targets hit on time, proving global reach despite diplomatic chill.",
+          "networkHeadlines": {
+            "GNN": "Bombers forced onto exhausting 13-hour detour as key allies sit out strike.",
+            "PNN": "America does not need permission slips to strike terror sponsors—flawless mission.",
+            "MS-NOW": "Empty skies over Europe reveal deep fractures inside the Western alliance."
+          }
+        }
+      },
+      {
+        "id": "pause_coalition",
+        "label": "Postpone strike 72 hours to rebuild coalition backing",
+        "subtitle": "Restores Allied Trust; risks leaking the target window.",
+        "stance": "DOVE",
+        "effect": {
+          "statDeltas": { "alliedTrust": 8, "secStateApproval": 6, "intel": -5, "potusApproval": -5 },
+          "tickerMessage": "White House pauses retaliatory strike to secure allied basing and overflight.",
+          "outcomeSummary": "Allies climb aboard, though key syndicate leaders relocate before impact.",
+          "networkHeadlines": {
+            "GNN": "Washington delays retaliation 72 hours as Secretary of State courts nervous capitals.",
+            "PNN": "Telegraphing punches lets terrorists slip away into bunkers while diplomats chat.",
+            "MS-NOW": "Patient coalition-building ensures legal legitimacy and shared burden."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hist_15",
+    "category": "HISTORICAL",
+    "historicalInspiration": "1987–88 Operation Earnest Will (Tanker War)",
+    "title": "Reflagged Tanker Hits a Sea Mine",
+    "briefing": "A commercial supertanker sailing under U.S. naval escort strikes a freshly laid sea mine in a vital strait. Global oil spikes 14% inside two hours while Navy captains request permission to sink hostile minelaying boats on sight.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Chief of Naval Operations",
+    "speakerRole": "U.S. Navy",
+    "urgency": "CRITICAL",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 6 }],
+    "choices": [
+      {
+        "id": "retaliate_platforms",
+        "label": "Authorize proportionate strikes on minelaying boats & rigs",
+        "subtitle": "Secures shipping lanes fast; moderate escalation risk.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "alliedTrust": 6, "publicConfidence": 4, "budget": -2, "defcon": -1, "readiness": 3 },
+          "tickerMessage": "U.S. Navy destroys hostile minelaying vessels and offshore radar platforms.",
+          "outcomeSummary": "Tanker traffic resumes steady transit as oil drops back to baseline.",
+          "networkHeadlines": {
+            "GNN": "BREAKING: Sea battle erupts in vital oil chokepoint after tanker hits suspected mine.",
+            "PNN": "Rule #1 of maritime history: Don't touch America's boats or global trade lanes.",
+            "MS-NOW": "Targeted response clears mines, though War Powers questions linger on Hill."
+          }
+        }
+      },
+      {
+        "id": "minesweepers_only",
+        "label": "Stick strictly to defensive minesweeping & escorts",
+        "subtitle": "Keeps conflict contained; frustrates hawks and shipping insurers.",
+        "stance": "DOVE",
+        "effect": {
+          "statDeltas": { "fatigue": 5, "budget": -3, "alliedTrust": 3, "potusApproval": -4 },
+          "tickerMessage": "Navy rushes mine countermeasures while refraining from offensive strikes.",
+          "outcomeSummary": "Zero further clashes, though insurers triple premiums for a month.",
+          "networkHeadlines": {
+            "GNN": "Global oil prices swing wildly as Navy sweeps strait under restrained ROE.",
+            "PNN": "Defensive-only posture invites more mines and higher gas prices for families.",
+            "MS-NOW": "Measured naval discipline prevents a minor clash from igniting regional war."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hist_16",
+    "category": "HISTORICAL",
+    "historicalInspiration": "1993 Battle of Mogadishu (Humanitarian Mission Creep)",
+    "title": "Relief Mission Turns Into Urban Firefight",
+    "briefing": "What began as a UN food-escort mission drifted into hunting a local warlord. Two helicopters are pinned down in a dense maze of alleys as crowds mass. You can commit a heavy armored rescue column or pull back to the port perimeter.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Commandant, Marine Corps",
+    "speakerRole": "U.S. Marine Corps",
+    "urgency": "FLASHPOINT",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 9 }],
+    "choices": [
+      {
+        "id": "armored_extraction",
+        "label": "Commit heavy armored relief column & extract every trooper",
+        "subtitle": "Leaves no one behind; bruises readiness and sparks public debate.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "legacyScore": 8, "readiness": -5, "fatigue": 7, "publicConfidence": -6, "senateApproval": -4 },
+          "tickerMessage": "Coalition armored column fights through urban ambush to recover pinned aircrews.",
+          "outcomeSummary": "Every soldier returns home—and Congress immediately demands strict exit metrics.",
+          "networkHeadlines": {
+            "GNN": "Harrowing overnight firefight raises urgent questions about mission creep.",
+            "PNN": "Never leave a man behind—why didn't these troops have heavy armor from day one?",
+            "MS-NOW": "Senate demands clear exit strategy whenever humanitarian aid turns into warfighting."
+          }
+        }
+      },
+      {
+        "id": "set_withdrawal_date",
+        "label": "Extract via air cover and announce rapid pullout date",
+        "subtitle": "Limits further losses; risks emboldening regional warlords.",
+        "stance": "DOVE",
+        "effect": {
+          "statDeltas": { "publicConfidence": -4, "alliedTrust": -7, "potusApproval": -5, "fatigue": -4 },
+          "tickerMessage": "White House sets 90-day withdrawal timeline after bloody urban battle.",
+          "outcomeSummary": "Troops come home fast, but critics warn adversaries smell American impatience.",
+          "networkHeadlines": {
+            "GNN": "White House announces swift exit after shocking overnight street battle.",
+            "PNN": "Setting a retreat date hands hostile militias a propaganda victory on a platter.",
+            "MS-NOW": "Ending an ill-defined mission prevents years of deeper entanglement."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hist_17",
+    "category": "HISTORICAL",
+    "historicalInspiration": "1998 Al-Shifa Pharmaceutical Plant Strike",
+    "title": "Single Soil Sample, Unverified Target",
+    "briefing": "Counterterror chiefs want to flatten a sprawling industrial plant tonight based on a single clandestine soil sample suggesting chemical precursors. Local diplomats warn it actually produces 50% of the region's civilian medicine.",
+    "speakerId": "dni-director",
+    "speakerName": "Counterterrorism Center Chief",
+    "speakerRole": "CIA / DIA Fusion Cell",
+    "urgency": "CRITICAL",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 5 }],
+    "choices": [
+      {
+        "id": "red_team_hold",
+        "label": "Hold fire for independent red-team intelligence audit",
+        "subtitle": "Prevents a catastrophic intelligence blunder; frustrates hawks.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "alliedTrust": 7, "legacyScore": 9, "intel": 5, "potusApproval": -3 },
+          "tickerMessage": "SecDef halts cruise-missile strike pending independent forensic sample review.",
+          "outcomeSummary": "Independent lab confirms benign fertilizer compound—disaster narrowly averted.",
+          "networkHeadlines": {
+            "GNN": "Internal audit vindicates decision to pause strike on suspected chemical facility.",
+            "PNN": "Overly cautious bureaucrats delay response against dangerous terror cells.",
+            "MS-NOW": "Skeptical leadership spares innocent civilians and shields U.S. credibility."
+          }
+        }
+      },
+      {
+        "id": "fire_tomahawks",
+        "label": "Approve immediate cruise-missile strike tonight",
+        "subtitle": "Looks decisive on morning shows; catastrophic fallout if wrong.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "potusApproval": 5, "alliedTrust": -10, "publicConfidence": -6, "legacyScore": -9, "budget": -2 },
+          "tickerMessage": "Cruise missiles obliterate industrial compound; humanitarian agencies cry foul.",
+          "outcomeSummary": "Within a week European inspectors prove it was a medicine factory.",
+          "networkHeadlines": {
+            "GNN": "DISASTER: Wreckage of bombed site turns out to be country's main medicine plant.",
+            "PNN": "Even faulty targets prove terror networks cannot hide behind civilian roofs.",
+            "MS-NOW": "Rushed single-source intel just inflicted massive diplomatic and moral damage."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hist_18",
+    "category": "HISTORICAL",
+    "historicalInspiration": "1983 Beirut Marine Barracks Bombing",
+    "title": "Vulnerable Compound Perimeter Alert",
+    "briefing": "A vulnerability audit flags our forward peacekeeping battalion living in a single lightly guarded concrete barracks adjacent to a busy public road. Reinforcing or dispersing the compound costs $3B and slows diplomatic presence.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Force Protection Inspector",
+    "speakerRole": "Pentagon IG",
+    "urgency": "CRITICAL",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 4 }],
+    "choices": [
+      {
+        "id": "harden_and_disperse",
+        "label": "Spend $3B immediately to harden & disperse the compound",
+        "subtitle": "Protects troops from vehicle-borne attacks; irritates fiscal hawks.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "budget": -3, "readiness": 6, "legacyScore": 7, "houseApproval": -2 },
+          "tickerMessage": "Pentagon rushes heavy blast barriers and dispersed basing to forward peacekeepers.",
+          "outcomeSummary": "Two weeks later a truck bomb detonates harmlessly against the outer jersey wall.",
+          "networkHeadlines": {
+            "GNN": "New blast barriers credited with saving dozens of lives during attempted bombing.",
+            "PNN": "Investing in troop protection pays dividends immediately when enemies strike.",
+            "MS-NOW": "Proactive IG follow-through breaks a tragic pattern of ignoring warning memos."
+          }
+        }
+      },
+      {
+        "id": "rely_on_local_police",
+        "label": "Keep current posture and trust host-nation roadblocks",
+        "subtitle": "Zero immediate cost; exposes force to devastating surprise attack.",
+        "stance": "POLITICAL",
+        "effect": {
+          "statDeltas": { "budget": 0, "readiness": -9, "publicConfidence": -10, "potusApproval": -8, "legacyScore": -8 },
+          "tickerMessage": "FLASH: Suicide truck bomb breaches lightly guarded forward barracks perimeter.",
+          "outcomeSummary": "A heartbreaking catastrophe forces an immediate nationwide security overhaul.",
+          "networkHeadlines": {
+            "GNN": "TRAGEDY: Investigators uncover ignored security warnings prior to barracks bombing.",
+            "PNN": "Outrage erupts as families demand to know who left troops exposed to threats.",
+            "MS-NOW": "Congressional panel opens brutal inquiry into force-protection negligence."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hist_19",
+    "category": "HISTORICAL",
+    "historicalInspiration": "1999 Operation Allied Force (Kosovo Coalition Friction)",
+    "title": "War by Committee: 19 Allies Vetoing Targets",
+    "briefing": "A joint coalition air campaign is bogging down because allied capitals insist on individually approving every bridge, power node, and command bunker—leaving pilots circling empty skies while civilians remain threatened.",
+    "speakerId": "stakeholder-secstate",
+    "speakerName": "{SEC_STATE}",
+    "speakerRole": "Secretary of State",
+    "urgency": "ELEVATED",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 7 }],
+    "choices": [
+      {
+        "id": "keep_allied_consensus",
+        "label": "Honor strict coalition targeting consensus",
+        "subtitle": "Slower campaign, zero allied defections, rock-solid legality.",
+        "stance": "DOVE",
+        "effect": {
+          "statDeltas": { "alliedTrust": 9, "fatigue": 5, "secStateApproval": 6, "readiness": -2 },
+          "tickerMessage": "Washington keeps coalition unified under joint target-review board.",
+          "outcomeSummary": "Victory takes two extra weeks, yet NATO emerges tighter than ever.",
+          "networkHeadlines": {
+            "GNN": "Coalition consensus keeps 19 capitals aligned despite frustratingly slow air campaign.",
+            "PNN": "You cannot win wars fast when European lawyers veto every serious target.",
+            "MS-NOW": "Shared democratic legitimacy makes the eventual peace settlement unshakeable."
+          }
+        }
+      },
+      {
+        "id": "us_only_package",
+        "label": "Carve out a U.S.-only stealth strike lane",
+        "subtitle": "Faster military results; fractures alliance cohesion.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "readiness": 5, "intel": 5, "alliedTrust": -8, "potusApproval": 5 },
+          "tickerMessage": "U.S. stealth aircraft bypass coalition review to hit key command nodes.",
+          "outcomeSummary": "Adversary radar collapses overnight; European ministers summon ambassadors.",
+          "networkHeadlines": {
+            "GNN": "U.S. goes solo on sensitive targets—allied defense ministers voice quiet fury.",
+            "PNN": "Decisive stealth strikes break the stalemate in 48 hours flat.",
+            "MS-NOW": "Side-stepping coalition partners risks isolating Washington when peacekeepers deploy."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hist_20",
+    "category": "HISTORICAL",
+    "historicalInspiration": "1983 Operation Urgent Fury (Grenada Press Blackout)",
+    "title": "Press Pool Lockout & Live Satellite Backlash",
+    "briefing": "Joint commanders want a total 72-hour journalist blackout around an upcoming island operation to guarantee surprise. GNN, PNN, and MS-NOW bureau chiefs threaten a rare united lawsuit and wall-to-wall hostile coverage.",
+    "speakerId": "stakeholder-house",
+    "speakerName": "Pentagon Press Corps Dean",
+    "speakerRole": "E-Ring Press Room",
+    "urgency": "ROUTINE",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 3 }],
+    "choices": [
+      {
+        "id": "embed_press_pool",
+        "label": "Embed vetted journalists under operational embargo",
+        "subtitle": "Preserves democratic transparency and press goodwill.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "publicConfidence": 7, "legacyScore": 5, "intel": -2, "senateApproval": 4 },
+          "tickerMessage": "Pentagon approves embedded press pool under strict 24-hour tactical embargo.",
+          "outcomeSummary": "Gripping frontline reporting builds bipartisan public confidence.",
+          "networkHeadlines": {
+            "GNN": "Embedded reporters confirm rapid, disciplined execution alongside local civilians.",
+            "PNN": "Unfiltered footage of American troops winning builds overwhelming support at home.",
+            "MS-NOW": "Open press access strengthens democracy even during fast-moving operations."
+          }
+        }
+      },
+      {
+        "id": "total_blackout",
+        "label": "Enforce strict 72-hour media blackout",
+        "subtitle": "Maximizes operational secrecy; sparks raging press revolt.",
+        "stance": "COVERT",
+        "effect": {
+          "statDeltas": { "intel": 5, "publicConfidence": -7, "houseApproval": -3, "impeachmentPressure": 3 },
+          "tickerMessage": "Major networks protest unprecedented 72-hour Pentagon press exclusion.",
+          "outcomeSummary": "Tactical surprise succeeds—yet rumor fills the vacuum on every channel.",
+          "networkHeadlines": {
+            "GNN": "UNPRECEDENTED: Major newsrooms barred from covering active U.S. combat landing.",
+            "PNN": "Operational security comes before ratings—good call keeping cameras back.",
+            "MS-NOW": "When the Pentagon hides operations from taxpayers, suspicion always follows."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hist_21",
+    "category": "HISTORICAL",
+    "historicalInspiration": "1995 Srebrenica & Dayton Peacekeeping Mandate",
+    "title": "Peacekeepers Outgunned at Safe-Zone Border",
+    "briefing": "A fragile ceasefire line guarded by lightly armed peacekeepers is collapsing as armored militias close on a UN 'safe area.' Expanding our mandate lets U.S. airpower shield civilians—but ends our neutrality instantly.",
+    "speakerId": "stakeholder-secstate",
+    "speakerName": "{SEC_STATE}",
+    "speakerRole": "Secretary of State",
+    "urgency": "CRITICAL",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 8 }],
+    "choices": [
+      {
+        "id": "enforce_safe_zone",
+        "label": "Authorize close air support to enforce the safe zone",
+        "subtitle": "Averts humanitarian atrocity; expands risk of drawn-out policing.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "legacyScore": 11, "alliedTrust": 8, "budget": -4, "fatigue": 5 },
+          "tickerMessage": "Coalition jets strike armored columns threatening civilian safe area.",
+          "outcomeSummary": "Militias halt and sign a binding peace framework inside ten days.",
+          "networkHeadlines": {
+            "GNN": "Decisive air intervention halts militia advance on crowded civilian safe zone.",
+            "PNN": "Credible force brought warlords to the negotiating table faster than talk.",
+            "MS-NOW": "Preventing mass atrocities validates international peacekeeping commitments."
+          }
+        }
+      },
+      {
+        "id": "stay_strictly_neutral",
+        "label": "Hold neutrality and confine U.S. jets to recon only",
+        "subtitle": "Avoids entanglement; devastating moral and legacy toll.",
+        "stance": "DOVE",
+        "effect": {
+          "statDeltas": { "legacyScore": -11, "alliedTrust": -8, "publicConfidence": -6 },
+          "tickerMessage": "U.S. refuses air intervention as safe-zone perimeter crumbles overnight.",
+          "outcomeSummary": "Horrific reports trigger a wave of bipartisan outrage and late apologies.",
+          "networkHeadlines": {
+            "GNN": "WORLD IN SHOCK: Safe zone falls while coalition fighters stayed overhead on recon.",
+            "PNN": "Either lead peacekeeping seriously or withdraw—half-measures invite disaster.",
+            "MS-NOW": "Moral failure at the highest level raises permanent shame over inaction."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hist_22",
+    "category": "HISTORICAL",
+    "historicalInspiration": "1991–93 DoD Culture, Retention & Personnel Reform",
+    "title": "Enlistment Drop & Pentagon Culture Clash",
+    "briefing": "Following a televised personnel scandal, military recruiting plunges 18% below target while senior traditionalists clash publicly with Capitol Hill reformers over modernization of service standards.",
+    "speakerId": "stakeholder-senate",
+    "speakerName": "Armed Services Chair",
+    "speakerRole": "U.S. Senate",
+    "urgency": "ROUTINE",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 5 }],
+    "choices": [
+      {
+        "id": "modernize_standards",
+        "label": "Enforce transparent accountability & broaden recruiting",
+        "subtitle": "Short-term friction with old guard, long-term recruitment rebound.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "senateApproval": 6, "publicConfidence": 7, "readiness": 4, "potusApproval": 2 },
+          "tickerMessage": "Pentagon launches sweeping accountability and recruitment modernization directive.",
+          "outcomeSummary": "Retention stabilizes and civic trust in the armed forces climbs sharply.",
+          "networkHeadlines": {
+            "GNN": "Pentagon unveils major culture and retention reforms backed by bipartisan leaders.",
+            "PNN": "Keep focus squarely on combat lethality—not social engineering debates.",
+            "MS-NOW": "Modern standards widen the talent pool and strengthen military accountability."
+          }
+        }
+      },
+      {
+        "id": "pay_bonus_blitz",
+        "label": "Pour $4B into enlistment bonuses; leave rules intact",
+        "subtitle": "Fast recruiting fix without sparking culture-war hearings.",
+        "stance": "POLITICAL",
+        "effect": {
+          "statDeltas": { "budget": -4, "readiness": 5, "senateApproval": -3 },
+          "tickerMessage": "Pentagon boosts signing bonuses by 40% to close recruitment shortfall.",
+          "outcomeSummary": "Quotas rebound in 60 days, though reform lawmakers promise follow-up hearings.",
+          "networkHeadlines": {
+            "GNN": "Cash bonuses stem military recruiting slide as policy reforms remain stalled.",
+            "PNN": "Paying patriots fairly beats chasing Washington headline trends every time.",
+            "MS-NOW": "Throwing cash at bonuses avoids addressing deeper accountability problems."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hist_23",
+    "category": "HISTORICAL",
+    "historicalInspiration": "1991–95 Base Realignment and Closure (BRAC)",
+    "title": "Closing Obsolete Domestic Bases",
+    "briefing": "Pentagon auditors identify 11 aging domestic installations consuming $8B per quarter equivalent in upkeep with minimal strategic value. Closing them unleashes fury from governors and lawmakers whose districts depend on base payrolls.",
+    "speakerId": "stakeholder-house",
+    "speakerName": "Speaker Denise Okafor",
+    "speakerRole": "U.S. House",
+    "urgency": "ROUTINE",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 6 }],
+    "choices": [
+      {
+        "id": "independent_brac",
+        "label": "Convene an independent BRAC commission to cut waste",
+        "subtitle": "Unlocks $8B for modern tech; costs real Capitol Hill skin.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "budget": 8, "legacyScore": 6, "houseApproval": -7, "senateApproval": -4, "pc": -5 },
+          "tickerMessage": "Independent commission targets 11 legacy bases for closure and modernization.",
+          "outcomeSummary": "Painful hometown hearings—yet $8B shifts directly into readiness and tech.",
+          "networkHeadlines": {
+            "GNN": "Lawmakers furious after independent base-closure list hits three key battleground states.",
+            "PNN": "Every dollar wasted on empty hangars is a dollar stolen from frontline deterrence.",
+            "MS-NOW": "Rare nonpartisan governance trims excess infrastructure cleanly."
+          }
+        }
+      },
+      {
+        "id": "spare_bases",
+        "label": "Shelve base closures to preserve Congressional goodwill",
+        "subtitle": "Buys big political favors; locks in chronic sustainment bloat.",
+        "stance": "POLITICAL",
+        "effect": {
+          "statDeltas": { "houseApproval": 8, "senateApproval": 5, "pc": 6, "budget": -3, "legacyScore": -3 },
+          "tickerMessage": "Pentagon pauses domestic base-closure review indefinitely.",
+          "outcomeSummary": "Committee chairs smile warmly; modernization funds get slightly squeezed.",
+          "networkHeadlines": {
+            "GNN": "Pentagon yields to Capitol Hill pressure, halts contentious base-closure round.",
+            "PNN": "Small-town communities saved from sudden economic shock before midterms.",
+            "MS-NOW": "Political survival trumps fiscal stewardship inside the Pentagon budget."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hist_24",
+    "category": "HISTORICAL",
+    "historicalInspiration": "2002–03 Pre-War WMD Raw Intelligence Assessment",
+    "title": "Pressure to Act on 'Slam Dunk' Raw Intel",
+    "briefing": "A single defector codenamed 'Curveball' claims a rival regime is assembling mobile weapons labs. Hawkish White House aides press you to brief Congress that the threat is imminent—even though two senior technical labs flag serious doubts.",
+    "speakerId": "dni-director",
+    "speakerName": "Senior Intelligence Analyst",
+    "speakerRole": "Defense Intelligence Agency",
+    "urgency": "FLASHPOINT",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 8 }],
+    "choices": [
+      {
+        "id": "publish_dissent",
+        "label": "Force the dissenting technical caveats into the briefing",
+        "subtitle": "Enrages impatient hawks; saves the nation from a historic blunder.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "legacyScore": 14, "alliedTrust": 8, "senateApproval": 7, "potusApproval": -8, "pc": -5 },
+          "setFlags": ["hist_wmd_dissent_protected"],
+          "tickerMessage": "SecDef insists dissenting lab warnings remain prominent in intelligence briefing.",
+          "outcomeSummary": "Inspectors later prove the defector fabricated everything. History remembers who held firm.",
+          "networkHeadlines": {
+            "GNN": "BOMBSHELL: Pentagon reveals sharp internal disputes over foreign weapons claims.",
+            "PNN": "Paralysis by analysis! Waiting for perfect certainty risks waking up to disaster.",
+            "MS-NOW": "Honest dissent inside the Pentagon just prevented another catastrophic intelligence failure."
+          }
+        }
+      },
+      {
+        "id": "present_slam_dunk",
+        "label": "Suppress technical footnotes and back the 'slam dunk' brief",
+        "subtitle": "Huge immediate political boost; catastrophic reckoning ahead.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "potusApproval": 10, "pc": 8, "alliedTrust": -12, "legacyScore": -14, "impeachmentPressure": 11 },
+          "setFlags": ["hist_wmd_politicized"],
+          "tickerMessage": "Pentagon briefs Congress citing high confidence in urgent weapons threat.",
+          "outcomeSummary": "War authorization rockets through—followed months later by empty warehouses.",
+          "networkHeadlines": {
+            "GNN": "Administration warns Congress smoking gun cannot wait for inspectors.",
+            "PNN": "United front proves the nation will never gamble with weapons of mass destruction.",
+            "MS-NOW": "Former analysts whisper that crucial doubts were scrubbed from the final briefing."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hist_25",
+    "category": "HISTORICAL",
+    "historicalInspiration": "2011 Operation Neptune Spear (Unilateral Allied-Border Raid)",
+    "title": "Ghost Compound Inside an 'Allied' Border",
+    "briefing": "Space Force and CIA locate a high-value syndicate financier hiding a mile from a major military academy inside a nominal partner country. Warning their government guarantees a leak; striking unannounced risks rupturing bilateral ties.",
+    "speakerId": "cjcs-general",
+    "speakerName": "JSOC Task Force Commander",
+    "speakerRole": "Special Operations Command",
+    "urgency": "FLASHPOINT",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 7 }],
+    "choices": [
+      {
+        "id": "unilateral_stealth_raid",
+        "label": "Launch silent night helicopter raid WITHOUT notifying ally",
+        "subtitle": "High target capture odds; diplomatic hurricane after sunrise.",
+        "stance": "COVERT",
+        "effect": {
+          "statDeltas": { "intel": 14, "legacyScore": 10, "publicConfidence": 9, "alliedTrust": -9, "fatigue": 6 },
+          "tickerMessage": "FLASH: Silent special-ops raid eliminates top syndicate target deep across border.",
+          "outcomeSummary": "Complete tactical surprise—target neutralized, host capital furiously recalls envoy.",
+          "networkHeadlines": {
+            "GNN": "HISTORIC RAID: U.S. commandos strike fortified compound in dead of night.",
+            "PNN": "Justice delivered! No border on Earth shields monsters who attack Americans.",
+            "MS-NOW": "Operational triumph raises razor-sharp questions about sovereignty and allied trust."
+          }
+        }
+      },
+      {
+        "id": "notify_host_nation",
+        "label": "Tip off host intelligence service for a joint raid",
+        "subtitle": "Respects sovereignty; serious risk the target vanishes in hours.",
+        "stance": "DOVE",
+        "effect": {
+          "statDeltas": { "alliedTrust": 8, "secStateApproval": 6, "intel": -6, "potusApproval": -5 },
+          "tickerMessage": "Host forces raid suspected compound after U.S. tip—find empty rooms.",
+          "outcomeSummary": "Bilateral ties glow warmly, though phone taps reveal the target fled 2 hours early.",
+          "networkHeadlines": {
+            "GNN": "Joint raid hits empty compound; officials suspect quiet tip-off compromised mission.",
+            "PNN": "Unforgivable leak! Never tell compromised partners where our target sleeps.",
+            "MS-NOW": "Respecting treaty sovereignty avoids triggering an anti-American backlash."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hist_26",
+    "category": "HISTORICAL",
+    "historicalInspiration": "2022–26 Presidential Drawdown Authority & Munitions Drain",
+    "title": "Allied Munitions Drawdown vs. U.S. Stockpiles",
+    "briefing": "A frontline democratic partner burning 6,000 artillery shells a day begs for an urgent $7B weapons transfer from Pentagon vaults. Army logisticians warn emptying those shelves dips U.S. readiness below Indo-Pacific contingency minimums.",
+    "speakerId": "stakeholder-secstate",
+    "speakerName": "{SEC_STATE}",
+    "speakerRole": "Secretary of State",
+    "urgency": "CRITICAL",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 4 }],
+    "choices": [
+      {
+        "id": "approve_full_drawdown",
+        "label": "Approve full emergency drawdown to hold the front line",
+        "subtitle": "Surges Allied Trust and deterrence; squeezes U.S. stockpiles.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "alliedTrust": 10, "readiness": -6, "budget": -5, "legacyScore": 6, "houseApproval": -3 },
+          "tickerMessage": "Pentagon unlocks massive emergency munitions package for embattled partner.",
+          "outcomeSummary": "Front lines stabilize as U.S. factories scramble to run triple shifts.",
+          "networkHeadlines": {
+            "GNN": "Historic U.S. munitions transfer rushes critical air-defense missiles to frontline.",
+            "PNN": "Peace requires full American magazines too—surge domestic factories immediately.",
+            "MS-NOW": "Supporting democracy abroad strengthens deterrence without deploying U.S. troops."
+          }
+        }
+      },
+      {
+        "id": "half_package_expand_lines",
+        "label": "Send half now; divert $4B to expand U.S. factories",
+        "subtitle": "Balances homeland readiness with steady allied supply.",
+        "stance": "POLITICAL",
+        "effect": {
+          "statDeltas": { "budget": -4, "readiness": 3, "alliedTrust": 3, "senateApproval": 5 },
+          "tickerMessage": "SecDef pairs modest partner aid with multi-year U.S. munitions factory expansion.",
+          "outcomeSummary": "Defense-industrial experts applaud the disciplined two-track math.",
+          "networkHeadlines": {
+            "GNN": "Compromise aid package balances allied desperation with Pentagon reserve floors.",
+            "PNN": "Smart America-First factory boost ensures we never run dry in a Pacific crisis.",
+            "MS-NOW": "Pragmatic industrial policy earns rare bipartisan Senate Armed Services backing."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hist_27",
+    "category": "HISTORICAL",
+    "historicalInspiration": "2023–25 Red Sea Asymmetric Drone Warfare",
+    "title": "$20,000 Drones vs. $2,000,000 Interceptors",
+    "briefing": "Maritime extremists are launching swarms of cheap commercial-grade one-way drones into shipping lanes. Destroyers are batting every drone out of the sky—burning $2M interceptor missiles on $20k targets at an unsustainable clip.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Chief of Naval Operations",
+    "speakerRole": "U.S. Navy",
+    "urgency": "ELEVATED",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 5 }],
+    "choices": [
+      {
+        "id": "field_directed_energy",
+        "label": "Fast-track laser & microwave counter-drone kits ($4B)",
+        "subtitle": "Flips the cost curve permanently; hits short-term treasury.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "budget": -4, "readiness": 7, "legacyScore": 5, "intel": 4 },
+          "tickerMessage": "Navy deploys shipboard directed-energy prototypes against cheap drone swarms.",
+          "outcomeSummary": "Cost-per-shot plunges below $10—adversary attrition math collapses.",
+          "networkHeadlines": {
+            "GNN": "Breakthrough naval lasers knock down cheap attack drones at pennies per shot.",
+            "PNN": "American ingenuity beats asymmetric swarm tactics—field these everywhere now!",
+            "MS-NOW": "Smart acquisition finally breaks the unsustainable missile-cost spiral."
+          }
+        }
+      },
+      {
+        "id": "strike_launch_factories",
+        "label": "Strike the inland drone warehouses directly",
+        "subtitle": "Cheaply stops launches at the source; expands regional conflict.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "defcon": -1, "alliedTrust": -5, "potusApproval": 5, "fatigue": 4, "intel": 5 },
+          "tickerMessage": "Joint strike package hits coastal drone-assembly sheds inside hostile territory.",
+          "outcomeSummary": "Swarm volume halves overnight, though retaliation risks jump inland.",
+          "networkHeadlines": {
+            "GNN": "Air campaign expands inland to choke off maritime drone launch networks.",
+            "PNN": "Stop playing defense against $20k toys—burn the factories building them.",
+            "MS-NOW": "Escalating beyond defensive sea escorts triggers fresh War Powers alarm."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hist_28",
+    "category": "HISTORICAL",
+    "historicalInspiration": "2025–26 Golden Dome / Next-Gen Missile Defense Overruns",
+    "title": "Orbital Missile Shield Hits $12B Cost Overrun",
+    "briefing": "Space Force's flagship continental missile-defense architecture slips 14 months behind schedule while prime contractors demand an extra $12B for orbital interceptors. {POTUS} promised voters an impenetrable shield by Term 2.",
+    "speakerId": "stakeholder-potus",
+    "speakerName": "{POTUS}",
+    "speakerRole": "President of the United States",
+    "urgency": "ELEVATED",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 9 }],
+    "choices": [
+      {
+        "id": "fund_full_shield",
+        "label": "Fund the overrun to keep the flagship schedule alive",
+        "subtitle": "Thrills POTUS; drains budget and alarms fiscal hawks.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "budget": -8, "potusApproval": 8, "houseApproval": -6, "readiness": 4, "alliedTrust": 3 },
+          "tickerMessage": "Pentagon injects emergency $8B bridge funding into orbital missile shield.",
+          "outcomeSummary": "West Wing cheers momentum; House deficit hawks promise sharp hearings.",
+          "networkHeadlines": {
+            "GNN": "Next-gen missile shield absorbs massive cost jump to stay on White House timeline.",
+            "PNN": "Protecting the American homeland has no price tag—build the shield fast.",
+            "MS-NOW": "Watchdogs warn orbital interceptor math echoes Star Wars overspending."
+          }
+        }
+      },
+      {
+        "id": "descope_layered_ground",
+        "label": "Trim orbital ambition and prioritize proven ground batteries",
+        "subtitle": "Saves money and delivers real coverage sooner; annoys POTUS.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "budget": 5, "houseApproval": 7, "senateApproval": 5, "potusApproval": -6, "readiness": 5 },
+          "tickerMessage": "SecDef pivots missile-defense funding toward proven ground-based interceptors.",
+          "outcomeSummary": "Troops get working batteries two years earlier; West Wing bristles quietly.",
+          "networkHeadlines": {
+            "GNN": "Pentagon reins in soaring missile-defense overrun with pragmatic ground-first pivot.",
+            "PNN": "Scaling back space defense risks falling behind rival hypersonic weapons.",
+            "MS-NOW": "Rare fiscal realism keeps taxpayer cash tied to tested, working hardware."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hist_29",
+    "category": "HISTORICAL",
+    "historicalInspiration": "2024–26 Project Pele Microreactors & Contested Logistics",
+    "title": "Vulnerable Fuel Convoys & Base Microreactors",
+    "briefing": "Contested logistics simulations reveal our forward Pacific bases rely on diesel tankers that would last just 11 days under blockade. Engineers offer transportable nuclear microreactors—sparking local protest and regulatory battles.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Deputy Assistant SecDef, Energy",
+    "speakerRole": "Pentagon Installations & Energy",
+    "urgency": "ROUTINE",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 6 }],
+    "choices": [
+      {
+        "id": "deploy_microreactors",
+        "label": "Deploy transportable microreactors to island hubs",
+        "subtitle": "Hardens endurance dramatically; sparks local environmental friction.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "budget": -3, "readiness": 8, "alliedTrust": -3, "legacyScore": 5 },
+          "tickerMessage": "Pentagon clears pilot nuclear microreactors for austere forward airbases.",
+          "outcomeSummary": "Power autonomy leaps from 11 days to 3 years without fuel tankers.",
+          "networkHeadlines": {
+            "GNN": "Mobile nuclear reactors spark debate over base resilience vs. local safety.",
+            "PNN": "Energy-independent bases starve adversary blockade strategies completely.",
+            "MS-NOW": "Environmental advocates demand full public oversight on mobile reactors."
+          }
+        }
+      },
+      {
+        "id": "expand_tanker_escorts",
+        "label": "Keep conventional fuel & add hardened escort tankers",
+        "subtitle": "Zero regulatory protests; locks in long-term convoy vulnerability.",
+        "stance": "POLITICAL",
+        "effect": {
+          "statDeltas": { "budget": -2, "alliedTrust": 4, "fatigue": 3 },
+          "tickerMessage": "DoD delays mobile nuclear pilot, expands conventional fuel-tanker fleet.",
+          "outcomeSummary": "Host communities applaud, though logisticians flag persistent risk.",
+          "networkHeadlines": {
+            "GNN": "Pentagon shelves base microreactor expansion after host-nation safety pushback.",
+            "PNN": "Long vulnerable fuel lines remain our Achilles heel in a Pacific fight.",
+            "MS-NOW": "Respecting local allied concerns keeps key basing agreements intact."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hist_30",
+    "category": "HISTORICAL",
+    "historicalInspiration": "2023–26 Replicator Initiative & Lethal Autonomy ROE",
+    "title": "Human-in-the-Loop Drone Swarm Debate",
+    "briefing": "Jammed communications over {REGION} mean autonomous loitering drones lose contact with operators 40% of the time. Commanders ask to waive 'human-in-the-loop' firing rules so AI software can select high-confidence radar targets automatically.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Director, Defense Innovation Unit",
+    "speakerRole": "Pentagon Autonomy Office",
+    "urgency": "CRITICAL",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 8 }],
+    "choices": [
+      {
+        "id": "keep_human_gate",
+        "label": "Enforce ironclad human authorization on lethal strikes",
+        "subtitle": "Protects Law of Armed Conflict & allies; slightly slower kill chain.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "legacyScore": 10, "alliedTrust": 7, "senateApproval": 6, "readiness": -2 },
+          "tickerMessage": "Pentagon reaffirms strict human-in-the-loop firing gate for autonomous drones.",
+          "outcomeSummary": "Global ethicists cheer even as swarm engineers hunt faster resilient links.",
+          "networkHeadlines": {
+            "GNN": "Pentagon rejects fully autonomous lethal authority despite heavy jamming threats.",
+            "PNN": "Will adversaries follow polite ethics rules if war breaks out tomorrow?",
+            "MS-NOW": "Crucial moral guardrail prevents runaway AI escalation on the battlefield."
+          }
+        }
+      },
+      {
+        "id": "grant_jammed_waiver",
+        "label": "Authorize automated engagement ONLY in jammed zones",
+        "subtitle": "Lethal edge against radar jamming; huge escalation and liability risk.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "readiness": 8, "alliedTrust": -8, "publicConfidence": -7, "impeachmentPressure": 6 },
+          "tickerMessage": "Classified ROE update permits autonomous strike mode under active EW jamming.",
+          "outcomeSummary": "Enemy air defenses melt—until a civilian radar truck gets misidentified.",
+          "networkHeadlines": {
+            "GNN": "EXCLUSIVE: New Pentagon directive allows AI drones to fire without human click.",
+            "PNN": "Fighting jammed networks with jammed tactics hands adversaries the battlefield.",
+            "MS-NOW": "Dangerous crossing of ethical red line demands emergency Senate legislation."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hist_31",
+    "category": "HISTORICAL",
+    "historicalInspiration": "2010–25 Stuxnet & Cyber Zero-Day Disclosure",
+    "title": "Hoard the Zero-Day or Patch the Grid?",
+    "briefing": "Cyber Command discovers a devastating software flaw lurking inside critical industrial routers used by both a hostile syndicate AND half of America's municipal water utilities. Disclosing it saves citizens at home—while killing a top-secret offensive weapon.",
+    "speakerId": "dni-director",
+    "speakerName": "Commander, U.S. Cyber Command",
+    "speakerRole": "CYBERCOM / NSA",
+    "urgency": "CRITICAL",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 5 }],
+    "choices": [
+      {
+        "id": "disclose_and_patch",
+        "label": "Disclose flaw immediately to patch civilian infrastructure",
+        "subtitle": "Defends homeland grid & wins trust; sacrifices covert cyber edge.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "publicConfidence": 8, "alliedTrust": 6, "legacyScore": 8, "intel": -5 },
+          "tickerMessage": "NSA discloses critical router vulnerability, triggering emergency global patch.",
+          "outcomeSummary": "Utilities patch cleanly before criminal gangs can weaponize the bug.",
+          "networkHeadlines": {
+            "GNN": "Emergency cybersecurity patch saves water and power grids across allied cities.",
+            "PNN": "Good defense matters—now build replacement offensive cyber tools twice as sharp.",
+            "MS-NOW": "Putting civilian safety ahead of spycraft hoarding is a landmark victory."
+          }
+        }
+      },
+      {
+        "id": "retain_weapon",
+        "label": "Classify and keep exploiting the zero-day operationally",
+        "subtitle": "Major intel windfall—until a rival leaks the exploit globally.",
+        "stance": "COVERT",
+        "effect": {
+          "statDeltas": { "intel": 11, "publicConfidence": -7, "houseApproval": -5, "impeachmentPressure": 4 },
+          "tickerMessage": "Classified cyber operation drains hostile network before global exploit leaks.",
+          "outcomeSummary": "Brilliant covert harvest followed by frantic overnight ransomware fallout.",
+          "networkHeadlines": {
+            "GNN": "Leaked spy exploit paralyzes hospitals worldwide—finger points to Pentagon vault.",
+            "PNN": "Offensive cyber ops crippled terror command nodes for months before leak.",
+            "MS-NOW": "Hoarding known flaws that endanger American towns is indefensible."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hist_32",
+    "category": "HISTORICAL",
+    "historicalInspiration": "2020–26 Pacific Deterrence vs. Carrier Vulnerability",
+    "title": "Wargame Sinks Two Carriers in Twelve Minutes",
+    "briefing": "A classified wargame leak shows long-range hypersonic anti-ship missiles overwhelming surface carrier groups inside contested coastal arcs. Traditionalists defend the $13B supercarrier; reformers demand shifting funds into stealth subs and mobile islands.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Director, Net Assessment",
+    "speakerRole": "Pentagon Strategy Office",
+    "urgency": "ELEVATED",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 7 }],
+    "choices": [
+      {
+        "id": "pivot_distributed_subs",
+        "label": "Shift $6B toward stealth submarines & dispersed launchers",
+        "subtitle": "Modernizes deterrence posture; triggers naval shipyard outcry.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "readiness": 7, "intel": 5, "houseApproval": -4, "legacyScore": 6 },
+          "tickerMessage": "Pentagon accelerates submarine and distributed coastal-missile pivot.",
+          "outcomeSummary": "Rival planners scramble to counter silent undersea threats.",
+          "networkHeadlines": {
+            "GNN": "Leaked wargame sparks historic shift away from vulnerable big-deck concentration.",
+            "PNN": "Don't retire American sea power—upgrade carriers with hypersonic defense instead.",
+            "MS-NOW": "Updating Cold War procurement math shows genuine strategic honesty."
+          }
+        }
+      },
+      {
+        "id": "upgrade_carrier_defenses",
+        "label": "Keep carrier fleet central & buy layered missile shields",
+        "subtitle": "Preserves unmatched global projection and shipyard coalition.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "budget": -5, "houseApproval": 6, "alliedTrust": 5, "readiness": 3 },
+          "tickerMessage": "Navy adds $5B hypersonic defense package to preserve carrier strike supremacy.",
+          "outcomeSummary": "Allies cheer the visible flat-top presence anchoring vital trade lanes.",
+          "networkHeadlines": {
+            "GNN": "Pentagon reaffirms carrier strike groups as backbone of global power projection.",
+            "PNN": "Nothing projects American deterrence like 100,000 tons of sovereign steel.",
+            "MS-NOW": "Critics wonder if expensive upgrades truly outpace cheaper anti-ship missiles."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hist_33",
+    "category": "HISTORICAL",
+    "historicalInspiration": "2021 Kabul Airlift & Withdrawal Deadline",
+    "title": "Hard Withdrawal Date vs. Deteriorating Airfield",
+    "briefing": "A treaty-mandated exit deadline looms in 10 days as local security forces melt away unexpectedly. Generals urge a brief pause and 3,000 extra troops to secure perimeter gates; West Wing political aides demand zero extension past the promised date.",
+    "speakerId": "stakeholder-potus",
+    "speakerName": "{POTUS}",
+    "speakerRole": "President of the United States",
+    "urgency": "FLASHPOINT",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 11 }],
+    "choices": [
+      {
+        "id": "surge_hold_gate",
+        "label": "Convince POTUS to extend 14 days & surge perimeter troops",
+        "subtitle": "Orderly extraction and higher legacy; short-term political friction.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "alliedTrust": 9, "legacyScore": 9, "potusApproval": -5, "fatigue": 6, "budget": -3 },
+          "tickerMessage": "White House grants 14-day operational extension for orderly airfield withdrawal.",
+          "outcomeSummary": "Allied diplomats and partners clear manifests without gate chaos.",
+          "networkHeadlines": {
+            "GNN": "Extra security surge stabilizes airfield perimeter as evacuation flights accelerate.",
+            "PNN": "Generals win time on the ground to get our people out with dignity.",
+            "MS-NOW": "Putting operational safety above political calendar dates avoids disaster."
+          }
+        }
+      },
+      {
+        "id": "hold_hard_deadline",
+        "label": "Enforce hard political exit date at all costs",
+        "subtitle": "Ends foreign presence immediately; searing optics & Allied Trust crash.",
+        "stance": "POLITICAL",
+        "effect": {
+          "statDeltas": { "potusApproval": 2, "publicConfidence": -11, "alliedTrust": -12, "senateApproval": -8, "legacyScore": -10 },
+          "tickerMessage": "Final transport departs under chaotic deadline; Congress announces hearings.",
+          "outcomeSummary": "The war ends on schedule—leaving scars on credibility for a generation.",
+          "networkHeadlines": {
+            "GNN": "CHAOS AT THE GATES: Final evacuation ends under dramatic midnight deadline.",
+            "PNN": "Historic embarrassment—how did Pentagon planners ignore warning signs?",
+            "MS-NOW": "Bipartisan Senate committee summons top officials for searing accountability probe."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hist_34",
+    "category": "HISTORICAL",
+    "historicalInspiration": "2022–26 Commercial OSINT Satellite Transparency",
+    "title": "Civilian Satellites Live-Stream Our Covert Staging",
+    "briefing": "A commercial imaging startup just posted crystal-clear photos of our 'secret' forward bomber staging strip onto social media 24 hours before a scheduled deterrence exercise—giving adversaries exact tail numbers and munitions loads.",
+    "speakerId": "dni-director",
+    "speakerName": "National Geospatial Director",
+    "speakerRole": "NGA / Space Force",
+    "urgency": "ROUTINE",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 4 }],
+    "choices": [
+      {
+        "id": "buy_shutter_rights",
+        "label": "Sign commercial 'shutter-control' buyout contract ($2B)",
+        "subtitle": "Restores operational surprise legally without censoring citizens.",
+        "stance": "COVERT",
+        "effect": {
+          "statDeltas": { "budget": -2, "intel": 7, "readiness": 3 },
+          "tickerMessage": "Pentagon acquires priority commercial satellite imagery blackout rights.",
+          "outcomeSummary": "Adversaries lose free targeting feeds while firms stay cooperative.",
+          "networkHeadlines": {
+            "GNN": "DoD signs major exclusive imagery pact to mask sensitive forward deployments.",
+            "PNN": "Smart opsec—stop handing hostile powers free overhead maps of our jets.",
+            "MS-NOW": "Commercial deals raise quiet transparency concerns among open-source analysts."
+          }
+        }
+      },
+      {
+        "id": "embrace_visibility",
+        "label": "Use the publicity intentionally as open deterrence messaging",
+        "subtitle": "Free signaling power; forces units to shift dispersal sites.",
+        "stance": "POLITICAL",
+        "effect": {
+          "statDeltas": { "alliedTrust": 5, "pc": 4, "fatigue": 2 },
+          "tickerMessage": "Pentagon leans into public satellite images as visible deterrence signal.",
+          "outcomeSummary": "Adversary papers nervously front-page the bomber surge; no cash spent.",
+          "networkHeadlines": {
+            "GNN": "Public satellite snaps show unmistakable surge of heavy bombers near hotspot.",
+            "PNN": "Let them see what's parked on the runway—deterrence works best in daylight.",
+            "MS-NOW": "Radical OSINT openness reshapes classic secrecy habits at the Pentagon."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "hist_35",
+    "category": "HISTORICAL",
+    "historicalInspiration": "2024–26 Arctic Security Strategy & Icebreaker Gap",
+    "title": "Polar Chokepoint & The Icebreaker Gap",
+    "briefing": "Melting sea routes open a brand-new strategic shipping lane across the High North. Rival powers operate 40 heavy icebreakers; the U.S. has two—and one just suffered an engine fire mid-patrol near undersea defense cables.",
+    "speakerId": "cjcs-general",
+    "speakerName": "NORTHCOM Commander",
+    "speakerRole": "U.S. Northern Command",
+    "urgency": "ELEVATED",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 6 }],
+    "choices": [
+      {
+        "id": "allied_icebreaker_pact",
+        "label": "Co-build polar icebreakers with Canada & Nordic allies ($4B)",
+        "subtitle": "Closes Arctic gap fast and locks in NATO northern flank trust.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "budget": -4, "alliedTrust": 9, "readiness": 5, "intel": 4 },
+          "tickerMessage": "Joint allied shipyard pact launches accelerated heavy polar icebreaker fleet.",
+          "outcomeSummary": "Northern allies cheer as new radar and patrol coverage comes online.",
+          "networkHeadlines": {
+            "GNN": "Historic Arctic shipbuilding pact pools allied yards to counter polar rivalry.",
+            "PNN": "Good partnership—just ensure American workers still control key steel lines.",
+            "MS-NOW": "Multilateral defense industrial cooperation stretches every taxpayer dollar."
+          }
+        }
+      },
+      {
+        "id": "us_shipyard_only",
+        "label": "Mandate 100% domestic build—accept 4-year delay",
+        "subtitle": "Cheers Congressional shipyards; leaves polar gap open longer.",
+        "stance": "POLITICAL",
+        "effect": {
+          "statDeltas": { "budget": -3, "houseApproval": 6, "alliedTrust": -3, "readiness": -2 },
+          "tickerMessage": "Pentagon mandates strictly domestic icebreaker construction schedule.",
+          "outcomeSummary": "Domestic steelworkers celebrate while rivals test Arctic routes unchallenged.",
+          "networkHeadlines": {
+            "GNN": "Domestic build mandate delays desperately needed polar patrol fleet by four years.",
+            "PNN": "Keeping strategic shipbuilding inside U.S. borders protects sovereignty.",
+            "MS-NOW": "Protectionist rules slow urgent Arctic readiness in a warming world."
+          }
+        }
+      }
+    ]
+  }
+]
