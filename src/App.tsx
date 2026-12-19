@@ -61,6 +61,7 @@ import {
   type AppSettings,
   type TickerSpeed,
 } from './ui/SettingsModal';
+import { FieldManualModal } from './ui/FieldManualModal';
 import { playWarRoomSfx } from './ui/audioSfx';
 
 type MobileTab = 'MAP' | 'DOSSIERS' | 'BRANCHES' | 'WASHINGTON';
@@ -136,6 +137,7 @@ export default function App() {
   const [showLiveOpModal, setShowLiveOpModal] = useState(false);
   const [showSaveModal, setShowSaveModal] = useState(false);
   const [showSettingsModal, setShowSettingsModal] = useState(false);
+  const [showFieldManual, setShowFieldManual] = useState(false);
   const [toastBanner, setToastBanner] = useState<string | null>(null);
 
   // Sync theme attribute & CSS ticker speed + persist settings
@@ -413,7 +415,10 @@ export default function App() {
         theme={settings.theme}
         onToggleTheme={handleToggleTheme}
         onGoHome={handleGoHome}
-        onOpenFieldManual={() => setToastBanner('SecDef Field Manual loading in Phase B.')}
+        onOpenFieldManual={() => {
+          playWarRoomSfx('click', settings.sfxEnabled);
+          setShowFieldManual(true);
+        }}
         onOpenSettings={() => setShowSettingsModal(true)}
         onAdvanceWeek={handleAdvanceWeek}
         onInspectSystemPill={(id) => {
@@ -577,6 +582,14 @@ export default function App() {
             setPitchModal({ open: true, regionId: regId, opType: 'SPACE_RECON' });
           }}
           onLobbyAumf={handleLobbyAumf}
+        />
+      )}
+
+      {/* SECDEF FIELD MANUAL & 3-STEP QUICK-START TOUR */}
+      {showFieldManual && (
+        <FieldManualModal
+          state={state}
+          onClose={() => setShowFieldManual(false)}
         />
       )}
 
