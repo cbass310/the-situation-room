@@ -306,32 +306,52 @@ interface DilemmaModalProps {
 export function DilemmaModal({ state, event, onChoose }: DilemmaModalProps) {
   const dossier = getDossier(state.identities, event.speakerId);
   const isFlashpoint = event.urgency === 'FLASHPOINT';
+  const isBlackSwan = Boolean(event.isBlackSwan);
+  const isHistorical = Boolean(event.historicalInspiration);
 
   return (
     <div className="fixed inset-0 z-50 bg-black/82 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
       <div
         className={`max-w-2xl w-full max-h-[92dvh] overflow-y-auto rounded-lg border shadow-2xl ${
-          isFlashpoint
+          isBlackSwan
+            ? 'border-fuchsia-400/90 bg-[#140B1A]'
+            : isFlashpoint
             ? 'border-[#FF3B30] bg-[#130C0F]'
+            : isHistorical
+            ? 'border-amber-400/70 bg-[#13110C]'
             : event.urgency === 'CRITICAL'
             ? 'border-[#FFB000]/70 bg-[#10131B]'
             : 'border-[#232B3A] bg-[#10131B]'
         }`}
       >
         <div
-          className={`px-4 py-3 border-b flex items-center justify-between gap-2 ${
-            isFlashpoint
+          className={`px-4 py-3 border-b flex flex-wrap items-center justify-between gap-2 ${
+            isBlackSwan
+              ? 'border-fuchsia-400/50 bg-fuchsia-500/15'
+              : isFlashpoint
               ? 'border-[#FF3B30]/50 bg-[#FF3B30]/15'
+              : isHistorical
+              ? 'border-amber-400/40 bg-amber-500/10'
               : 'border-[#232B3A] bg-[#151A24]'
           }`}
         >
-          <div className="flex items-center gap-2 font-mono text-xs font-bold">
+          <div className="flex flex-wrap items-center gap-2 font-mono text-xs font-bold">
             {isFlashpoint ? (
-              <ShieldAlert className="w-4 h-4 text-[#FF3B30] animate-pulse" />
+              <ShieldAlert className={`w-4 h-4 animate-pulse ${isBlackSwan ? 'text-fuchsia-300' : 'text-[#FF3B30]'}`} />
             ) : (
-              <Radio className="w-4 h-4 text-[#FFB000]" />
+              <Radio className={`w-4 h-4 ${isBlackSwan ? 'text-fuchsia-300 animate-pulse' : 'text-[#FFB000]'}`} />
             )}
-            <span className={isFlashpoint ? 'text-[#FF3B30]' : 'text-[#FFB000]'}>
+            {isBlackSwan && (
+              <span className="px-1.5 py-0.5 rounded bg-fuchsia-500/25 border border-fuchsia-300/70 text-fuchsia-200 text-[10px] tracking-wider">
+                [ BLACK SWAN ]
+              </span>
+            )}
+            {isHistorical && (
+              <span className="px-1.5 py-0.5 rounded bg-amber-500/20 border border-amber-400/60 text-amber-200 text-[10px] tracking-wider">
+                HISTORICAL ARCHIVE
+              </span>
+            )}
+            <span className={isBlackSwan ? 'text-fuchsia-200' : isFlashpoint ? 'text-[#FF3B30]' : 'text-[#FFB000]'}>
               {event.category} // {event.urgency}
               {event.stage ? ` · STAGE ${event.stage}/5` : ''}
             </span>
@@ -345,7 +365,7 @@ export function DilemmaModal({ state, event, onChoose }: DilemmaModalProps) {
               dossier={dossier}
               fallbackName={event.speakerName}
               size="lg"
-              accentHex={isFlashpoint ? '#FF3B30' : '#FFB000'}
+              accentHex={isBlackSwan ? '#E879F9' : isFlashpoint ? '#FF3B30' : '#FFB000'}
             />
             <div className="min-w-0">
               <div className="font-mono text-xs text-[#33FF66] font-bold">
@@ -355,6 +375,11 @@ export function DilemmaModal({ state, event, onChoose }: DilemmaModalProps) {
               <h3 className="font-display text-2xl font-bold uppercase tracking-wide text-white mt-0.5">
                 {event.title}
               </h3>
+              {event.historicalInspiration && (
+                <div className="font-mono text-[10px] text-amber-300/90 mt-0.5">
+                  INSPIRED BY: {event.historicalInspiration}
+                </div>
+              )}
             </div>
           </div>
 

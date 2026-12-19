@@ -213,6 +213,28 @@ export function selectEligibleDilemmas(
   return pool.filter((e) => isDilemmaEligible(e, stats, state));
 }
 
+export function countWildcardsInTerm(
+  pool: readonly DilemmaEvent[],
+  state: RpgBranchingState,
+  termStartWeek: number
+): number {
+  const wildcardIds = new Set(pool.filter((e) => e.isBlackSwan).map((e) => e.id));
+  return state.history.filter(
+    (rec) => rec.week >= termStartWeek && wildcardIds.has(rec.eventId)
+  ).length;
+}
+
+export function selectEligibleWildcards(
+  pool: readonly DilemmaEvent[],
+  stats: Record<string, number>,
+  state: RpgBranchingState,
+  termStartWeek: number,
+  maxPerTerm = 3
+): DilemmaEvent[] {
+  if (countWildcardsInTerm(pool, state, termStartWeek) >= maxPerTerm) return [];
+  return pool.filter((e) => Boolean(e.isBlackSwan) && isDilemmaEligible(e, stats, state));
+}
+
 export interface ResolveDilemmaResult {
   nextState: RpgBranchingState;
   choice: DilemmaChoice;

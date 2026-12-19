@@ -1,0 +1,741 @@
+[
+  {
+    "id": "swan_01",
+    "category": "BLACK SWAN",
+    "isBlackSwan": true,
+    "title": "The Rogue Tech Billionaire",
+    "briefing": "Minutes before a {BRANCH} operation near {REGION}, a private mega-constellation CEO posts that he is throttling satellite bandwidth over the combat zone 'to discourage escalation' unless the Pentagon signs a $4B sole-source defense contract by midnight.",
+    "speakerId": "stakeholder-potus",
+    "speakerName": "{POTUS}",
+    "speakerRole": "President of the United States",
+    "urgency": "CRITICAL",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 4 }],
+    "choices": [
+      {
+        "id": "invoke_dpa",
+        "label": "Invoke Defense Production Act to seize orbital relay control",
+        "subtitle": "Sends an unmistakable message on sovereignty; sparks fierce legal & market shock.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "readiness": 6, "legacyScore": 8, "pc": -5, "houseApproval": 4, "publicConfidence": 5 },
+          "setFlags": ["swan_dpa_invoked"],
+          "tickerMessage": "BLACK SWAN: Pentagon invokes Defense Production Act over private satellite network.",
+          "outcomeSummary": "Links snap back online inside 18 minutes; tech stocks swing wildly as lawyers mobilize.",
+          "networkHeadlines": {
+            "GNN": "BREAKING: Federal emergency order takes temporary control of billionaire's satellite grid.",
+            "PNN": "Government strong-arming American innovators chills the private space race!",
+            "MS-NOW": "No private CEO gets a personal veto over U.S. national security operations."
+          }
+        }
+      },
+      {
+        "id": "pay_sole_source",
+        "label": "Quietly sign the $4B priority contract overnight",
+        "subtitle": "Restores instant encrypted bandwidth; drains treasury and invites IG fury.",
+        "stance": "POLITICAL",
+        "effect": {
+          "statDeltas": { "budget": -4, "intel": 7, "readiness": 4, "senateApproval": -6, "legacyScore": -5 },
+          "tickerMessage": "Pentagon signs emergency $4B commercial satellite agreement amid blackout scare.",
+          "outcomeSummary": "Comms roar back at peak speed, though Senators demand closed-door hearings.",
+          "networkHeadlines": {
+            "GNN": "Pentagon writes massive emergency check after orbital bandwidth standoff.",
+            "PNN": "Move fast and secure the high ground—commercial tech wins modern wars.",
+            "MS-NOW": "Outrageous shakedown sets terrifying precedent for privatized warfare."
+          }
+        }
+      },
+      {
+        "id": "fallback_military_sats",
+        "label": "Cut ties and reroute strictly onto legacy military satellites",
+        "subtitle": "Protects taxpayer cash and sovereignty; temporary recon lag.",
+        "stance": "DOVE",
+        "effect": {
+          "statDeltas": { "intel": -5, "fatigue": 5, "alliedTrust": 4, "legacyScore": 5 },
+          "tickerMessage": "Pentagon abandons disputed commercial constellation, pivots to sovereign military orbit.",
+          "outcomeSummary": "Bandwidth narrows for a week, but no billionaire can hold a command deck hostage.",
+          "networkHeadlines": {
+            "GNN": "DoD shifts theater operations back to hardened military satellites after CEO clash.",
+            "PNN": "Outdated federal sats leave troops lagging—fix Space Force redundancy now.",
+            "MS-NOW": "Smart independence ensures critical defense comms stay under public control."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "swan_02",
+    "category": "BLACK SWAN",
+    "isBlackSwan": true,
+    "title": "Viral Deepfake Launch Order",
+    "briefing": "A hyper-realistic AI video showing {POTUS} ordering a preemptive strike goes viral across GNN, PNN, and global markets. Stock exchanges trip circuit breakers, foreign defense ministers jam your hotlines, and DEFCON wobbles for 48 terrifying hours.",
+    "speakerId": "dni-director",
+    "speakerName": "Director of National Intelligence",
+    "speakerRole": "National Security Council",
+    "urgency": "FLASHPOINT",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 5 }],
+    "choices": [
+      {
+        "id": "live_joint_briefing",
+        "label": "Stage immediate live joint briefing with {POTUS} & allies",
+        "subtitle": "Kills market panic and reassures capitals fast; exposes deepfake gaps.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "publicConfidence": 8, "alliedTrust": 7, "legacyScore": 7, "pc": 4 },
+          "tickerMessage": "LIVE: President and SecDef debunk viral AI deepfake strike order on global air.",
+          "outcomeSummary": "Markets rebound 4% in an hour as NATO capitals exhale.",
+          "networkHeadlines": {
+            "GNN": "DEVELOPING: White House proves viral launch clip is synthetic foreign disinformation.",
+            "PNN": "Information warfare just hit prime time—hunt down the server farm behind it!",
+            "MS-NOW": "Rapid transparent verification stops synthetic panic before catastrophe strikes."
+          }
+        }
+      },
+      {
+        "id": "counter_cyber_trace",
+        "label": "Launch aggressive covert cyber counter-strike on origin servers",
+        "subtitle": "Neutralizes troll farm permanently; risks escalating attribution fight.",
+        "stance": "COVERT",
+        "effect": {
+          "statDeltas": { "intel": 9, "defcon": -1, "potusApproval": 5, "alliedTrust": -4 },
+          "tickerMessage": "Unexplained blackouts hit foreign disinformation server clusters after deepfake hoax.",
+          "outcomeSummary": "Botnets go dark overnight, though Moscow and Beijing summon ambassadors.",
+          "networkHeadlines": {
+            "GNN": "Sources tie sudden overseas server outage to Pentagon retaliation for AI hoax.",
+            "PNN": "Finally! Hit information terrorists right in their keyboards.",
+            "MS-NOW": "Unilateral offensive cyber strike without briefing allies risks blind escalation."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "swan_03",
+    "category": "BLACK SWAN",
+    "isBlackSwan": true,
+    "title": "Private Mercenary Mutiny",
+    "briefing": "A ruthless foreign-backed private military company just turned on its own sponsors, seized two regional airfields, and started rolling armored trucks toward a nuclear-adjacent capital. Space Force watches the convoy stretch 18 miles long.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Chairman, Joint Chiefs",
+    "speakerRole": "Pentagon Tank",
+    "urgency": "FLASHPOINT",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 6 }],
+    "choices": [
+      {
+        "id": "stay_hands_off",
+        "label": "Hands off — monitor strictly from orbit and avoid blame",
+        "subtitle": "Prevents enemy propaganda blaming Washington; lets chaos burn.",
+        "stance": "DOVE",
+        "effect": {
+          "statDeltas": { "alliedTrust": 4, "intel": 8, "legacyScore": 4, "pc": 2 },
+          "tickerMessage": "Pentagon enforces strict non-interference order as foreign mercenary mutiny unfolds.",
+          "outcomeSummary": "Rival security forces cannibalize each other while U.S. sensors collect goldmine intel.",
+          "networkHeadlines": {
+            "GNN": "Chaos abroad as rogue mercenary column advances toward capital; U.S. watches quietly.",
+            "PNN": "Smart restraint—never interrupt an adversary while they dismantle themselves.",
+            "MS-NOW": "Discipline prevents U.S. fingerprints from turning a coup into anti-American rally."
+          }
+        }
+      },
+      {
+        "id": "feed_covert_intel",
+        "label": "Covertly feed mutineers air-defense gap data",
+        "subtitle": "Weakens rival regime massively; explosive blowback if exposed.",
+        "stance": "COVERT",
+        "effect": {
+          "statDeltas": { "intel": 12, "defcon": -1, "alliedTrust": -7, "secStateApproval": -5 },
+          "tickerMessage": "Rogue mercenaries slip suspiciously cleanly past two major radar belts.",
+          "outcomeSummary": "Rival regime suffers historic humiliation—and begins accusing Washington.",
+          "networkHeadlines": {
+            "GNN": "Unverified claims allege foreign intel nudged mercenary march toward capital.",
+            "PNN": "Keeping rival tyrants paranoid at home means less trouble for our allies.",
+            "MS-NOW": "Playing footsie with brutal warlords inside nuclear borders is reckless."
+          }
+        }
+      },
+      {
+        "id": "loose_nuke_standby",
+        "label": "Alert allied counter-proliferation teams to secure loose nukes",
+        "subtitle": "Expensive surge readiness, gold-standard global responsibility.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "budget": -3, "fatigue": 5, "alliedTrust": 9, "legacyScore": 9 },
+          "tickerMessage": "NATO activates precautionary nuclear-security monitoring amid mercenary mutiny.",
+          "outcomeSummary": "Storage bunkers hold cleanly and world leaders commend your cool contingency plan.",
+          "networkHeadlines": {
+            "GNN": "U.S. and allies quietly surge nuclear-security monitors during foreign mutiny.",
+            "PNN": "Loose warheads are the ultimate nightmare—glad the Pentagon stayed alert.",
+            "MS-NOW": "Responsible crisis stewardship puts global nonproliferation first."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "swan_04",
+    "category": "BLACK SWAN",
+    "isBlackSwan": true,
+    "title": "Undersea Cable Blackout",
+    "briefing": "Unidentified deep-sea submersibles simultaneously sever three transoceanic fiber-optic cables on the seabed. Allied banking clears lag 60%, civilian internet stalls across two continents, and Space Force ground relays drop to emergency backups.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Chief of Naval Operations",
+    "speakerRole": "U.S. Navy Submarine Force",
+    "urgency": "CRITICAL",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 4 }],
+    "choices": [
+      {
+        "id": "surge_sub_hunter",
+        "label": "Deploy attack subs & repair ships under naval escort",
+        "subtitle": "Secures the seabed and restores global finance swiftly.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "budget": -4, "alliedTrust": 9, "fatigue": 6, "readiness": 4, "intel": 6 },
+          "tickerMessage": "U.S. Navy rushes seabed repair flotilla and anti-submarine patrols to severed cables.",
+          "outcomeSummary": "Two trunk lines splice back online inside 72 hours; hostile shadow-sub retreats.",
+          "networkHeadlines": {
+            "GNN": "BREAKING: Suspected sabotage severs three undersea cables linking financial hubs.",
+            "PNN": "Sink any hostile sub caught tampering with Western seabed infrastructure!",
+            "MS-NOW": "Joint allied repair effort exposes years of underinvestment in undersea resilience."
+          }
+        }
+      },
+      {
+        "id": "shift_to_orbital_mesh",
+        "label": "Reroute critical traffic onto encrypted orbital mesh ($3B)",
+        "subtitle": "Bypasses vulnerable oceans; pricey emergency lease.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "budget": -3, "publicConfidence": 6, "readiness": 5 },
+          "tickerMessage": "Pentagon reroutes allied command and banking data across orbital backup mesh.",
+          "outcomeSummary": "Zero downtime for critical systems while investigators map the seabed culprits.",
+          "networkHeadlines": {
+            "GNN": "Orbital backup network keeps banks and military relays humming after cable cut.",
+            "PNN": "Redundant space comms just paid for themselves ten times over.",
+            "MS-NOW": "Smart crisis engineering prevents widespread panic across global markets."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "swan_05",
+    "category": "BLACK SWAN",
+    "isBlackSwan": true,
+    "title": "NORAD Orbital Anomaly",
+    "briefing": "An unidentified high-altitude craft drifts lazily across U.S. ICBM missile fields in the northern Plains at 68,000 feet. PNN screams to splash it live on television; Space Force pleads to hold fire 48 hours to harvest its encrypted telemetry.",
+    "speakerId": "cjcs-general",
+    "speakerName": "NORAD Watch Commander",
+    "speakerRole": "Cheyenne Mountain",
+    "urgency": "ELEVATED",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 3 }],
+    "choices": [
+      {
+        "id": "shoot_over_water",
+        "label": "Track until coastal waters, then splash with F-22",
+        "subtitle": "Zero debris risk to towns, maximizes recovery & public applause.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "publicConfidence": 7, "intel": 9, "potusApproval": 5, "alliedTrust": 3 },
+          "tickerMessage": "F-22 downs unidentified high-altitude craft over shallow coastal waters for salvage.",
+          "outcomeSummary": "Navy divers scoop up the intact sensor pod on live television.",
+          "networkHeadlines": {
+            "GNN": "DRAMATIC VIDEO: Fighter jet shoots down mystery craft just off the coast.",
+            "PNN": "Better late than never—now inspect every microchip inside that spy pod!",
+            "MS-NOW": "Disciplined trajectory tracking protected towns below and captured intel gold."
+          }
+        }
+      },
+      {
+        "id": "harvest_telemetry_first",
+        "label": "Jam & harvest live signals for 72 hours before acting",
+        "subtitle": "Massive intel haul; brutal cable-news beatdown for looking timid.",
+        "stance": "COVERT",
+        "effect": {
+          "statDeltas": { "intel": 14, "potusApproval": -6, "publicConfidence": -6, "houseApproval": -4 },
+          "tickerMessage": "White House holds fire on drifting high-altitude anomaly while collecting SIGINT.",
+          "outcomeSummary": "NSA cracks an entire rival encryption key—while pundits mock your hesitation.",
+          "networkHeadlines": {
+            "GNN": "Mystery high-altitude object crosses heartland as Pentagon stays tight-lipped.",
+            "PNN": "UNBELIEVABLE! Foreign spy craft floats over missile silos while brass watches!",
+            "MS-NOW": "Quiet electronic collection beats performative missile launches."
+          }
+        }
+      },
+      {
+        "id": "immediate_overland_kill",
+        "label": "Shoot it down immediately over the Plains",
+        "subtitle": "Thrills PNN instantly; shatters optics if wreckage hits a farm.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "potusApproval": 7, "pc": 4, "intel": -4, "legacyScore": -3 },
+          "tickerMessage": "NORAD splashes unidentified high-altitude object over rural farmland.",
+          "outcomeSummary": "Shattered debris lands in empty fields—zero injuries, minimal salvageable tech.",
+          "networkHeadlines": {
+            "GNN": "Debris scattered over miles after rapid decision to down mystery object.",
+            "PNN": "THAT is how you defend American airspace—instant decisive action!",
+            "MS-NOW": "Hasty shootdown destroyed forensic evidence and risked civilians on the ground."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "swan_06",
+    "category": "BLACK SWAN",
+    "isBlackSwan": true,
+    "title": "AI Logistics Hallucination",
+    "briefing": "A brand-new Pentagon AI supply-chain model just hallucinated a phantom ammo deficit and silently rerouted $3B in smart munitions onto freighters headed for the WRONG combatant command 48 hours before a strike window.",
+    "speakerId": "cjcs-general",
+    "speakerName": "TRANSCOM Commander",
+    "speakerRole": "U.S. Transportation Command",
+    "urgency": "CRITICAL",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 6 }],
+    "choices": [
+      {
+        "id": "emergency_airlift_revert",
+        "label": "Shut down AI routing & run emergency C-17 shuttles ($3B)",
+        "subtitle": "Restores strike inventory fast; embarrassing budget dent.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "budget": -3, "readiness": 6, "fatigue": 5, "houseApproval": -3 },
+          "tickerMessage": "Pentagon freezes automated logistics software, airlifts misrouted smart munitions.",
+          "outcomeSummary": "Pilots get their ordnance just in time; manual human checks reinstated.",
+          "networkHeadlines": {
+            "GNN": "EXCLUSIVE: Glitched Pentagon AI sent billions in smart bombs to wrong continent.",
+            "PNN": "Never let buggy Silicon Valley code outrank veteran Army quartermasters!",
+            "MS-NOW": "Senate demands moratorium on un-audited AI inside mission-critical logistics."
+          }
+        }
+      },
+      {
+        "id": "own_error_retrain",
+        "label": "Pause operations briefly, audit openly & fix the model",
+        "subtitle": "Saves taxpayer cash and earns institutional respect.",
+        "stance": "DOVE",
+        "effect": {
+          "statDeltas": { "legacyScore": 6, "readiness": -3, "senateApproval": 5, "publicConfidence": 2 },
+          "tickerMessage": "DoD delays scheduled exercise to purge software bug in AI supply pipeline.",
+          "outcomeSummary": "Engineers patch the training set cleanly with bipartisan oversight backing.",
+          "networkHeadlines": {
+            "GNN": "Pentagon pauses logistics AI rollout after catching bizarre shipping miscalculation.",
+            "PNN": "Glad it happened during peacetime—double-check everything before real combat.",
+            "MS-NOW": "Honest candor avoids wasting billions on rushed overnight emergency flights."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "swan_07",
+    "category": "BLACK SWAN",
+    "isBlackSwan": true,
+    "title": "Sovereign Cyber-Ransom on U.S. Ports",
+    "briefing": "A hostile cell linked to {SYNDICATE} locks down cranes at three major West Coast container ports simultaneously. Their ransom note demands zero dollars—only that the U.S. Navy halt Red Sea patrols for 30 days.",
+    "speakerId": "dni-director",
+    "speakerName": "CISA / CYBERCOM Liaison",
+    "speakerRole": "Homeland Cyber Defense",
+    "urgency": "FLASHPOINT",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 5 }],
+    "choices": [
+      {
+        "id": "refuse_and_surge_cyber",
+        "label": "Never negotiate — surge CYBERCOM & manual cranes",
+        "subtitle": "Protects global deterrence; short-term grocery & freight crunch.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "publicConfidence": -4, "potusApproval": 7, "alliedTrust": 7, "intel": 8, "budget": -3 },
+          "tickerMessage": "White House rejects port cyber-extortion; National Guard & CYBERCOM deploy.",
+          "outcomeSummary": "Decryption keys cracked in 5 days; Navy never misses a single patrol.",
+          "networkHeadlines": {
+            "GNN": "BREAKING: Cyberattack freezes West Coast port cranes; retail delays feared.",
+            "PNN": "America does not surrender sea lanes to keyboard extortionists—stand tall!",
+            "MS-NOW": "Port shutdown exposes urgent need to harden civilian port OT networks."
+          }
+        }
+      },
+      {
+        "id": "quiet_naval_pause",
+        "label": "Temporarily shift Navy patrols back 200 miles to buy calm",
+        "subtitle": "Unlocks cranes instantly; catastrophic blow to deterrence credibility.",
+        "stance": "DOVE",
+        "effect": {
+          "statDeltas": { "publicConfidence": 3, "alliedTrust": -11, "potusApproval": -8, "legacyScore": -9 },
+          "tickerMessage": "Ports resume operations abruptly as U.S. destroyers widen Red Sea standoff distance.",
+          "outcomeSummary": "Cargo flows again—and every adversary learns cyber blackmail works.",
+          "networkHeadlines": {
+            "GNN": "Unexplained naval pullback coincides with sudden unlock of crippled U.S. ports.",
+            "PNN": "Capitulation! Appeasing hackers just put a giant bullseye on every city grid.",
+            "MS-NOW": "Even sympathetic observers warn quiet concessions invite repeat attacks."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "swan_08",
+    "category": "BLACK SWAN",
+    "isBlackSwan": true,
+    "title": "Space Debris Kessler Scare",
+    "briefing": "A reckless foreign anti-satellite missile test shatters a defunct weather satellite into 3,200 hypervelocity fragments racing through low Earth orbit—forcing Space Force to execute 90 emergency collision-avoidance burns inside an hour.",
+    "speakerId": "cjcs-general",
+    "speakerName": "Chief of Space Operations",
+    "speakerRole": "U.S. Space Force",
+    "urgency": "CRITICAL",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 4 }],
+    "choices": [
+      {
+        "id": "rally_global_ban",
+        "label": "Lead emergency coalition ASAT test ban & share tracking data",
+        "subtitle": "Huge Allied Trust boost and safer orbits for everyone.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "alliedTrust": 10, "legacyScore": 8, "intel": 5, "budget": -2 },
+          "tickerMessage": "Space Force shares live debris track globally while rallying orbital test ban.",
+          "outcomeSummary": "All 60 allied space agencies sign emergency debris-tracking accords.",
+          "networkHeadlines": {
+            "GNN": "Cloud of 3,000 orbital shards triggers frantic satellite dodging worldwide.",
+            "PNN": "Reckless foreign test threatens GPS and banking—deploy rapid replacement sats!",
+            "MS-NOW": "Global orbital safety coalition isolates bad actors faster than threats."
+          }
+        }
+      },
+      {
+        "id": "fund_spares_blitz",
+        "label": "Spend $5B immediately launching resilient backup micro-sats",
+        "subtitle": "Hardens Space Force warfighting edge; steep cash hit.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "budget": -5, "readiness": 7, "intel": 9 },
+          "tickerMessage": "Pentagon fast-tracks proliferated micro-satellite constellation launch.",
+          "outcomeSummary": "Constellation resilience leaps far ahead of single-target vulnerabilities.",
+          "networkHeadlines": {
+            "GNN": "Pentagon rushes dozens of cheap backup satellites onto commercial rockets.",
+            "PNN": "You can't blind America when we own a swarm of spare eyes in orbit!",
+            "MS-NOW": "Proliferated defense satellites reduce temptation for rival orbital tests."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "swan_09",
+    "category": "BLACK SWAN",
+    "isBlackSwan": true,
+    "title": "Allied Coup Outside Our Forward Base",
+    "briefing": "Mid-rank colonels just detained the elected prime minister of a key partner country overnight—and parked armored cars outside the main gate of a major U.S. forward airbase. Legal rules restrict security aid if we formally designate it a coup.",
+    "speakerId": "stakeholder-secstate",
+    "speakerName": "{SEC_STATE}",
+    "speakerRole": "Secretary of State",
+    "urgency": "CRITICAL",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 7 }],
+    "choices": [
+      {
+        "id": "freeze_aid_keep_dialog",
+        "label": "Suspend lethal aid & press junta for quick civilian handover",
+        "subtitle": "Upholds democratic law and Senate goodwill; risks losing runway access.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "senateApproval": 7, "legacyScore": 6, "alliedTrust": 4, "readiness": -4 },
+          "tickerMessage": "U.S. suspends bilateral defense aid pending restoration of civilian rule.",
+          "outcomeSummary": "Regional mediators credit firm standards as flight ops reroute temporarily.",
+          "networkHeadlines": {
+            "GNN": "BREAKING: Overnight coup puts vital U.S. overseas airbase in legal limbo.",
+            "PNN": "Don't throw away a strategic runway over a week of messy foreign politics!",
+            "MS-NOW": "Enforcing U.S. democracy statutes keeps military ties aligned with our values."
+          }
+        }
+      },
+      {
+        "id": "delay_coup_label",
+        "label": "Withhold formal 'coup' label to protect runway operations",
+        "subtitle": "Preserves continuous mission reach; invites biting hypocrisy charges.",
+        "stance": "POLITICAL",
+        "effect": {
+          "statDeltas": { "readiness": 5, "intel": 4, "legacyScore": -7, "senateApproval": -6, "alliedTrust": -4 },
+          "tickerMessage": "Administration calls overnight seizure 'uncertain transition' to keep base open.",
+          "outcomeSummary": "Jets keep flying—while editorial pages roast the legal gymnastics.",
+          "networkHeadlines": {
+            "GNN": "Washington sidesteps 'coup' label to preserve access to crucial forward base.",
+            "PNN": "Real-world strategy comes first—losing that airfield helps our enemies.",
+            "MS-NOW": "Word games cannot disguise propping up a military takeover overnight."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "swan_10",
+    "category": "BLACK SWAN",
+    "isBlackSwan": true,
+    "title": "Whistleblower Drops Live Drone Audio",
+    "briefing": "Encrypted cockpit audio from a chaotic night strike near {REGION} just flooded social media—catching tense arguments between analysts and lawyers moments before a controversial shot. Sunday show panels are tearing the Pentagon apart.",
+    "speakerId": "stakeholder-house",
+    "speakerName": "Pentagon Press Secretary",
+    "speakerRole": "Public Affairs",
+    "urgency": "CRITICAL",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 5 }],
+    "choices": [
+      {
+        "id": "full_ig_release",
+        "label": "Declassify full review & publish candid lessons learned",
+        "subtitle": "Short-term bruising, durable public trust and clean Senate footing.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "publicConfidence": 5, "senateApproval": 6, "legacyScore": 8, "potusApproval": -4 },
+          "tickerMessage": "Pentagon releases unredacted strike review and tightens targeting rules.",
+          "outcomeSummary": "Hard headlines fade fast once lawmakers see honest self-policing.",
+          "networkHeadlines": {
+            "GNN": "Pentagon releases rare candid audit following viral leaked drone-room audio.",
+            "PNN": "Second-guessing split-second combat calls from DC studios hurts morale.",
+            "MS-NOW": "Transparency and tightened ROE show genuine accountability under pressure."
+          }
+        }
+      },
+      {
+        "id": "hunt_the_leaker",
+        "label": "Clamp down classifications & launch aggressive leak hunt",
+        "subtitle": "Signals zero tolerance for leaks; looks defensive on air.",
+        "stance": "COVERT",
+        "effect": {
+          "statDeltas": { "intel": 4, "publicConfidence": -7, "houseApproval": -5, "impeachmentPressure": 5 },
+          "tickerMessage": "DoD opens criminal leak investigation following viral audio clip.",
+          "outcomeSummary": "Whistleblower protections hit the front page and oversight subpoenas follow.",
+          "networkHeadlines": {
+            "GNN": "Pentagon prioritizes hunting leaker over answering questions on strike audio.",
+            "PNN": "Classified combat audio belongs in vaults—not viral clickbait threads.",
+            "MS-NOW": "Classic cover-up playbook inflames bipartisan Capitol Hill distrust."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "swan_11",
+    "category": "BLACK SWAN",
+    "isBlackSwan": true,
+    "title": "Rogue Submarine Defection",
+    "briefing": "A rival ballistic-missile submarine just broke radio silence inside an allied exclusion zone, popped its hatch, and signaled intent to defect—offering intact acoustic signatures and current cipher keys in exchange for asylum.",
+    "speakerId": "dni-director",
+    "speakerName": "Director, Office of Naval Intel",
+    "speakerRole": "ONI / U.S. Navy",
+    "urgency": "FLASHPOINT",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 8 }],
+    "choices": [
+      {
+        "id": "accept_asylum_and_tow",
+        "label": "Grant full asylum & tow the sub into allied port",
+        "subtitle": "Once-in-a-century intel jackpot; furious rival naval surge.",
+        "stance": "COVERT",
+        "effect": {
+          "statDeltas": { "intel": 18, "readiness": 6, "defcon": -1, "legacyScore": 10, "alliedTrust": 4 },
+          "tickerMessage": "FLASH: Foreign submarine crew defects with intact cipher library; high-seas alert.",
+          "outcomeSummary": "Naval engineers rewrite undersea dominance for the next 20 years.",
+          "networkHeadlines": {
+            "GNN": "COLD WAR ECHO: Rival submarine crew surrenders off allied coast with secrets.",
+            "PNN": "Intelligence coup of the century! Freedom still pulls sailors from tyranny.",
+            "MS-NOW": "High-stakes asylum handover tests emergency de-escalation hotlines."
+          }
+        }
+      },
+      {
+        "id": "crew_only_sink_hull",
+        "label": "Extract defectors secretly; refuse to seize the hull",
+        "subtitle": "Zero war provocation, still secures key human intelligence.",
+        "stance": "DOVE",
+        "effect": {
+          "statDeltas": { "intel": 9, "alliedTrust": 6, "secStateApproval": 5 },
+          "tickerMessage": "Quiet humanitarian extraction resolves mysterious offshore submarine incident.",
+          "outcomeSummary": "Tensions cool swiftly while debriefers mine priceless operator knowledge.",
+          "networkHeadlines": {
+            "GNN": "Mysterious offshore naval encounter ends calmly after quiet crew rescue.",
+            "PNN": "We left a billion-dollar prize sitting in the water just to be polite?!",
+            "MS-NOW": "De-escalatory professionalism gains solid intel without risking war."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "swan_12",
+    "category": "BLACK SWAN",
+    "isBlackSwan": true,
+    "title": "Rare-Earth Embargo Freezes R&D",
+    "briefing": "A dominant mineral exporter abruptly halts gallium and rare-earth magnet shipments overnight—threatening to freeze Air Force radar and precision-guidance production lines inside 90 days.",
+    "speakerId": "stakeholder-house",
+    "speakerName": "Undersecretary for Acquisition",
+    "speakerRole": "Pentagon AT&L",
+    "urgency": "CRITICAL",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 6 }],
+    "choices": [
+      {
+        "id": "allied_mining_compact",
+        "label": "Co-fund fast-track mining & refining with allies ($5B)",
+        "subtitle": "Breaks single-point vulnerability permanently; hurts short-term cash.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "budget": -5, "alliedTrust": 9, "readiness": 6, "legacyScore": 6 },
+          "tickerMessage": "U.S. and allies launch $5B emergency critical-minerals refining alliance.",
+          "outcomeSummary": "Supply chains diversify cleanly within two quarters.",
+          "networkHeadlines": {
+            "GNN": "Sudden mineral embargo sparks sweeping Western defense supply-chain overhaul.",
+            "PNN": "Never let hostile powers hold the ingredients for American missile guidance!",
+            "MS-NOW": "Allied refining coalition neutralizes economic coercion smarter than tariffs."
+          }
+        }
+      },
+      {
+        "id": "tap_stockpile_wait",
+        "label": "Tap strategic defense stockpile and wait out talks",
+        "subtitle": "No cash spent now; eats into reserve readiness.",
+        "stance": "POLITICAL",
+        "effect": {
+          "statDeltas": { "readiness": -6, "budget": 0, "houseApproval": 2, "potusApproval": -2 },
+          "tickerMessage": "Pentagon draws down critical-mineral stockpiles while trade talks continue.",
+          "outcomeSummary": "Factories stay humming for 60 days while uncertainty hangs heavy.",
+          "networkHeadlines": {
+            "GNN": "Defense primes tap emergency stockpiles amid stalled mineral-export talks.",
+            "PNN": "Kick the can today and pay double when those vaults hit empty.",
+            "MS-NOW": "Measured reserve release gives trade negotiators room to de-escalate."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "swan_13",
+    "category": "BLACK SWAN",
+    "isBlackSwan": true,
+    "title": "Diplomatic Embassy Siege",
+    "briefing": "A coordinated riot sparked by disinformation breaches the outer security wall of a U.S. embassy in an allied capital while local police hesitate to intervene. Forty-eight diplomats retreat to the inner safe room.",
+    "speakerId": "stakeholder-secstate",
+    "speakerName": "{SEC_STATE}",
+    "speakerRole": "Secretary of State",
+    "urgency": "FLASHPOINT",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 5 }],
+    "choices": [
+      {
+        "id": "fast_marine_qrf",
+        "label": "Fly Marine Quick-Reaction Force directly onto embassy grounds",
+        "subtitle": "Instant rescue deterrence; tense sovereignty friction with host police.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "potusApproval": 7, "publicConfidence": 6, "fatigue": 5, "alliedTrust": -3, "readiness": 3 },
+          "tickerMessage": "Marine QRF secures besieged embassy compound; zero American casualties.",
+          "outcomeSummary": "Rioters scatter as Marines lock down the rooftop perimeter inside 40 minutes.",
+          "networkHeadlines": {
+            "GNN": "BREAKING: U.S. Marines land inside besieged embassy to relieve trapped diplomats.",
+            "PNN": "Swift iron resolve—nobody storms an American embassy unchallenged!",
+            "MS-NOW": "Diplomats are safe, though host-nation resentment requires careful repair."
+          }
+        }
+      },
+      {
+        "id": "host_nation_ultimatum",
+        "label": "Give host PM a 30-minute private ultimatum to clear the gate",
+        "subtitle": "Respects sovereignty and tests alliance; hair-raising wait.",
+        "stance": "DOVE",
+        "effect": {
+          "statDeltas": { "alliedTrust": 8, "secStateApproval": 7, "legacyScore": 6 },
+          "tickerMessage": "Host-nation special police break up embassy siege following urgent Washington call.",
+          "outcomeSummary": "Zero U.S. troops crossed the border—and the alliance emerges stronger.",
+          "networkHeadlines": {
+            "GNN": "Local tactical police disperse rioters outside embassy after tense standoff.",
+            "PNN": "Lucky gamble—never outsource the lives of American diplomats!",
+            "MS-NOW": "Textbook diplomatic leverage protected every life and honored sovereignty."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "swan_14",
+    "category": "BLACK SWAN",
+    "isBlackSwan": true,
+    "title": "Rogue EMP Test Over International Waters",
+    "briefing": "An unattributed high-altitude detonation miles above open ocean sends a brief electromagnetic pulse across a 400-mile corridor—blinking out shipboard civilian GPS and commercial airline radios for 22 chilling minutes.",
+    "speakerId": "cjcs-general",
+    "speakerName": "STRATCOM Commander",
+    "speakerRole": "U.S. Strategic Command",
+    "urgency": "FLASHPOINT",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 9 }],
+    "choices": [
+      {
+        "id": "hardened_fleet_surge",
+        "label": "Harden fleet comms ($4B) & push urgent UN nuclear censure",
+        "subtitle": "Maximum deterrence and allied unity without hair-trigger firing.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "budget": -4, "alliedTrust": 10, "readiness": 6, "legacyScore": 8, "defcon": -1 },
+          "tickerMessage": "Emergency EMP-hardening directive issued after unattributed upper-air blast.",
+          "outcomeSummary": "Global coalition isolates the test regime while hardened backups shine.",
+          "networkHeadlines": {
+            "GNN": "GLOBAL ALERT: Mysterious high-altitude pulse temporarily blanks oceanic GPS.",
+            "PNN": "Rogue nuclear intimidation demands immediate missile-defense deployment!",
+            "MS-NOW": "Calm attribution forensics unite allies behind historic treaty pressure."
+          }
+        }
+      },
+      {
+        "id": "retaliatory_show_of_force",
+        "label": "Launch visible bomber & sub show-of-force immediately",
+        "subtitle": "Projects fearless resolve; cranks nuclear temperature higher.",
+        "stance": "HAWK",
+        "effect": {
+          "statDeltas": { "defcon": -1, "potusApproval": 6, "alliedTrust": -4, "fatigue": 6 },
+          "tickerMessage": "Strategic bombers fly joint deterrence sweep after mystery high-altitude pulse.",
+          "outcomeSummary": "Adversary radio traffic turns sharply defensive overnight.",
+          "networkHeadlines": {
+            "GNN": "U.S. heavy bombers take to skies hours after unexplained atmospheric blast.",
+            "PNN": "Let every rogue state hear thunder right after pulling an EMP stunt.",
+            "MS-NOW": "Escalating before attribution finishes puts global stability at unnecessary risk."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "swan_15",
+    "category": "BLACK SWAN",
+    "isBlackSwan": true,
+    "title": "Bipartisan CODEL Trapped in Flashpoint Zone",
+    "briefing": "A military transport carrying six bipartisan Senators and Representatives just blew a turbine and grounded inside a hot missile-warning corridor near {REGION}. Hostile radars paint the runway while sunset closes in.",
+    "speakerId": "stakeholder-senate",
+    "speakerName": "Senate Majority Leader",
+    "speakerRole": "U.S. Senate",
+    "urgency": "CRITICAL",
+    "conditions": [{ "stat": "week", "op": "gte", "value": 4 }],
+    "choices": [
+      {
+        "id": "stealth_combat_extract",
+        "label": "Launch full armed fighter-escort extraction before dark",
+        "subtitle": "Guaranteed safe return of lawmakers; massive bipartisan goodwill.",
+        "stance": "INSTITUTIONAL",
+        "effect": {
+          "statDeltas": { "houseApproval": 9, "senateApproval": 9, "pc": 6, "budget": -2, "fatigue": 4 },
+          "tickerMessage": "Fighter-escorted airlift extracts stranded bipartisan Congressional delegation.",
+          "outcomeSummary": "Every Senator shakes your hand on the tarmac—your Capitol Hill clout surges.",
+          "networkHeadlines": {
+            "GNN": "RESCUE AT DUSK: Air Force jets escort trapped lawmakers out of danger corridor.",
+            "PNN": "Flawless American airmanship brings bipartisan delegation home safely!",
+            "MS-NOW": "United front in the skies reminds Washington what real teamwork looks like."
+          }
+        }
+      },
+      {
+        "id": "quiet_diplomatic_corridor",
+        "label": "Freeze airspace via hotline & fly a white-tail civilian swap",
+        "subtitle": "Zero military flare-up; wins fog-free diplomatic marks.",
+        "stance": "DOVE",
+        "effect": {
+          "statDeltas": { "alliedTrust": 6, "secStateApproval": 7, "senateApproval": 5, "legacyScore": 5 },
+          "tickerMessage": "Hotline agreement clears safe exit window for grounded Congressional delegation.",
+          "outcomeSummary": "Smooth exit without scrambling a single strike jet.",
+          "networkHeadlines": {
+            "GNN": "Quiet hotline truce clears stranded lawmakers out of hotspot peacefully.",
+            "PNN": "Glad everyone made it home—next time avoid parking politicians under enemy radar.",
+            "MS-NOW": "Cool crisis diplomacy prevents accidental shootdown and spares escalation."
+          }
+        }
+      }
+    ]
+  }
+]

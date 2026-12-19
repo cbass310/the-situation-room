@@ -23,6 +23,7 @@ import {
   resolveDilemmaChoice,
   resolveStepByStepSimulation,
   selectEligibleDilemmas,
+  selectEligibleWildcards,
   type DilemmaEvent,
   type SimModifier,
   type SimStepSpec,
@@ -1816,9 +1817,24 @@ export function advanceDefenseWeek(
         }
       }
 
+      // Rare Black Swan wildcard roll (6% chance/week, capped at 3 per 4-year term)
+      if (!chosenEvent && nextCal.weekInTerm >= 4 && rng.nextFloat() < 0.06) {
+        const termStartWeek = (nextCal.term - 1) * 208 + 1;
+        const wildcards = selectEligibleWildcards(
+          eventCatalog,
+          statsSnap,
+          nextState.rpg,
+          termStartWeek,
+          3
+        );
+        if (wildcards.length > 0) {
+          chosenEvent = hydrateDilemmaEvent(rng.pick(wildcards), tokens);
+        }
+      }
+
       if (!chosenEvent) {
         const eligible = selectEligibleDilemmas(eventCatalog, statsSnap, nextState.rpg).filter(
-          (e) => !e.arcId && e.id !== 'exec_dow_rebrand'
+          (e) => !e.arcId && !e.isBlackSwan && e.id !== 'exec_dow_rebrand'
         );
         if (eligible.length > 0) {
           chosenEvent = hydrateDilemmaEvent(rng.pick(eligible), tokens);

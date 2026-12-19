@@ -13,6 +13,7 @@ import electionsRaw from './elections.json';
 import syndicateRaw from './syndicate.json';
 import flashpointsRaw from './flashpoints.json';
 import historicalArchiveRaw from './historicalArchive.json';
+import blackSwanWildcardsRaw from './blackSwanWildcards.json';
 
 export const CONGRESS_DILEMMAS = congressRaw as unknown as DilemmaEvent[];
 export const MEDIA_DILEMMAS = mediaRaw as unknown as DilemmaEvent[];
@@ -22,6 +23,7 @@ export const ELECTIONS_DILEMMAS = electionsRaw as unknown as DilemmaEvent[];
 export const SYNDICATE_DILEMMAS = syndicateRaw as unknown as DilemmaEvent[];
 export const FLASHPOINT_EVENTS = flashpointsRaw as unknown as DilemmaEvent[];
 export const HISTORICAL_ARCHIVE_DILEMMAS = historicalArchiveRaw as unknown as DilemmaEvent[];
+export const BLACK_SWAN_WILDCARDS = blackSwanWildcardsRaw as unknown as DilemmaEvent[];
 
 export const WEEKLY_DILEMMAS: readonly DilemmaEvent[] = [
   ...CONGRESS_DILEMMAS,
@@ -77,15 +79,18 @@ export const ALL_DEFENSE_EVENTS: readonly DilemmaEvent[] = [
   ...WEEKLY_DILEMMAS,
   ...FLASHPOINT_EVENTS,
   ...HISTORICAL_ARCHIVE_DILEMMAS,
+  ...BLACK_SWAN_WILDCARDS,
   DOW_REBRAND_DILEMMA,
 ];
 
 export interface EventCatalogValidation {
   ok: boolean;
   totalCount: number;
+  corePlusExpansionCount: number;
   weeklyCount: number;
   flashpointCount: number;
   historicalCount: number;
+  wildcardCount: number;
   duplicateIds: string[];
   danglingFollowUps: string[];
   packCounts: Record<string, number>;
@@ -121,20 +126,31 @@ export function validateDefenseEventCatalog(): EventCatalogValidation {
     syndicate: SYNDICATE_DILEMMAS.length,
     flashpoints: FLASHPOINT_EVENTS.length,
     historicalArchive: HISTORICAL_ARCHIVE_DILEMMAS.length,
+    blackSwanWildcards: BLACK_SWAN_WILDCARDS.length,
     executiveOrders: 1,
   };
 
+  const corePlusExpansionCount =
+    WEEKLY_DILEMMAS.length +
+    FLASHPOINT_EVENTS.length +
+    HISTORICAL_ARCHIVE_DILEMMAS.length +
+    BLACK_SWAN_WILDCARDS.length;
+
   return {
     ok:
+      corePlusExpansionCount === 195 &&
       WEEKLY_DILEMMAS.length === 120 &&
       FLASHPOINT_EVENTS.length === 25 &&
       HISTORICAL_ARCHIVE_DILEMMAS.length === 35 &&
+      BLACK_SWAN_WILDCARDS.length === 15 &&
       duplicateIds.length === 0 &&
       danglingFollowUps.length === 0,
     totalCount: ALL_DEFENSE_EVENTS.length,
+    corePlusExpansionCount,
     weeklyCount: WEEKLY_DILEMMAS.length,
     flashpointCount: FLASHPOINT_EVENTS.length,
     historicalCount: HISTORICAL_ARCHIVE_DILEMMAS.length,
+    wildcardCount: BLACK_SWAN_WILDCARDS.length,
     duplicateIds,
     danglingFollowUps,
     packCounts,
