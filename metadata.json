@@ -1,6 +1,5 @@
 {
-  "name": "Gridiron Mogul: Front Office & Boardroom Simulator",
-  "description": "Deep, data-driven professional football franchise ownership, CBA cap management, stadium economics, and 32-owner boardroom politics simulator.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "name": "The Situation Room",
+  "description": "Dark-mode grand-strategy national security and political command simulation built on the 7-layer Terminal Mogul Core.",
+  "requestFramePermissions": []
 }
