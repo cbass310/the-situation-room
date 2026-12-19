@@ -8,7 +8,7 @@
 
 import {
   advanceCalendarWeek,
-  applyLedgerTransaction,
+  applyMasterLedgerTransaction,
   canAfford,
   createCalendarState,
   createCommsFeedState,
@@ -19,8 +19,6 @@ import {
   hydrateDilemmaEvent,
   mixSeed32,
   popDueRipples,
-  processQuarterlyAppropriation,
-  processWeeklyUpkeep,
   pushCommsMessage,
   resolveDilemmaChoice,
   resolveStepByStepSimulation,
@@ -43,7 +41,6 @@ import {
 } from './config';
 import {
   advanceWeeklyIntelAndPlots,
-  applySyndicateIntelGain,
   getNextActionableNode,
   neutralizeSyndicateTier,
 } from './intel';
@@ -344,40 +341,38 @@ export function upgradeBranchTech(
     };
   }
 
-  const nextLedger = applyLedgerTransaction(state.ledger, {
+  const nextTier = branch.techLevel + 1;
+  const stamp = formatCalendarStamp(state.calendar);
+  const ledgerApplied = applyMasterLedgerTransaction(state, {
     week: state.calendar.totalWeek,
-    type: 'R_AND_D',
-    label: `${branch.shortName} Tech Modernization Tier ${branch.techLevel + 1}`,
-    amount: -cost,
+    stamp,
+    source: 'R_AND_D',
+    label: `${branch.shortName} Tech Modernization Tier ${nextTier}`,
+    budgetDeltaB: -cost,
+    branchDeltas: {
+      [branchId]: {
+        techLevel: 1,
+        readiness: 6,
+        upkeepMod: 0.25,
+      },
+    },
+    tags: ['R_AND_D', branchId, `T${nextTier}`],
   });
 
-  const nextBranch = {
-    ...branch,
-    techLevel: branch.techLevel + 1,
-    readiness: clamp(branch.readiness + 6, 0, 100),
-    weeklyUpkeepB: round2(branch.weeklyUpkeepB + 0.25),
-  };
-
-  const stamp = formatCalendarStamp(state.calendar);
-  const nextComms = pushCommsMessage(state.comms, {
+  const nextComms = pushCommsMessage(ledgerApplied.comms, {
     week: state.calendar.totalWeek,
     stamp,
     priority: 'ROUTINE',
     category: 'BUDGET',
     source: 'PENTAGON R&D',
-    headline: `${branch.name} upgraded to Tech Level ${nextBranch.techLevel} ($${cost.toFixed(1)}B).`,
+    headline: `${branch.name} upgraded to Tech Level ${ledgerApplied.branches[branchId].techLevel} ($${cost.toFixed(1)}B).`,
   });
 
   return {
     ok: true,
     nextState: {
-      ...state,
-      ledger: nextLedger,
+      ...ledgerApplied,
       comms: nextComms,
-      branches: {
-        ...state.branches,
-        [branchId]: nextBranch,
-      },
     },
   };
 }
@@ -657,65 +652,6 @@ export function executeMilitaryOperation(
     ? Math.round(bp.threatReduceBase * (sim.outcome === 'DECISIVE_VICTORY' ? 1.3 : 1.0))
     : 3;
 
-  // Apply financial cost
-  const nextLedger = applyLedgerTransaction(state.ledger, {
-    week: state.calendar.totalWeek,
-    type: 'OPERATION',
-    label: proposal.title,
-    amount: -proposal.budgetCostB,
-  });
-
-  // Update branch readiness, fatigue & deployment
-  const nextBranch = {
-    ...branch,
-    readiness: clamp(
-      branch.readiness - (isSuccess ? 4 : 11) - Math.round(sim.casualtyIndex * 0.4),
-      10,
-      100
-    ),
-    fatigue: clamp(branch.fatigue + bp.fatigueCost, 0, 100),
-    deployedRegionId: proposal.regionId,
-    deployedWeeks: branch.deployedRegionId === proposal.regionId ? branch.deployedWeeks + 1 : 1,
-  };
-
-  // Update regions
-  const nextRegions = { ...state.regions };
-  nextRegions[proposal.regionId] = {
-    ...nextRegions[proposal.regionId],
-    threatLevel: clamp(nextRegions[proposal.regionId].threatLevel - threatReduced, 5, 100),
-    reconCoveragePct: clamp(
-      nextRegions[proposal.regionId].reconCoveragePct + Math.round(intelGained * 0.6),
-      10,
-      100
-    ),
-    carrierStationed:
-      proposal.branchId === 'NAVY' ? true : nextRegions[proposal.regionId].carrierStationed,
-  };
-
-  // Update syndicate intel & possible node neutralization
-  let nextSyndicates = { ...state.syndicates };
-  let nodeNeutralized: SyndicateTierId | undefined;
-  if (syn) {
-    let { updated } = applySyndicateIntelGain(syn, intelGained);
-    updated = {
-      ...updated,
-      threatRating: clamp(updated.threatRating - threatReduced, 0, 100),
-      plotTimerWeeks: isSuccess
-        ? Math.min(updated.plotCycleWeeks, updated.plotTimerWeeks + 2)
-        : updated.plotTimerWeeks,
-    };
-    if (
-      isSuccess &&
-      targetNode &&
-      proposal.opType !== 'SPACE_RECON' &&
-      (sim.outcome === 'DECISIVE_VICTORY' || sim.outcome === 'MISSION_SUCCESS')
-    ) {
-      updated = neutralizeSyndicateTier(updated, targetNode.tier);
-      nodeNeutralized = targetNode.tier;
-    }
-    nextSyndicates[syn.id] = updated;
-  }
-
   // Update War Powers Clock
   let nextWarPowers = { ...state.warPowers };
   let aumfsPassedDelta = 0;
@@ -754,31 +690,101 @@ export function executeMilitaryOperation(
     alliedDeltaRaw > 0 ? alliedDeltaRaw * potusRules.alliedTrustBonus : alliedDeltaRaw
   );
 
-  let nextAdmin = adjustStakeholderApproval(
-    state.administration,
-    'POTUS',
-    auth.potusApprovalDelta + (isSuccess ? 3 : -6)
-  );
-  nextAdmin = adjustStakeholderApproval(
-    nextAdmin,
-    'HOUSE',
-    auth.congressApprovalDelta + (isSuccess ? 1 : -4)
-  );
-  nextAdmin = adjustStakeholderApproval(
-    nextAdmin,
-    'SENATE',
-    auth.congressApprovalDelta + (isSuccess ? 2 : -4)
-  );
-  if (proposal.roe === 'AGGRESSIVE' && nextAdmin.stakeholders.SEC_STATE.traitId === 'COALITION_BUILDER') {
-    nextAdmin = adjustStakeholderApproval(nextAdmin, 'SEC_STATE', -6, true);
-  } else if (isSuccess) {
-    nextAdmin = adjustStakeholderApproval(nextAdmin, 'SEC_STATE', 2);
-  }
+  const secStateDelta =
+    proposal.roe === 'AGGRESSIVE' && state.administration.stakeholders.SEC_STATE.traitId === 'COALITION_BUILDER'
+      ? -6
+      : isSuccess
+      ? 2
+      : 0;
+  const secStateBreach =
+    proposal.roe === 'AGGRESSIVE' && state.administration.stakeholders.SEC_STATE.traitId === 'COALITION_BUILDER';
 
   const pcNet =
     -proposal.pcCost +
     auth.pcDelta +
     (sim.outcome === 'DECISIVE_VICTORY' ? 7 : isSuccess ? 3 : -5);
+  const publicDelta = (isSuccess ? 3 : -5) - Math.round(sim.casualtyIndex * 0.3);
+  const readinessDelta = -(isSuccess ? 4 : 11) - Math.round(sim.casualtyIndex * 0.4);
+
+  // Determine whether a syndicate node is neutralized before logging legacy bonus
+  let nodeNeutralized: SyndicateTierId | undefined;
+  if (
+    syn &&
+    isSuccess &&
+    targetNode &&
+    proposal.opType !== 'SPACE_RECON' &&
+    (sim.outcome === 'DECISIVE_VICTORY' || sim.outcome === 'MISSION_SUCCESS')
+  ) {
+    nodeNeutralized = targetNode.tier;
+  }
+
+  const legacyDelta =
+    nodeNeutralized === 'LEADER' ? 12 : nodeNeutralized ? 5 : isSuccess ? 2 : -4;
+
+  // Apply unified atomic Master Ledger transaction
+  const ledgerApplied = applyMasterLedgerTransaction(state, {
+    week: state.calendar.totalWeek,
+    stamp,
+    source: 'LIVE_OP',
+    label: proposal.title,
+    budgetDeltaB: -proposal.budgetCostB,
+    politicalCapitalDelta: pcNet,
+    alliedTrustDelta: alliedDelta,
+    publicConfidenceDelta: publicDelta,
+    legacyScoreDelta: legacyDelta,
+    stakeholderDeltas: {
+      POTUS: auth.potusApprovalDelta + (isSuccess ? 3 : -6),
+      HOUSE: auth.congressApprovalDelta + (isSuccess ? 1 : -4),
+      SENATE: auth.congressApprovalDelta + (isSuccess ? 2 : -4),
+      SEC_STATE: secStateDelta,
+    },
+    breachRedLines: secStateBreach ? ['SEC_STATE'] : undefined,
+    branchDeltas: {
+      [proposal.branchId]: {
+        readiness: readinessDelta,
+        fatigue: bp.fatigueCost,
+      },
+    },
+    intelDeltas: syn ? { [syn.id]: intelGained } : undefined,
+    tags: [proposal.branchId, proposal.regionId, proposal.roe, sim.outcome],
+  });
+
+  // Update branch deployment metadata
+  const updatedBranch = {
+    ...ledgerApplied.branches[proposal.branchId],
+    deployedRegionId: proposal.regionId,
+    deployedWeeks: branch.deployedRegionId === proposal.regionId ? branch.deployedWeeks + 1 : 1,
+  };
+
+  // Update regions
+  const nextRegions = { ...state.regions };
+  nextRegions[proposal.regionId] = {
+    ...nextRegions[proposal.regionId],
+    threatLevel: clamp(nextRegions[proposal.regionId].threatLevel - threatReduced, 5, 100),
+    reconCoveragePct: clamp(
+      nextRegions[proposal.regionId].reconCoveragePct + Math.round(intelGained * 0.6),
+      10,
+      100
+    ),
+    carrierStationed:
+      proposal.branchId === 'NAVY' ? true : nextRegions[proposal.regionId].carrierStationed,
+  };
+
+  // Update syndicate threatRating, plotTimer, & optional node neutralization
+  const nextSyndicates = { ...ledgerApplied.syndicates };
+  if (syn) {
+    let updatedSyn = {
+      ...nextSyndicates[syn.id],
+      threatRating: clamp(nextSyndicates[syn.id].threatRating - threatReduced, 0, 100),
+      plotTimerWeeks: isSuccess
+        ? Math.min(nextSyndicates[syn.id].plotCycleWeeks, nextSyndicates[syn.id].plotTimerWeeks + 2)
+        : nextSyndicates[syn.id].plotTimerWeeks,
+    };
+    if (nodeNeutralized) {
+      updatedSyn = neutralizeSyndicateTier(updatedSyn, nodeNeutralized);
+    }
+    nextSyndicates[syn.id] = updatedSyn;
+  }
 
   const summaryLine = nodeNeutralized
     ? `${sim.outcome.replace(/_/g, ' ')} — ${syn?.name} ${nodeNeutralized} NEUTRALIZED (${sim.casualtyIndex} casualties).`
@@ -797,7 +803,7 @@ export function executeMilitaryOperation(
     summaryLine,
   };
 
-  let nextComms = pushCommsMessage(state.comms, {
+  let nextComms = pushCommsMessage(ledgerApplied.comms, {
     week: state.calendar.totalWeek,
     stamp,
     priority: isSuccess ? 'PRIORITY' : 'FLASH',
@@ -814,38 +820,21 @@ export function executeMilitaryOperation(
     branchShort: branch.shortName,
     isAggressive: proposal.roe === 'AGGRESSIVE',
     isSuccess,
-    deptCode: getDepartmentBranding(nextAdmin).code,
+    deptCode: getDepartmentBranding(ledgerApplied.administration).code,
   });
-
-  const nextLegacy = clamp(
-    state.legacyScore +
-      (nodeNeutralized === 'LEADER' ? 12 : nodeNeutralized ? 5 : isSuccess ? 2 : -4),
-    0,
-    100
-  );
 
   return {
     record,
     nextState: {
-      ...state,
+      ...ledgerApplied,
       seed: sim.nextSeed,
-      ledger: nextLedger,
       comms: nextComms,
-      politicalCapital: clamp(state.politicalCapital + pcNet, 0, 100),
-      alliedTrust: clamp(state.alliedTrust + alliedDelta, 0, 100),
-      publicConfidence: clamp(
-        state.publicConfidence + (isSuccess ? 3 : -5) - Math.round(sim.casualtyIndex * 0.3),
-        0,
-        100
-      ),
-      legacyScore: nextLegacy,
       regions: nextRegions,
       branches: {
-        ...state.branches,
-        [proposal.branchId]: nextBranch,
+        ...ledgerApplied.branches,
+        [proposal.branchId]: updatedBranch,
       },
       syndicates: nextSyndicates,
-      administration: nextAdmin,
       warPowers: nextWarPowers,
       activeLiveOp: record,
       opHistory: [record, ...state.opHistory].slice(0, 60),
@@ -888,7 +877,16 @@ export function lobbyCongressForAumf(
   const stamp = formatCalendarStamp(state.calendar);
 
   if (passed) {
-    const nextComms = pushCommsMessage(state.comms, {
+    const ledgerApplied = applyMasterLedgerTransaction(state, {
+      week: state.calendar.totalWeek,
+      stamp,
+      source: 'AUMF',
+      label: `AUMF Floor Vote Passed (${congressAvg}% Congress)`,
+      politicalCapitalDelta: -8,
+      legacyScoreDelta: 3,
+      tags: ['AUMF', 'PASSED'],
+    });
+    const nextComms = pushCommsMessage(ledgerApplied.comms, {
       week: state.calendar.totalWeek,
       stamp,
       priority: 'PRIORITY',
@@ -900,11 +898,10 @@ export function lobbyCongressForAumf(
       passed: true,
       message: `AUMF passed both chambers (Congress approval ${congressAvg}%). War Powers Clock cleared.`,
       nextState: {
-        ...state,
-        politicalCapital: clamp(state.politicalCapital - 8, 0, 100),
+        ...ledgerApplied,
         comms: nextComms,
         warPowers: {
-          ...state.warPowers,
+          ...ledgerApplied.warPowers,
           active: false,
           daysElapsed: 0,
           aumfRequested: true,
@@ -919,7 +916,15 @@ export function lobbyCongressForAumf(
     };
   }
 
-  const nextComms = pushCommsMessage(state.comms, {
+  const ledgerApplied = applyMasterLedgerTransaction(state, {
+    week: state.calendar.totalWeek,
+    stamp,
+    source: 'AUMF',
+    label: `AUMF Floor Vote Failed (${congressAvg}% vs ${threshold}%)`,
+    politicalCapitalDelta: -8,
+    tags: ['AUMF', 'FAILED'],
+  });
+  const nextComms = pushCommsMessage(ledgerApplied.comms, {
     week: state.calendar.totalWeek,
     stamp,
     priority: 'FLASH',
@@ -931,11 +936,10 @@ export function lobbyCongressForAumf(
     passed: false,
     message: `AUMF vote failed (Congress approval ${congressAvg}% < ${threshold}% needed).`,
     nextState: {
-      ...state,
-      politicalCapital: clamp(state.politicalCapital - 8, 0, 100),
+      ...ledgerApplied,
       comms: nextComms,
       warPowers: {
-        ...state.warPowers,
+        ...ledgerApplied.warPowers,
         aumfRequested: true,
       },
     },
@@ -1025,32 +1029,7 @@ export function applyDilemmaDecision(
   );
 
   const d = res.statDeltas;
-  let nextLedger = state.ledger;
-  if (d.budget) {
-    nextLedger = applyLedgerTransaction(nextLedger, {
-      week: state.calendar.totalWeek,
-      type: 'ADJUSTMENT',
-      label: `${event.title} (${res.choice.label})`,
-      amount: d.budget,
-    });
-  }
-
-  let nextAdmin = { ...state.administration };
-  if (d.potusApproval) nextAdmin = adjustStakeholderApproval(nextAdmin, 'POTUS', d.potusApproval);
-  if (d.vpApproval) nextAdmin = adjustStakeholderApproval(nextAdmin, 'VP', d.vpApproval);
-  if (d.secStateApproval) {
-    nextAdmin = adjustStakeholderApproval(nextAdmin, 'SEC_STATE', d.secStateApproval);
-  }
-  if (d.houseApproval) nextAdmin = adjustStakeholderApproval(nextAdmin, 'HOUSE', d.houseApproval);
-  if (d.senateApproval) {
-    nextAdmin = adjustStakeholderApproval(nextAdmin, 'SENATE', d.senateApproval);
-  }
-  if (d.congressApproval) {
-    nextAdmin = adjustStakeholderApproval(nextAdmin, 'HOUSE', d.congressApproval);
-    nextAdmin = adjustStakeholderApproval(nextAdmin, 'SENATE', d.congressApproval);
-  }
-
-  const potusRules = getPotusRules(nextAdmin.potusArchetype);
+  const potusRules = getPotusRules(state.administration.potusArchetype);
   const instabDelta = d.cabinetInstability
     ? Math.round(
         d.cabinetInstability > 0
@@ -1059,48 +1038,51 @@ export function applyDilemmaDecision(
       )
     : 0;
 
-  nextAdmin = {
-    ...nextAdmin,
-    cabinetInstability: clamp(nextAdmin.cabinetInstability + instabDelta, 0, 100),
-    impeachmentPressure: clamp(
-      nextAdmin.impeachmentPressure + (d.impeachmentPressure ?? 0),
-      0,
-      100
-    ),
+  const ledgerSource = event.isBlackSwan
+    ? 'WILDCARD'
+    : event.historicalInspiration
+    ? 'HISTORICAL'
+    : 'DILEMMA';
+  const stamp = formatCalendarStamp(state.calendar);
+
+  const ledgerApplied = applyMasterLedgerTransaction(state, {
+    week: state.calendar.totalWeek,
+    stamp,
+    source: ledgerSource,
+    label: `${event.title} (${res.choice.label})`,
+    budgetDeltaB: d.budget,
+    politicalCapitalDelta: d.pc,
+    alliedTrustDelta: d.alliedTrust,
+    publicConfidenceDelta: d.publicConfidence,
+    legacyScoreDelta: d.legacyScore,
+    defconDelta: d.defcon,
+    cabinetInstabilityDelta: instabDelta,
+    impeachmentPressureDelta: d.impeachmentPressure,
+    stakeholderDeltas: {
+      POTUS: d.potusApproval,
+      VP: d.vpApproval,
+      SEC_STATE: d.secStateApproval,
+      HOUSE: (d.houseApproval ?? 0) + (d.congressApproval ?? 0),
+      SENATE: (d.senateApproval ?? 0) + (d.congressApproval ?? 0),
+    },
+    branchDeltas:
+      d.readiness || d.fatigue
+        ? { ALL: { readiness: d.readiness, fatigue: d.fatigue } }
+        : undefined,
+    intelDeltas: d.intel ? { ALL: d.intel } : undefined,
+    tags: [event.category, event.id, ...(res.actionTags.slice(0, 2))],
+  });
+
+  const nextAdmin = {
+    ...ledgerApplied.administration,
     departmentBrand: res.actionTags.includes('SET_DEPARTMENT_WAR')
-      ? 'DoW'
+      ? ('DoW' as const)
       : res.actionTags.includes('KEEP_DEPARTMENT_DEFENSE')
-      ? 'DoD'
-      : nextAdmin.departmentBrand ?? 'DoD',
+      ? ('DoD' as const)
+      : ledgerApplied.administration.departmentBrand ?? ('DoD' as const),
   };
 
-  // Readiness/fatigue global deltas
-  const nextBranches = { ...state.branches };
-  if (d.readiness || d.fatigue) {
-    (Object.keys(nextBranches) as MilitaryBranchId[]).forEach((bId) => {
-      nextBranches[bId] = {
-        ...nextBranches[bId],
-        readiness: clamp(nextBranches[bId].readiness + (d.readiness ?? 0), 10, 100),
-        fatigue: clamp(nextBranches[bId].fatigue + (d.fatigue ?? 0), 0, 100),
-      };
-    });
-  }
-
-  // Intel delta across active syndicates
-  const nextSyndicates = { ...state.syndicates };
-  if (d.intel) {
-    (Object.keys(nextSyndicates) as SyndicateId[]).forEach((sId) => {
-      if (!nextSyndicates[sId].dismantled) {
-        nextSyndicates[sId] = applySyndicateIntelGain(nextSyndicates[sId], d.intel).updated;
-      }
-    });
-  }
-
-  // DEFCON adjustment (lower number = higher danger; delta -1 escalates DEFCON 4 -> 3)
-  let nextDefcon = state.defcon;
-  if (d.defcon) {
-    nextDefcon = clamp(state.defcon + d.defcon, 1, 5) as DefconLevel;
-  }
+  const nextDefcon = ledgerApplied.defcon;
 
   // Flashpoint arc tracking
   const nextFlashpoints = { ...state.flashpoints };
@@ -1165,43 +1147,56 @@ export function applyDilemmaDecision(
     };
   }
 
-  const stamp = formatCalendarStamp(state.calendar);
-  let nextComms = pushCommsMessage(state.comms, {
+  let nextComms = pushCommsMessage(ledgerApplied.comms, {
     week: state.calendar.totalWeek,
     stamp,
-    priority: event.urgency === 'FLASHPOINT' ? 'FLASHPOINT' : 'PRIORITY',
+    priority: event.urgency === 'FLASHPOINT' ? 'FLASHPOINT' : event.isBlackSwan ? 'FLASH' : 'PRIORITY',
     category: event.urgency === 'FLASHPOINT' ? 'FLASHPOINT' : 'POLITICS',
-    source: event.speakerRole.toUpperCase(),
+    source: event.isBlackSwan ? 'BLACK SWAN FLASH' : event.speakerRole.toUpperCase(),
     headline: res.tickerMessage,
   });
-  nextComms = pushThreeNetworkSpin(nextComms, {
-    week: state.calendar.totalWeek,
-    stamp,
-    eventKind:
-      event.id === 'exec_dow_rebrand'
-        ? 'REBRAND'
-        : event.urgency === 'FLASHPOINT'
-        ? 'FLASHPOINT'
-        : 'DILEMMA',
-    subject: event.title,
-    regionName: tokens.REGION ? String(tokens.REGION) : undefined,
-    deptCode: getDepartmentBranding(nextAdmin).code,
-  });
+
+  const customHeadlines = res.choice.effect.networkHeadlines ?? event.networkHeadlines;
+  if (customHeadlines && (customHeadlines.GNN || customHeadlines.PNN || customHeadlines['MS-NOW'])) {
+    const channelEntries: Array<{ channel: 'GNN' | 'PNN' | 'MS-NOW'; source: string; text?: string }> = [
+      { channel: 'GNN', source: 'GNN BREAKING', text: customHeadlines.GNN },
+      { channel: 'PNN', source: 'PNN DEFENSE DESK', text: customHeadlines.PNN },
+      { channel: 'MS-NOW', source: 'MS-NOW OVERSIGHT', text: customHeadlines['MS-NOW'] },
+    ];
+    for (const item of channelEntries) {
+      if (!item.text) continue;
+      nextComms = pushCommsMessage(nextComms, {
+        week: state.calendar.totalWeek,
+        stamp,
+        priority: event.isBlackSwan ? 'FLASH' : 'PRIORITY',
+        category: 'MEDIA',
+        channel: item.channel,
+        source: item.source,
+        headline: item.text,
+      });
+    }
+  } else {
+    nextComms = pushThreeNetworkSpin(nextComms, {
+      week: state.calendar.totalWeek,
+      stamp,
+      eventKind:
+        event.id === 'exec_dow_rebrand'
+          ? 'REBRAND'
+          : event.urgency === 'FLASHPOINT'
+          ? 'FLASHPOINT'
+          : 'DILEMMA',
+      subject: event.title,
+      regionName: tokens.REGION ? String(tokens.REGION) : undefined,
+      deptCode: getDepartmentBranding(nextAdmin).code,
+    });
+  }
 
   const nextState: DefenseGameState = {
-    ...state,
+    ...ledgerApplied,
     careerPhase: nextCareerPhase,
-    ledger: nextLedger,
     comms: nextComms,
     rpg: res.nextState,
-    defcon: nextDefcon,
-    politicalCapital: clamp(state.politicalCapital + (d.pc ?? 0), 0, 100),
-    alliedTrust: clamp(state.alliedTrust + (d.alliedTrust ?? 0), 0, 100),
-    publicConfidence: clamp(state.publicConfidence + (d.publicConfidence ?? 0), 0, 100),
-    legacyScore: clamp(state.legacyScore + (d.legacyScore ?? 0), 0, 100),
     administration: nextAdmin,
-    branches: nextBranches,
-    syndicates: nextSyndicates,
     flashpoints: nextFlashpoints,
     activeDilemma: null,
     lastDilemmaReceipt: {
@@ -1549,26 +1544,44 @@ export function advanceDefenseWeek(
     });
   }
 
-  // 2. Ledger upkeep & quarterly appropriations (every 13 weeks)
-  let nextLedger = processWeeklyUpkeep(state.ledger, nextCal.totalWeek, totalUpkeep);
+  // 2. Ledger upkeep & quarterly appropriations (every 13 weeks) via Master Ledger
+  let ledgerCarrier: DefenseGameState = {
+    ...state,
+    calendar: nextCal,
+    ledger: state.ledger,
+    politicalCapital: nextPc,
+  };
+  ledgerCarrier = applyMasterLedgerTransaction(ledgerCarrier, {
+    week: nextCal.totalWeek,
+    stamp,
+    source: 'UPKEEP',
+    label: 'Weekly Force Readiness & Sustainment',
+    budgetDeltaB: -round2(totalUpkeep),
+    tags: ['UPKEEP'],
+  });
   if (calAdv.isQuarterBoundary) {
     const mult = computeQuarterlyBudgetMultiplier(state);
-    nextLedger = processQuarterlyAppropriation(
-      nextLedger,
-      nextCal.totalWeek,
-      mult,
-      `Q${nextCal.quarter} FY${nextCal.calendarYear} Defense Appropriation (${Math.round(mult * 100)}%)`
-    );
-    nextPc = clamp(nextPc + 6, 0, 100);
+    const payout = round2(Math.max(0, ledgerCarrier.ledger.quarterlyAllocation * mult));
+    ledgerCarrier = applyMasterLedgerTransaction(ledgerCarrier, {
+      week: nextCal.totalWeek,
+      stamp,
+      source: 'QUARTERLY_APPROPRIATION',
+      label: `Q${nextCal.quarter} FY${nextCal.calendarYear} Defense Appropriation (${Math.round(mult * 100)}%)`,
+      budgetDeltaB: payout,
+      politicalCapitalDelta: 6,
+      tags: ['APPROPRIATION', `Q${nextCal.quarter}`],
+    });
+    nextPc = ledgerCarrier.politicalCapital;
     nextComms = pushCommsMessage(nextComms, {
       week: nextCal.totalWeek,
       stamp,
       priority: 'ROUTINE',
       category: 'BUDGET',
       source: 'OMB / APPROPRIATIONS',
-      headline: `Quarterly Defense Appropriation cleared: +$${round2(nextLedger.quarterlyAllocation * mult).toFixed(1)}B (${Math.round(mult * 100)}% baseline).`,
+      headline: `Quarterly Defense Appropriation cleared: +$${payout.toFixed(1)}B (${Math.round(mult * 100)}% baseline).`,
     });
   }
+  const nextLedger = ledgerCarrier.ledger;
 
   // 3. 60-Day War Powers Clock enforcement
   let nextWarPowers = { ...state.warPowers };

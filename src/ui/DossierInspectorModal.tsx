@@ -19,7 +19,7 @@ import {
   Wallet,
   X,
 } from 'lucide-react';
-import { getDossier } from '../core';
+import { getDossier, getLedgerAuditHistory } from '../core';
 import {
   BRANCH_PROFILES,
   DEFCON_PROFILES,
@@ -683,49 +683,131 @@ export function DossierInspectorModal({
             </div>
           )}
 
-          {target.kind === 'SYSTEM' && target.id === 'BUDGET' && (
-            <div className="space-y-3">
-              <div className="grid grid-cols-3 gap-2 font-mono text-xs">
-                <div className="rounded border border-[#232B3A] bg-[#11151D] p-3">
-                  <div className="text-[10px] text-slate-400">TREASURY</div>
-                  <div className="text-lg font-bold text-[#33FF66]">${state.ledger.balance.toFixed(1)}B</div>
+          {target.kind === 'SYSTEM' && target.id === 'BUDGET' && (() => {
+            const auditHistory = getLedgerAuditHistory(state.ledger, 100);
+            const sourceBadgeClass = (source: string): string => {
+              switch (source) {
+                case 'WILDCARD':
+                  return 'bg-fuchsia-500/20 border-fuchsia-400/50 text-fuchsia-300';
+                case 'HISTORICAL':
+                  return 'bg-amber-500/20 border-amber-400/50 text-amber-300';
+                case 'LIVE_OP':
+                  return 'bg-[#33FF66]/15 border-[#33FF66]/45 text-[#33FF66]';
+                case 'E_RING':
+                  return 'bg-sky-500/20 border-sky-400/45 text-sky-300';
+                case 'QUARTERLY_APPROPRIATION':
+                  return 'bg-emerald-500/20 border-emerald-400/45 text-emerald-300';
+                case 'UPKEEP':
+                  return 'bg-orange-500/15 border-orange-400/40 text-orange-300';
+                case 'R_AND_D':
+                  return 'bg-indigo-500/20 border-indigo-400/45 text-indigo-300';
+                case 'LOBBY':
+                case 'AUMF':
+                  return 'bg-cyan-500/15 border-cyan-400/45 text-cyan-300';
+                default:
+                  return 'bg-[#151A24] border-[#2C3649] text-slate-300';
+              }
+            };
+            return (
+              <div className="space-y-3">
+                <div className="grid grid-cols-3 gap-2 font-mono text-xs">
+                  <div className="rounded border border-[#232B3A] bg-[#11151D] p-3">
+                    <div className="text-[10px] text-slate-400">TREASURY</div>
+                    <div className="text-lg font-bold text-[#33FF66]">${state.ledger.balance.toFixed(1)}B</div>
+                  </div>
+                  <div className="rounded border border-[#232B3A] bg-[#11151D] p-3">
+                    <div className="text-[10px] text-slate-400">QTRLY APPROP</div>
+                    <div className="text-lg font-bold text-slate-100">${state.ledger.quarterlyAllocation.toFixed(1)}B</div>
+                  </div>
+                  <div className="rounded border border-[#232B3A] bg-[#11151D] p-3">
+                    <div className="text-[10px] text-slate-400">WEEKLY BURN</div>
+                    <div className="text-lg font-bold text-[#FFB000]">-${state.ledger.lastWeeklyUpkeep.toFixed(1)}B</div>
+                  </div>
                 </div>
-                <div className="rounded border border-[#232B3A] bg-[#11151D] p-3">
-                  <div className="text-[10px] text-slate-400">QTRLY APPROP</div>
-                  <div className="text-lg font-bold text-slate-100">${state.ledger.quarterlyAllocation.toFixed(1)}B</div>
-                </div>
-                <div className="rounded border border-[#232B3A] bg-[#11151D] p-3">
-                  <div className="text-[10px] text-slate-400">WEEKLY BURN</div>
-                  <div className="text-lg font-bold text-[#FFB000]">-${state.ledger.lastWeeklyUpkeep.toFixed(1)}B</div>
+                <div className="rounded border border-[#232B3A] bg-[#0A0C10] p-3 space-y-2">
+                  <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                    <span>UNIFIED MASTER LEDGER AUDIT ({auditHistory.length}/100)</span>
+                    <span className="text-[#33FF66]">SINGLE SOURCE OF TRUTH</span>
+                  </div>
+                  <div className="space-y-1.5 max-h-72 overflow-y-auto pr-1">
+                    {auditHistory.length > 0 ? (
+                      auditHistory.map((rec) => (
+                        <div
+                          key={rec.id}
+                          className="rounded border border-[#1b2230] bg-[#10141C] p-2 font-mono text-[11px] space-y-1"
+                        >
+                          <div className="flex items-start justify-between gap-2">
+                            <div className="min-w-0 flex flex-wrap items-center gap-1.5">
+                              <span
+                                className={`text-[9px] font-bold px-1.5 py-0.5 rounded border shrink-0 ${sourceBadgeClass(
+                                  rec.source
+                                )}`}
+                              >
+                                {rec.source.replace(/_/g, ' ')}
+                              </span>
+                              <span className="text-slate-500 text-[10px] shrink-0">{rec.stamp}</span>
+                              <span className="text-slate-100 font-semibold break-words">
+                                {rec.label}
+                              </span>
+                            </div>
+                            <span
+                              className={`shrink-0 font-bold ${
+                                rec.budgetDeltaB > 0
+                                  ? 'text-[#33FF66]'
+                                  : rec.budgetDeltaB < 0
+                                  ? 'text-[#FF3B30]'
+                                  : 'text-slate-400'
+                              }`}
+                            >
+                              {rec.budgetDeltaB !== 0
+                                ? `${rec.budgetDeltaB > 0 ? '+' : '-'}$${Math.abs(rec.budgetDeltaB).toFixed(2)}B`
+                                : `$${rec.balanceAfterB.toFixed(1)}B`}
+                            </span>
+                          </div>
+                          <div className="flex flex-wrap items-center justify-between gap-1.5 text-[10px]">
+                            <div className="flex flex-wrap gap-1">
+                              {rec.summaryParts.map((part, idx) => (
+                                <span
+                                  key={`${rec.id}-p-${idx}`}
+                                  className="px-1.5 py-0.5 rounded bg-[#0A0C10] border border-[#232B3A] text-slate-300"
+                                >
+                                  {part}
+                                </span>
+                              ))}
+                            </div>
+                            {rec.tags.length > 0 && (
+                              <span className="text-[9px] text-slate-500">
+                                {rec.tags.slice(0, 3).join(' · ')}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      ))
+                    ) : (
+                      state.ledger.entries.slice(0, 20).map((entry) => (
+                        <div
+                          key={entry.id}
+                          className="flex items-center justify-between gap-2 font-mono text-[11px] border-b border-[#1b2230] pb-1.5"
+                        >
+                          <div className="min-w-0">
+                            <span className="text-slate-500 mr-1.5">W{entry.week}</span>
+                            <span className="text-slate-200">{entry.label}</span>
+                          </div>
+                          <span
+                            className={`shrink-0 font-bold ${
+                              entry.amount >= 0 ? 'text-[#33FF66]' : 'text-[#FF3B30]'
+                            }`}
+                          >
+                            {entry.amount >= 0 ? '+' : '-'}${Math.abs(entry.amount).toFixed(2)}B
+                          </span>
+                        </div>
+                      ))
+                    )}
+                  </div>
                 </div>
               </div>
-              <div className="rounded border border-[#232B3A] bg-[#0A0C10] p-3 space-y-2">
-                <div className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
-                  PENTAGON WEEKLY LEDGER (RECENT TRANSACTIONS)
-                </div>
-                <div className="space-y-1.5 max-h-60 overflow-y-auto pr-1">
-                  {state.ledger.entries.slice(0, 14).map((entry) => (
-                    <div
-                      key={entry.id}
-                      className="flex items-center justify-between gap-2 font-mono text-[11px] border-b border-[#1b2230] pb-1.5"
-                    >
-                      <div className="min-w-0">
-                        <span className="text-slate-500 mr-1.5">W{entry.week}</span>
-                        <span className="text-slate-200">{entry.label}</span>
-                      </div>
-                      <span
-                        className={`shrink-0 font-bold ${
-                          entry.amount >= 0 ? 'text-[#33FF66]' : 'text-[#FF3B30]'
-                        }`}
-                      >
-                        {entry.amount >= 0 ? '+' : '-'}${Math.abs(entry.amount).toFixed(2)}B
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          )}
+            );
+          })()}
 
           {target.kind === 'SYSTEM' && target.id === 'WAR_POWERS' && (() => {
             const wpr = getWarPowersBadge(state.warPowers);

@@ -4,10 +4,14 @@
  * 32 unique off-the-record Pentagon encounters with immediate strategic trade-offs.
  */
 
-import { createSeededRng, formatCalendarStamp, pushCommsMessage, type CommsChannel } from '../../core';
-import { adjustStakeholderApproval } from './politics';
-import { applySyndicateIntelGain } from './intel';
-import type { DefenseGameState, MilitaryBranchId, SyndicateId } from './types';
+import {
+  applyMasterLedgerTransaction,
+  createSeededRng,
+  formatCalendarStamp,
+  pushCommsMessage,
+  type CommsChannel,
+} from '../../core';
+import type { DefenseGameState } from './types';
 
 export interface ERingStatDeltas {
   readiness?: number;
@@ -874,9 +878,6 @@ export const E_RING_ENCOUNTERS: readonly ERingEncounter[] = [
   },
 ];
 
-const clamp = (v: number, lo: number, hi: number): number =>
-  Math.max(lo, Math.min(hi, Math.round(v)));
-
 export function getERingMovesLeft(state: DefenseGameState): number {
   return state.eRingMovesLeft ?? E_RING_MAX_MOVES;
 }
@@ -898,49 +899,35 @@ export function applyERingChoice(
 ): { nextState: DefenseGameState; receipt: string; deltas: ERingStatDeltas } {
   const choice = encounter.choices.find((c) => c.id === choiceId) ?? encounter.choices[0];
   const d = choice.deltas;
-
-  let nextAdmin = { ...state.administration };
-  if (d.potusApproval) nextAdmin = adjustStakeholderApproval(nextAdmin, 'POTUS', d.potusApproval);
-  if (d.vpApproval) nextAdmin = adjustStakeholderApproval(nextAdmin, 'VP', d.vpApproval);
-  if (d.secStateApproval) nextAdmin = adjustStakeholderApproval(nextAdmin, 'SEC_STATE', d.secStateApproval);
-  if (d.houseApproval) nextAdmin = adjustStakeholderApproval(nextAdmin, 'HOUSE', d.houseApproval);
-  if (d.senateApproval) nextAdmin = adjustStakeholderApproval(nextAdmin, 'SENATE', d.senateApproval);
-  if (d.cabinetInstability) {
-    nextAdmin = {
-      ...nextAdmin,
-      cabinetInstability: clamp(nextAdmin.cabinetInstability + d.cabinetInstability, 0, 100),
-    };
-  }
-
-  const nextBranches = { ...state.branches };
-  if (d.readiness || d.fatigue) {
-    (Object.keys(nextBranches) as MilitaryBranchId[]).forEach((bId) => {
-      nextBranches[bId] = {
-        ...nextBranches[bId],
-        readiness: clamp(nextBranches[bId].readiness + (d.readiness ?? 0), 10, 100),
-        fatigue: clamp(nextBranches[bId].fatigue + (d.fatigue ?? 0), 0, 100),
-      };
-    });
-  }
-
-  const nextSyndicates = { ...state.syndicates };
-  if (d.intel) {
-    (Object.keys(nextSyndicates) as SyndicateId[]).forEach((sId) => {
-      if (!nextSyndicates[sId].dismantled) {
-        nextSyndicates[sId] = applySyndicateIntelGain(nextSyndicates[sId], d.intel!).updated;
-      }
-    });
-  }
-
-  const nextLedger = d.budget
-    ? {
-        ...state.ledger,
-        balance: Math.round((state.ledger.balance + d.budget) * 100) / 100,
-      }
-    : state.ledger;
-
   const stamp = formatCalendarStamp(state.calendar);
-  let nextComms = state.comms;
+
+  const ledgerApplied = applyMasterLedgerTransaction(state, {
+    week: state.calendar.totalWeek,
+    stamp,
+    source: 'E_RING',
+    label: `E-Ring (${encounter.speakerName}): ${choice.label}`,
+    budgetDeltaB: d.budget,
+    politicalCapitalDelta: d.pc,
+    alliedTrustDelta: d.alliedTrust,
+    publicConfidenceDelta: d.publicConfidence,
+    legacyScoreDelta: d.legacyScore,
+    cabinetInstabilityDelta: d.cabinetInstability,
+    stakeholderDeltas: {
+      POTUS: d.potusApproval,
+      VP: d.vpApproval,
+      SEC_STATE: d.secStateApproval,
+      HOUSE: d.houseApproval,
+      SENATE: d.senateApproval,
+    },
+    branchDeltas:
+      d.readiness || d.fatigue
+        ? { ALL: { readiness: d.readiness, fatigue: d.fatigue } }
+        : undefined,
+    intelDeltas: d.intel ? { ALL: d.intel } : undefined,
+    tags: ['E_RING', encounter.id],
+  });
+
+  let nextComms = ledgerApplied.comms;
   if (choice.cableHeadline) {
     nextComms = pushCommsMessage(nextComms, {
       week: state.calendar.totalWeek,
@@ -974,16 +961,8 @@ export function applyERingChoice(
     receipt: choice.receipt,
     deltas: d,
     nextState: {
-      ...state,
-      ledger: nextLedger,
+      ...ledgerApplied,
       comms: nextComms,
-      politicalCapital: clamp(state.politicalCapital + (d.pc ?? 0), 0, 100),
-      alliedTrust: clamp(state.alliedTrust + (d.alliedTrust ?? 0), 0, 100),
-      publicConfidence: clamp(state.publicConfidence + (d.publicConfidence ?? 0), 0, 100),
-      legacyScore: clamp(state.legacyScore + (d.legacyScore ?? 0), 0, 100),
-      administration: nextAdmin,
-      branches: nextBranches,
-      syndicates: nextSyndicates,
       eRingMovesLeft: movesLeft,
       seenERingIds: nextSeen,
     },

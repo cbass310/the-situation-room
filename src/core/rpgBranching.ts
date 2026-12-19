@@ -19,6 +19,12 @@ export interface FlagCondition {
   expected: boolean;
 }
 
+export interface DilemmaNetworkHeadlines {
+  GNN?: string;
+  PNN?: string;
+  'MS-NOW'?: string;
+}
+
 export interface DilemmaChoiceEffect {
   /** Key-value numeric stat deltas applied by the domain adapter. */
   statDeltas: Record<string, number>;
@@ -32,6 +38,8 @@ export interface DilemmaChoiceEffect {
   delayWeeks?: number;
   /** Classified ticker line emitted when chosen. */
   tickerMessage?: string;
+  /** Optional contrasting 3-network cable headlines emitted upon choosing this option. */
+  networkHeadlines?: DilemmaNetworkHeadlines;
   /** Outcome narrative receipt shown after choice resolution. */
   outcomeSummary?: string;
   /** Domain-specific side effect tags (e.g., 'ESCALATE_FLASHPOINT', 'TRIGGER_25TH_VOTE'). */
@@ -66,6 +74,12 @@ export interface DilemmaEvent {
   stage?: number;
   /** If true, this event only enters play via scheduled follow-up ripple. */
   rippleOnly?: boolean;
+  /** Optional real-world 1940-2026 DoD historical inspiration label. */
+  historicalInspiration?: string;
+  /** If true, marks this dilemma as a rare Black Swan wildcard chaos event. */
+  isBlackSwan?: boolean;
+  /** Optional default 3-network cable headlines for the event. */
+  networkHeadlines?: DilemmaNetworkHeadlines;
   choices: DilemmaChoice[];
 }
 
@@ -114,12 +128,21 @@ export function interpolateTokens(template: string, tokens: TokenMap): string {
 }
 
 export function hydrateDilemmaEvent(event: DilemmaEvent, tokens: TokenMap): DilemmaEvent {
+  const hydrateHeadlines = (h?: DilemmaNetworkHeadlines): DilemmaNetworkHeadlines | undefined => {
+    if (!h) return undefined;
+    return {
+      GNN: h.GNN ? interpolateTokens(h.GNN, tokens) : undefined,
+      PNN: h.PNN ? interpolateTokens(h.PNN, tokens) : undefined,
+      'MS-NOW': h['MS-NOW'] ? interpolateTokens(h['MS-NOW'], tokens) : undefined,
+    };
+  };
   return {
     ...event,
     title: interpolateTokens(event.title, tokens),
     briefing: interpolateTokens(event.briefing, tokens),
     speakerName: interpolateTokens(event.speakerName, tokens),
     speakerRole: interpolateTokens(event.speakerRole, tokens),
+    networkHeadlines: hydrateHeadlines(event.networkHeadlines),
     choices: event.choices.map((c) => ({
       ...c,
       label: interpolateTokens(c.label, tokens),
@@ -129,6 +152,7 @@ export function hydrateDilemmaEvent(event: DilemmaEvent, tokens: TokenMap): Dile
         tickerMessage: c.effect.tickerMessage
           ? interpolateTokens(c.effect.tickerMessage, tokens)
           : undefined,
+        networkHeadlines: hydrateHeadlines(c.effect.networkHeadlines),
         outcomeSummary: c.effect.outcomeSummary
           ? interpolateTokens(c.effect.outcomeSummary, tokens)
           : undefined,

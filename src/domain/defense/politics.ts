@@ -4,7 +4,7 @@
  * Tier 1/2/3 authorization gates, 60-Day War Powers enforcement, and elections.
  */
 
-import { createSeededRng } from '../../core';
+import { applyMasterLedgerTransaction, createSeededRng } from '../../core';
 import {
   CONGRESS_TRAIT_META,
   POTUS_ARCHETYPE_RULES,
@@ -614,27 +614,20 @@ export function lobbyStakeholder(
     };
   }
 
-  let nextAdmin = adjustStakeholderApproval(state.administration, stakeholderId, 10);
-  if (stakeholderId === 'VP' || stakeholderId === 'POTUS') {
-    nextAdmin = {
-      ...nextAdmin,
-      cabinetInstability: clamp(nextAdmin.cabinetInstability - 4, 0, 100),
-    };
-  }
-  if (stakeholderId === 'HOUSE' || stakeholderId === 'SENATE') {
-    nextAdmin = {
-      ...nextAdmin,
-      impeachmentPressure: clamp(nextAdmin.impeachmentPressure - 5, 0, 100),
-    };
-  }
+  const nextState = applyMasterLedgerTransaction(state, {
+    week: state.calendar.totalWeek,
+    source: 'LOBBY',
+    label: `Executive Outreach: ${target.name}`,
+    politicalCapitalDelta: -LOBBY_PC_COST,
+    stakeholderDeltas: { [stakeholderId]: 10 },
+    cabinetInstabilityDelta: stakeholderId === 'VP' || stakeholderId === 'POTUS' ? -4 : 0,
+    impeachmentPressureDelta: stakeholderId === 'HOUSE' || stakeholderId === 'SENATE' ? -5 : 0,
+    tags: ['LOBBY', stakeholderId],
+  });
 
   return {
     ok: true,
     message: `Private outreach to ${target.name} succeeded (+10% Approval, -${LOBBY_PC_COST} PC).`,
-    nextState: {
-      ...state,
-      politicalCapital: clamp(state.politicalCapital - LOBBY_PC_COST, 0, 100),
-      administration: nextAdmin,
-    },
+    nextState,
   };
 }
