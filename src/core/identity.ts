@@ -1,42 +1,13 @@
 /**
  * Terminal Mogul Core — Layer 6: Noir Character Identity & Dossier Registry
- * Pure TypeScript deterministic portrait assignment and dossier records.
- * References static WebP portrait paths without any DOM/Canvas/React imports.
+ * Pure TypeScript deterministic procedural portrait metadata and dossier records.
+ * Zero DOM, Canvas, React, Three.js, or Supabase imports.
  */
 
 import { hashString32 } from './ratingsSim';
 
 export type PortraitGender = 'male' | 'female';
 export type PortraitStage = 'rookie' | 'prime' | 'exec';
-
-export const MALE_PORTRAIT_FAMILIES: readonly string[] = [
-  'family_01',
-  'family_02',
-  'family_03',
-  'family_04',
-  'family_05',
-  'family_06',
-  'family_07',
-  'family_08',
-  'family_09',
-  'family_10',
-  'family_11',
-  'family_12',
-  'family_13',
-  'family_14',
-  'family_15',
-  'family_16',
-  'family_17',
-  'family_18',
-  'family_19',
-] as const;
-
-export const FEMALE_EXEC_PORTRAIT_URLS: readonly string[] = [
-  '/portraits/exec_f_01.webp',
-  '/portraits/exec_f_02.webp',
-  '/portraits/exec_f_03.webp',
-  '/portraits/exec_f_04.webp',
-] as const;
 
 export interface CharacterDossier {
   id: string;
@@ -71,21 +42,12 @@ export function computeMonogram(name: string): string {
 
 export function resolveNoirPortrait(
   key: string,
-  gender: PortraitGender,
-  stage: PortraitStage = 'exec'
+  _gender: PortraitGender,
+  _stage: PortraitStage = 'exec'
 ): { portraitUrl: string; mirrored: boolean } {
   const h = hashString32(key);
-  if (gender === 'female') {
-    const idx = h % FEMALE_EXEC_PORTRAIT_URLS.length;
-    return {
-      portraitUrl: FEMALE_EXEC_PORTRAIT_URLS[idx],
-      mirrored: ((h >>> 4) & 1) === 1,
-    };
-  }
-  const famIdx = h % MALE_PORTRAIT_FAMILIES.length;
-  const familyId = MALE_PORTRAIT_FAMILIES[famIdx];
   return {
-    portraitUrl: `/portraits/${familyId}_${stage}.webp`,
+    portraitUrl: `procedural-noir://${key}`,
     mirrored: ((h >>> 5) & 1) === 1,
   };
 }
