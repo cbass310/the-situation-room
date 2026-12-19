@@ -1,0 +1,6 @@
+{
+  "name": "Gridiron Mogul: Front Office & Boardroom Simulator",
+  "description": "Deep, data-driven professional football franchise ownership, CBA cap management, stadium economics, and 32-owner boardroom politics simulator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

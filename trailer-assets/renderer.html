@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #04060c; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+const BASE = "http://127.0.0.1:54797";
+const IMAGES = {};
+
+function loadImg(key, url) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => { IMAGES[key] = img; resolve(img); };
+    img.onerror = (e) => reject(new Error('Failed to load ' + url));
+    img.src = url;
+  });
+}
+
+window.__loadAllAssets = async () => {
+  await Promise.all([
+    loadImg('shot1_a', BASE + '/__trailer/plates/shot1_a.jpg'),
+    loadImg('shot1_b', BASE + '/__trailer/plates/shot1_b.jpg'),
+    loadImg('shot3_a', BASE + '/__trailer/plates/shot3_a.jpg'),
+    loadImg('shot3_b', BASE + '/__trailer/plates/shot3_b.jpg'),
+    loadImg('shot4_a', BASE + '/__trailer/plates/shot4_a.jpg'),
+    loadImg('shot4_b', BASE + '/__trailer/plates/shot4_b.jpg'),
+    loadImg('stadium_bg', BASE + '/assets/stadiums/downtown_megaplex.webp'),
+    loadImg('app_icon', BASE + '/assets/app-icon.png'),
+    loadImg('wordmark', BASE + '/assets/wordmark.png'),
+  ]);
+  return 'OK';
+};
+
+// Deterministic PRNG for repeatable cinematic particles (rain, confetti, flashes, mist)
+function mulberry32(a) {
+  return function() {
+    let t = a += 0x6D2B79F5;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+const rng = mulberry32(20261217);
+const RAIN = Array.from({ length: 190 }, () => ({
+  x: rng(), y: rng(), len: 0.025 + rng() * 0.055, speed: 0.75 + rng() * 0.9, alpha: 0.12 + rng() * 0.25, w: 0.8 + rng() * 1.3
+}));
+const CONFETTI = Array.from({ length: 165 }, () => ({
+  x: rng(), y: -0.15 + rng() * 1.15, vx: (rng() - 0.5) * 0.16, vy: 0.16 + rng() * 0.28,
+  size: 5 + rng() * 10, rot: rng() * Math.PI * 2, vrot: (rng() - 0.5) * 7.5,
+  phase: rng() * Math.PI * 2,
+  color: rng() < 0.62 ? (rng() < 0.5 ? '#fbbf24' : '#f59e0b') : (rng() < 0.75 ? '#fef3c7' : '#ffffff')
+}));
+const FLASHES = Array.from({ length: 68 }, () => ({
+  x: 0.04 + rng() * 0.92, y: 0.18 + rng() * 0.36, t0: 0.9 + rng() * 2.8, r: 8 + rng() * 24
+}));
+const FIREWORK_SPARKS = Array.from({ length: 95 }, () => ({
+  cx: 0.1 + rng() * 0.36, cy: 0.12 + rng() * 0.32, ang: rng() * Math.PI * 2,
+  rad: 0.03 + rng() * 0.14, phase: rng() * 2.4, color: rng() < 0.7 ? '#fbbf24' : '#fef3c7'
+}));
+
+function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
+function smoothstep(a, b, x) { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
+function easeOutCubic(t) { return 1 - Math.pow(1 - clamp(t, 0, 1), 3); }
+
+// Smart focal-point cover draw (supports both 16:9 and 9:16 framing with pan/zoom/micro-roll)
+function drawPlateCover(ctx, img, W, H, opts) {
+  const { zoom = 1.0, focusX = 0.5, focusY = 0.5, panX = 0, panY = 0, rot = 0, alpha = 1.0 } = opts;
+  if (alpha <= 0.001) return;
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  const imgAspect = img.naturalWidth / img.naturalHeight;
+  const canAspect = W / H;
+  let drawW, drawH;
+  if (canAspect > imgAspect) {
+    drawW = W * zoom;
+    drawH = drawW / imgAspect;
+  } else {
+    drawH = H * zoom;
+    drawW = drawH * imgAspect;
+  }
+  const excessX = drawW - W;
+  const excessY = drawH - H;
+  const dx = -excessX * focusX + panX * W;
+  const dy = -excessY * focusY + panY * H;
+
+  if (Math.abs(rot) > 0.0001) {
+    ctx.translate(W * 0.5, H * 0.5);
+    ctx.rotate(rot);
+    ctx.translate(-W * 0.5, -H * 0.5);
+  }
+  ctx.drawImage(img, dx, dy, drawW, drawH);
+  ctx.restore();
+}
+
+function drawVignette(ctx, W, H, strength = 0.52) {
+  const g = ctx.createRadialGradient(W * 0.5, H * 0.48, Math.min(W, H) * 0.28, W * 0.5, H * 0.5, Math.max(W, H) * 0.76);
+  g.addColorStop(0, 'rgba(0,0,0,0)');
+  g.addColorStop(0.7, 'rgba(3,5,10,' + (strength * 0.45).toFixed(3) + ')');
+  g.addColorStop(1, 'rgba(2,4,9,' + strength.toFixed(3) + ')');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+}
+
+function drawBroadcastTextOverlay(ctx, W, H, text, alpha, isVertical) {
+  if (alpha <= 0.002) return;
+  ctx.save();
+  const a = clamp(alpha, 0, 1);
+  const slideY = (1 - easeOutCubic(a)) * 18;
+
+  // Clean subtle bottom/center contrast scrim so white broadcast sans-serif pops effortlessly
+  if (isVertical) {
+    const yCenter = H * 0.785 + slideY;
+    const g = ctx.createLinearGradient(0, yCenter - 140, 0, yCenter + 150);
+    g.addColorStop(0, 'rgba(4,7,14,0)');
+    g.addColorStop(0.5, 'rgba(4,7,14,' + (0.76 * a).toFixed(3) + ')');
+    g.addColorStop(1, 'rgba(4,7,14,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, yCenter - 140, W, 290);
+
+    ctx.globalAlpha = a;
+    // Gold accent line above
+    const lineW = 110 * easeOutCubic(a);
+    const lg = ctx.createLinearGradient(W * 0.5 - lineW, 0, W * 0.5 + lineW, 0);
+    lg.addColorStop(0, 'rgba(245,158,11,0)');
+    lg.addColorStop(0.5, '#fbbf24');
+    lg.addColorStop(1, 'rgba(245,158,11,0)');
+    ctx.fillStyle = lg;
+    ctx.fillRect(W * 0.5 - lineW, yCenter - 66, lineW * 2, 4);
+
+    // Centered bold two-line broadcast typography for 9:16
+    ctx.font = '900 50px "Segoe UI", "Helvetica Neue", Arial, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.shadowColor = 'rgba(0,0,0,0.92)';
+    ctx.shadowBlur = 22;
+    ctx.shadowOffsetY = 4;
+    ctx.fillStyle = '#f8fafc';
+    const lines = text.includes('MANAGE')
+      ? ["YOU DON'T JUST", "MANAGE THE ROSTER..."]
+      : ["...YOU OWN", "THE BUILDING."];
+    lines.forEach((ln, idx) => {
+      ctx.fillText(ln, W * 0.5, yCenter - 10 + idx * 62);
+    });
+  } else {
+    const yBase = H * 0.855 + slideY;
+    const g = ctx.createLinearGradient(0, H * 0.68, 0, H);
+    g.addColorStop(0, 'rgba(4,7,14,0)');
+    g.addColorStop(0.58, 'rgba(4,7,14,' + (0.68 * a).toFixed(3) + ')');
+    g.addColorStop(1, 'rgba(4,7,14,' + (0.9 * a).toFixed(3) + ')');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, H * 0.68, W, H * 0.32);
+
+    ctx.globalAlpha = a;
+    // Sleek gold broadcast accent rule centered above headline
+    const halfLine = 175 * easeOutCubic(a);
+    const lg = ctx.createLinearGradient(W * 0.5 - halfLine, 0, W * 0.5 + halfLine, 0);
+    lg.addColorStop(0, 'rgba(245,158,11,0)');
+    lg.addColorStop(0.18, '#f59e0b');
+    lg.addColorStop(0.5, '#fde68a');
+    lg.addColorStop(0.82, '#f59e0b');
+    lg.addColorStop(1, 'rgba(245,158,11,0)');
+    ctx.fillStyle = lg;
+    ctx.fillRect(W * 0.5 - halfLine, yBase - 44, halfLine * 2, 3.5);
+
+    ctx.font = '900 50px "Segoe UI", "Helvetica Neue", Arial, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.shadowColor = 'rgba(0,0,0,0.94)';
+    ctx.shadowBlur = 24;
+    ctx.shadowOffsetY = 4;
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(text, W * 0.5, yBase + 6);
+  }
+  ctx.restore();
+}
+
+// ---------------------------------------------------------------------------
+// SHOT 1 (7.0s): LUXURY BOX — Swirling -> Confident Sip + Misty Floodlights
+// ---------------------------------------------------------------------------
+function renderShot1(ctx, W, H, t, isVertical) {
+  ctx.fillStyle = '#04060c';
+  ctx.fillRect(0, 0, W, H);
+
+  const u = t / 7.0;
+  // Subtle handheld prestige drama camera drift + slow push-in
+  const driftX = Math.sin(t * 0.85) * 0.0045 + Math.cos(t * 1.4) * 0.0018;
+  const driftY = Math.cos(t * 0.72) * 0.0038 + Math.sin(t * 1.15) * 0.0015;
+  const microRoll = Math.sin(t * 0.55) * 0.0035;
+  const zoom = (isVertical ? 1.05 : 1.015) + u * 0.075;
+  // Focus cleanly on the billionaire owner (x~0.68 in 16:9 frame) when vertical 9:16!
+  const focusX = isVertical ? 0.67 : 0.56;
+  const focusY = isVertical ? 0.44 : 0.48;
+
+  // Smooth cinematic blend from swirling glass (1A) -> calm confident sip (1B)
+  const sipBlend = smoothstep(2.4, 4.35, t);
+  drawPlateCover(ctx, IMAGES.shot1_a, W, H, { zoom, focusX, focusY, panX: driftX, panY: driftY, rot: microRoll, alpha: 1.0 });
+  drawPlateCover(ctx, IMAGES.shot1_b, W, H, { zoom, focusX, focusY, panX: driftX, panY: driftY, rot: microRoll, alpha: sipBlend });
+
+  // Drifting misty stadium floodlight haze outside glass (left side)
+  ctx.save();
+  ctx.globalCompositeOperation = 'screen';
+  const mistShift = Math.sin(t * 0.42) * W * 0.04;
+  const mg = ctx.createRadialGradient(W * (isVertical ? 0.2 : 0.22) + mistShift, H * 0.30, 10, W * 0.24 + mistShift, H * 0.34, W * 0.55);
+  mg.addColorStop(0, 'rgba(186,214,255,0.12)');
+  mg.addColorStop(0.5, 'rgba(148,179,225,0.05)');
+  mg.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = mg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Warm amber suite luxury shimmer on right
+  const ag = ctx.createRadialGradient(W * 0.85, H * 0.16, 10, W * 0.82, H * 0.22, W * 0.45);
+  const amberPulse = 0.07 + 0.025 * Math.sin(t * 1.1);
+  ag.addColorStop(0, 'rgba(245,158,11,' + amberPulse.toFixed(3) + ')');
+  ag.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = ag;
+  ctx.fillRect(0, 0, W, H);
+  ctx.restore();
+
+  drawVignette(ctx, W, H, 0.52);
+
+  // Text Overlay (0:03.0 - 0:06.5)
+  const textIn = smoothstep(2.95, 3.45, t);
+  const textOut = 1.0 - smoothstep(6.1, 6.55, t);
+  drawBroadcastTextOverlay(ctx, W, H, "YOU DON'T JUST MANAGE THE ROSTER...", textIn * textOut, isVertical);
+
+  // Smooth fade-in from black at 0:00.0 - 0:00.45
+  if (t < 0.45) {
+    ctx.fillStyle = 'rgba(0,0,0,' + (1 - smoothstep(0, 0.45, t)).toFixed(3) + ')';
+    ctx.fillRect(0, 0, W, H);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// SHOT 3 (4.0s): GAME-WINNING TOUCHDOWN CATCH — Slow-Mo, Rain, Confetti & Flares
+// ---------------------------------------------------------------------------
+function renderShot3(ctx, W, H, t, isVertical) {
+  ctx.fillStyle = '#03050a';
+  ctx.fillRect(0, 0, W, H);
+
+  const u = t / 4.0;
+  // Impact shake right around the catch (t = 1.45s -> 2.1s)
+  const impactEnv = t > 1.38 ? Math.exp(-(t - 1.38) * 4.5) : 0;
+  const shakeX = impactEnv * Math.sin(t * 58) * 0.008;
+  const shakeY = impactEnv * Math.cos(t * 71) * 0.007;
+
+  const zoom = (isVertical ? 1.04 : 1.02) + easeOutCubic(u) * 0.10;
+  // On 9:16 vertical, center directly on the diving receiver's hands, football, and orange corner pylon!
+  const focusX = isVertical ? 0.27 : 0.48;
+  const focusY = isVertical ? 0.56 : 0.52;
+
+  // Dynamic transition from mid-air reach (3A) -> secured touchdown catch + confetti eruption (3B)
+  const catchBlend = smoothstep(1.12, 1.62, t);
+  drawPlateCover(ctx, IMAGES.shot3_a, W, H, { zoom, focusX, focusY, panX: shakeX - u * 0.014, panY: shakeY, alpha: 1.0 });
+  drawPlateCover(ctx, IMAGES.shot3_b, W, H, { zoom: zoom * 1.01, focusX, focusY, panX: shakeX - u * 0.014, panY: shakeY, alpha: catchBlend });
+
+  // Brief high-contrast impact light pulse right on catch moment
+  if (t > 1.25 && t < 1.85) {
+    const flashA = Math.sin(clamp((t - 1.25) / 0.6, 0, 1) * Math.PI) * 0.22;
+    ctx.save();
+    ctx.globalCompositeOperation = 'screen';
+    ctx.fillStyle = 'rgba(255,248,225,' + flashA.toFixed(3) + ')';
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+  }
+
+  // Animated diagonal floodlit rain mist streaks
+  ctx.save();
+  ctx.strokeStyle = 'rgba(220,235,255,0.28)';
+  for (const r of RAIN) {
+    const rx = ((r.x - t * r.speed * 0.14) % 1 + 1) % 1;
+    const ry = ((r.y + t * r.speed * 0.58) % 1 + 1) % 1;
+    ctx.globalAlpha = r.alpha;
+    ctx.lineWidth = r.w;
+    ctx.beginPath();
+    ctx.moveTo(rx * W, ry * H);
+    ctx.lineTo((rx - r.len * 0.24) * W, (ry + r.len) * H);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // Erupting stadium camera flashes in the packed stands
+  ctx.save();
+  ctx.globalCompositeOperation = 'screen';
+  for (const fl of FLASHES) {
+    const dt = t - fl.t0;
+    if (dt < 0 || dt > 0.24) continue;
+    const a = Math.sin((dt / 0.24) * Math.PI) * 0.9;
+    const fx = fl.x * W;
+    const fy = fl.y * H;
+    const fg = ctx.createRadialGradient(fx, fy, 0, fx, fy, fl.r);
+    fg.addColorStop(0, 'rgba(255,255,255,' + a.toFixed(3) + ')');
+    fg.addColorStop(0.35, 'rgba(255,244,210,' + (a * 0.45).toFixed(3) + ')');
+    fg.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = fg;
+    ctx.beginPath();
+    ctx.arc(fx, fy, fl.r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Soft horizontal sports broadcast anamorphic floodlight lens flare (elliptical feathered falloff, zero hard box edges!)
+  const flareX = W * (0.34 + u * 0.34);
+  const flareY = H * (isVertical ? 0.22 : 0.16);
+  const flareA = 0.20 + 0.16 * catchBlend;
+  ctx.save();
+  ctx.translate(flareX, flareY);
+  ctx.scale(1.0, 0.06);
+  const flg = ctx.createRadialGradient(0, 0, 0, 0, 0, W * 0.44);
+  flg.addColorStop(0, 'rgba(255,252,235,' + flareA.toFixed(3) + ')');
+  flg.addColorStop(0.28, 'rgba(251,191,36,' + (flareA * 0.55).toFixed(3) + ')');
+  flg.addColorStop(0.62, 'rgba(125,211,252,' + (flareA * 0.22).toFixed(3) + ')');
+  flg.addColorStop(1, 'rgba(125,211,252,0)');
+  ctx.fillStyle = flg;
+  ctx.beginPath();
+  ctx.arc(0, 0, W * 0.44, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+  ctx.restore();
+
+  // Bursting 3D-fluttering metallic gold & white confetti (intensifies after catch)
+  const confEnv = smoothstep(1.05, 1.65, t);
+  if (confEnv > 0.01) {
+    ctx.save();
+    for (const c of CONFETTI) {
+      const ct = Math.max(0, t - 1.0);
+      const cx = ((c.x + c.vx * ct + Math.sin(ct * 2.5 + c.phase) * 0.025) % 1 + 1) % 1;
+      const cy = ((c.y + c.vy * ct) % 1.2 + 1.2) % 1.2 - 0.1;
+      const spin = Math.cos(ct * c.vrot + c.phase);
+      ctx.save();
+      ctx.translate(cx * W, cy * H);
+      ctx.rotate(c.rot + ct * c.vrot * 0.4);
+      ctx.scale(1, Math.max(0.22, Math.abs(spin)));
+      ctx.globalAlpha = confEnv * (0.65 + 0.35 * Math.abs(spin));
+      ctx.fillStyle = c.color;
+      ctx.fillRect(-c.size * 0.5, -c.size * 0.28, c.size, c.size * 0.56);
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  drawVignette(ctx, W, H, 0.42);
+}
+
+// ---------------------------------------------------------------------------
+// SHOT 4 (3.0s): OWNER'S NOD & SETTING WHISKEY GLASS ON MARBLE RAIL (clink @ 1.55s)
+// ---------------------------------------------------------------------------
+function renderShot4(ctx, W, H, t, isVertical) {
+  ctx.fillStyle = '#04060c';
+  ctx.fillRect(0, 0, W, H);
+
+  const u = t / 3.0;
+  // Crisp micro-impulse right when glass hits marble at t = 1.55s
+  const clinkPulse = t >= 1.54 ? Math.exp(-(t - 1.54) * 18) : 0;
+  const microY = clinkPulse * 0.004;
+
+  const zoom = (isVertical ? 1.05 : 1.01) + easeOutCubic(u) * 0.065;
+  const focusX = isVertical ? 0.61 : 0.54;
+  const focusY = isVertical ? 0.48 : 0.48;
+
+  // Smooth beat transition from knowing nod (4A) -> glass set firmly onto marble rail (4B)
+  // Lands cleanly on 4B right as the crystal clink hits at t = 1.55s!
+  const setBlend = smoothstep(1.12, 1.56, t);
+  drawPlateCover(ctx, IMAGES.shot4_a, W, H, { zoom, focusX, focusY, panY: microY, alpha: 1.0 });
+  drawPlateCover(ctx, IMAGES.shot4_b, W, H, { zoom: zoom * 0.99, focusX, focusY, panY: microY, alpha: setBlend });
+
+  // Shimmering stadium firework reflections across the glass panes
+  ctx.save();
+  ctx.globalCompositeOperation = 'screen';
+  const fwGlow = 0.09 + 0.06 * Math.sin(t * 4.2) + 0.04 * Math.cos(t * 6.8);
+  const fg = ctx.createRadialGradient(W * (isVertical ? 0.25 : 0.22), H * 0.22, 10, W * 0.22, H * 0.22, W * 0.42);
+  fg.addColorStop(0, 'rgba(251,191,36,' + fwGlow.toFixed(3) + ')');
+  fg.addColorStop(0.5, 'rgba(245,158,11,' + (fwGlow * 0.42).toFixed(3) + ')');
+  fg.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = fg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Delicate animated gold spark shimmer inside firework reflections
+  for (const sp of FIREWORK_SPARKS) {
+    const cycle = (t * 0.85 + sp.phase) % 1.4;
+    if (cycle > 0.9) continue;
+    const p = cycle / 0.9;
+    const sx = (sp.cx + Math.cos(sp.ang) * sp.rad * p) * W;
+    const sy = (sp.cy + Math.sin(sp.ang) * sp.rad * p + p * p * 0.03) * H;
+    const a = (1 - p) * 0.45;
+    ctx.fillStyle = sp.color;
+    ctx.globalAlpha = a;
+    ctx.beginPath();
+    ctx.arc(sx, sy, 2.2, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+
+  drawVignette(ctx, W, H, 0.48);
+
+  // Quick clean cut-to-black tail in last 0.14s into Terminal Software flash
+  if (t > 2.86) {
+    ctx.fillStyle = 'rgba(4,7,13,' + smoothstep(2.86, 3.0, t).toFixed(3) + ')';
+    ctx.fillRect(0, 0, W, H);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// SHOT 5 (5.0s): TERMINAL SOFTWARE FLASH (0.0-1.5s) -> GRIDIRON MOGUL END CARD (1.5-5.0s)
+// ---------------------------------------------------------------------------
+function renderShot5(ctx, W, H, t, isVertical) {
+  ctx.fillStyle = '#05070d';
+  ctx.fillRect(0, 0, W, H);
+
+  if (t < 1.50) {
+    // 0:25.0 - 0:26.5: TERMINAL SOFTWARE dark command-line/broadcast logo flash
+    const u = t / 1.5;
+    const enterA = smoothstep(0.0, 0.18, t);
+    const exitA = 1.0 - smoothstep(1.26, 1.48, t);
+    const alpha = enterA * exitA;
+
+    // Clean subtle broadcast-noir radial emerald telemetry glow (zero harsh color banding)
+    const rg = ctx.createRadialGradient(W * 0.5, H * 0.48, 10, W * 0.5, H * 0.48, Math.max(W, H) * 0.52);
+    rg.addColorStop(0, 'rgba(16,185,129,' + (0.18 * alpha).toFixed(3) + ')');
+    rg.addColorStop(0.45, 'rgba(16,185,129,' + (0.045 * alpha).toFixed(3) + ')');
+    rg.addColorStop(1, 'rgba(5,7,13,0)');
+    ctx.fillStyle = rg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle command-line scanlines
+    ctx.fillStyle = 'rgba(255,255,255,0.025)';
+    for (let y = 0; y < H; y += 6) ctx.fillRect(0, y, W, 1);
+
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    const cx = W * 0.5;
+    const cy = H * 0.5;
+    const scale = 0.96 + easeOutCubic(Math.min(1, t / 0.45)) * 0.04;
+    ctx.translate(cx, cy);
+    ctx.scale(scale, scale);
+
+    // Pill: BOOT // STUDIO SIGNAL
+    const pillW = isVertical ? 360 : 320;
+    const pillH = 38;
+    ctx.fillStyle = 'rgba(16,185,129,0.12)';
+    ctx.strokeStyle = 'rgba(52,211,153,0.45)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.roundRect(-pillW / 2, -112, pillW, pillH, 19);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = '#34d399';
+    ctx.beginPath();
+    ctx.arc(-pillW / 2 + 24, -112 + pillH / 2, 4.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.font = '700 15px Consolas, "Courier New", monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#6ee7b7';
+    ctx.fillText('BOOT // STUDIO SIGNAL', 10, -112 + pillH / 2 + 1);
+
+    // Main Logo: TERMINAL SOFTWARE
+    ctx.font = (isVertical ? '900 58px' : '900 78px') + ' Consolas, "Courier New", monospace';
+    ctx.shadowColor = 'rgba(16,185,129,0.52)';
+    ctx.shadowBlur = 32;
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText('TERMINAL SOFTWARE', 0, -24);
+    ctx.shadowBlur = 0;
+
+    // Animated emerald-gold-emerald progress telemetry bar
+    const barW = isVertical ? 460 : 520;
+    ctx.fillStyle = '#1e293b';
+    ctx.fillRect(-barW / 2, 34, barW, 4);
+    const fillW = barW * easeOutCubic(Math.min(1, t / 0.85));
+    const bg = ctx.createLinearGradient(-barW / 2, 0, barW / 2, 0);
+    bg.addColorStop(0, '#34d399');
+    bg.addColorStop(0.5, '#fcd34d');
+    bg.addColorStop(1, '#34d399');
+    ctx.fillStyle = bg;
+    ctx.fillRect(-barW / 2, 34, fillW, 4);
+
+    ctx.font = '700 18px Consolas, "Courier New", monospace';
+    ctx.fillStyle = '#94a3b8';
+    ctx.fillText('GRIDIRON MOGUL  ·  OWNER SIM ENGINE', 0, 74);
+    ctx.restore();
+    return;
+  }
+
+  // 0:26.5 - 0:30.0 (local t2 = 0.0 -> 3.5s): BOLD GRIDIRON MOGUL END CARD
+  const t2 = t - 1.50;
+  const enterA = smoothstep(0.0, 0.35, t2);
+  const fadeOutA = 1.0 - smoothstep(3.05, 3.50, t2);
+  const alpha = enterA * fadeOutA;
+
+  // Dark blurred stadium backdrop with smooth slow zoom
+  ctx.save();
+  ctx.filter = 'blur(7px) contrast(1.12) saturate(0.85)';
+  drawPlateCover(ctx, IMAGES.stadium_bg, W, H, {
+    zoom: 1.06 + (t2 / 3.5) * 0.07,
+    focusX: 0.5,
+    focusY: 0.5,
+    alpha: 0.44 * fadeOutA,
+  });
+  ctx.restore();
+
+  // Clean smooth broadcast-noir dark scrim + gentle gold center aura (zero muddy ring!)
+  ctx.fillStyle = 'rgba(4,7,14,0.58)';
+  ctx.fillRect(0, 0, W, H);
+  drawVignette(ctx, W, H, 0.72);
+  ctx.save();
+  ctx.globalCompositeOperation = 'screen';
+  const goldAura = ctx.createRadialGradient(W * 0.5, H * 0.45, 20, W * 0.5, H * 0.45, Math.min(W, H) * 0.55);
+  goldAura.addColorStop(0, 'rgba(245,158,11,' + (0.14 * alpha).toFixed(3) + ')');
+  goldAura.addColorStop(0.55, 'rgba(245,158,11,' + (0.035 * alpha).toFixed(3) + ')');
+  goldAura.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = goldAura;
+  ctx.fillRect(0, 0, W, H);
+  ctx.restore();
+
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  const cx = W * 0.5;
+  const cy = H * 0.5;
+  const popScale = 0.94 + easeOutCubic(Math.min(1, t2 / 0.48)) * 0.06;
+  ctx.translate(cx, cy);
+  ctx.scale(popScale, popScale);
+
+  if (isVertical) {
+    // 9:16 Vertical End Card Lockup (clean non-overlapping dynamic vertical rhythm!)
+    const iconSz = 152;
+    const iconTop = -445;
+    ctx.save();
+    ctx.shadowColor = 'rgba(245,158,11,0.45)';
+    ctx.shadowBlur = 40;
+    ctx.beginPath();
+    ctx.roundRect(-iconSz / 2, iconTop, iconSz, iconSz, 28);
+    ctx.clip();
+    ctx.drawImage(IMAGES.app_icon, -iconSz / 2, iconTop, iconSz, iconSz);
+    ctx.restore();
+    ctx.strokeStyle = 'rgba(251,191,36,0.85)';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.roundRect(-iconSz / 2, iconTop, iconSz, iconSz, 28);
+    ctx.stroke();
+
+    // Wordmark sized proportionally so height never collides with headline!
+    const wmH = 265;
+    const wmW = Math.min(720, wmH * (IMAGES.wordmark.naturalWidth / IMAGES.wordmark.naturalHeight));
+    const actualWmH = wmW * (IMAGES.wordmark.naturalHeight / IMAGES.wordmark.naturalWidth);
+    const wmTop = iconTop + iconSz + 26;
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,0.92)';
+    ctx.shadowBlur = 28;
+    ctx.drawImage(IMAGES.wordmark, -wmW / 2, wmTop, wmW, actualWmH);
+    ctx.restore();
+
+    const ruleY = wmTop + actualWmH + 34;
+    // Gold accent rule
+    const gLine = ctx.createLinearGradient(-280, 0, 280, 0);
+    gLine.addColorStop(0, 'rgba(245,158,11,0)');
+    gLine.addColorStop(0.5, '#fbbf24');
+    gLine.addColorStop(1, 'rgba(245,158,11,0)');
+    ctx.fillStyle = gLine;
+    ctx.fillRect(-280, ruleY, 560, 4);
+
+    // Headline: STEAM PLAYTEST COMING SOON
+    const headY = ruleY + 66;
+    ctx.font = '900 44px "Segoe UI", "Helvetica Neue", Arial, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.shadowColor = 'rgba(0,0,0,0.9)';
+    ctx.shadowBlur = 18;
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText('STEAM PLAYTEST COMING SOON', 0, headY);
+    ctx.shadowBlur = 0;
+
+    // Sub-line gold CTA badge: WISHLIST NOW ON STEAM  •  $9.99
+    const btnW = 790;
+    const btnH = 86;
+    const btnY = headY + 58;
+    const pulse = 0.5 + 0.5 * Math.sin(t2 * 4.5);
+    const btnGrad = ctx.createLinearGradient(-btnW / 2, 0, btnW / 2, 0);
+    btnGrad.addColorStop(0, '#f59e0b');
+    btnGrad.addColorStop(0.5, '#fcd34d');
+    btnGrad.addColorStop(1, '#f59e0b');
+    ctx.save();
+    ctx.shadowColor = 'rgba(245,158,11,' + (0.45 + 0.3 * pulse).toFixed(3) + ')';
+    ctx.shadowBlur = 32 + 12 * pulse;
+    ctx.fillStyle = btnGrad;
+    ctx.beginPath();
+    ctx.roundRect(-btnW / 2, btnY, btnW, btnH, 16);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.font = '900 32px "Segoe UI", "Helvetica Neue", Arial, sans-serif';
+    ctx.fillStyle = '#060911';
+    ctx.fillText('WISHLIST NOW ON STEAM  •  $9.99', 0, btnY + btnH / 2 + 2);
+
+    // Footer: TERMINAL SOFTWARE  •  terminalsoftware.online
+    ctx.font = '700 24px Consolas, "Courier New", monospace';
+    ctx.fillStyle = '#cbd5e1';
+    ctx.fillText('TERMINAL SOFTWARE  •  terminalsoftware.online', 0, btnY + btnH + 64);
+  } else {
+    // 16:9 Widescreen End Card Lockup (bold, commanding cinema scale)
+    const iconSz = 164;
+    const wmH = 192;
+    const wmW = wmH * (IMAGES.wordmark.naturalWidth / IMAGES.wordmark.naturalHeight);
+    const gap = 36;
+    const totalW = iconSz + gap + wmW;
+    const startX = -totalW / 2;
+
+    // App icon with gold border + glow
+    ctx.save();
+    ctx.shadowColor = 'rgba(245,158,11,0.45)';
+    ctx.shadowBlur = 44;
+    ctx.beginPath();
+    ctx.roundRect(startX, -230, iconSz, iconSz, 28);
+    ctx.clip();
+    ctx.drawImage(IMAGES.app_icon, startX, -230, iconSz, iconSz);
+    ctx.restore();
+    ctx.strokeStyle = 'rgba(251,191,36,0.85)';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.roundRect(startX, -230, iconSz, iconSz, 28);
+    ctx.stroke();
+
+    // Wordmark
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,0.92)';
+    ctx.shadowBlur = 28;
+    ctx.drawImage(IMAGES.wordmark, startX + iconSz + gap, -244, wmW, wmH);
+    ctx.restore();
+
+    // Subtle gold accent rule
+    const gLine = ctx.createLinearGradient(-360, 0, 360, 0);
+    gLine.addColorStop(0, 'rgba(245,158,11,0)');
+    gLine.addColorStop(0.2, '#f59e0b');
+    gLine.addColorStop(0.5, '#fde68a');
+    gLine.addColorStop(0.8, '#f59e0b');
+    gLine.addColorStop(1, 'rgba(245,158,11,0)');
+    ctx.fillStyle = gLine;
+    ctx.fillRect(-360, -24, 720, 3.5);
+
+    // Headline: STEAM PLAYTEST COMING SOON
+    ctx.font = '900 46px "Segoe UI", "Helvetica Neue", Arial, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.shadowColor = 'rgba(0,0,0,0.88)';
+    ctx.shadowBlur = 18;
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText('STEAM PLAYTEST COMING SOON', 0, 36);
+    ctx.shadowBlur = 0;
+
+    // Sub-line gold badge: WISHLIST NOW ON STEAM  •  $9.99
+    const btnW = 700;
+    const btnH = 74;
+    const pulse = 0.5 + 0.5 * Math.sin(t2 * 4.5);
+    const btnGrad = ctx.createLinearGradient(-btnW / 2, 0, btnW / 2, 0);
+    btnGrad.addColorStop(0, '#f59e0b');
+    btnGrad.addColorStop(0.5, '#fcd34d');
+    btnGrad.addColorStop(1, '#f59e0b');
+    ctx.save();
+    ctx.shadowColor = 'rgba(245,158,11,' + (0.45 + 0.3 * pulse).toFixed(3) + ')';
+    ctx.shadowBlur = 34 + 12 * pulse;
+    ctx.fillStyle = btnGrad;
+    ctx.beginPath();
+    ctx.roundRect(-btnW / 2, 96, btnW, btnH, 14);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.font = '900 30px "Segoe UI", "Helvetica Neue", Arial, sans-serif';
+    ctx.fillStyle = '#060911';
+    ctx.fillText('WISHLIST NOW ON STEAM  •  $9.99', 0, 96 + btnH / 2 + 2);
+
+    // Footer: TERMINAL SOFTWARE  •  terminalsoftware.online
+    ctx.font = '700 21px Consolas, "Courier New", monospace';
+    ctx.fillStyle = '#cbd5e1';
+    ctx.fillText('TERMINAL SOFTWARE  •  terminalsoftware.online', 0, 224);
+  }
+  ctx.restore();
+}
+
+window.__renderFrame = (shotId, tSec, width, height) => {
+  const c = document.getElementById('c');
+  if (c.width !== width || c.height !== height) {
+    c.width = width;
+    c.height = height;
+  }
+  const ctx = c.getContext('2d');
+  const isVertical = height > width;
+  if (shotId === 'shot1') renderShot1(ctx, width, height, tSec, isVertical);
+  else if (shotId === 'shot3') renderShot3(ctx, width, height, tSec, isVertical);
+  else if (shotId === 'shot4') renderShot4(ctx, width, height, tSec, isVertical);
+  else if (shotId === 'shot5') renderShot5(ctx, width, height, tSec, isVertical);
+  else if (shotId === 'overlay_own_building') {
+    ctx.clearRect(0, 0, width, height);
+    drawBroadcastTextOverlay(ctx, width, height, '...YOU OWN THE BUILDING.', 1.0, isVertical);
+  }
+};
+</script>
+</body>
+</html>
