@@ -173,6 +173,8 @@ export function createInitialDefenseState(
     pendingElection: null,
     constitutionalEndgame: null,
     legacyReport: null,
+    eRingMovesLeft: 3,
+    seenERingIds: [],
 
     metrics: {
       operationsSucceeded: 0,
@@ -1720,6 +1722,7 @@ export function advanceDefenseWeek(
     flashpoints: nextFlashpoints,
     warPowers: nextWarPowers,
     activeLiveOp: null,
+    eRingMovesLeft: 3,
     metrics: {
       ...state.metrics,
       warPowersViolations: state.metrics.warPowersViolations + warPowersViolationDelta,

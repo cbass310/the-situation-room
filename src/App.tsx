@@ -16,16 +16,20 @@ import {
   advanceDefenseWeek,
   answerConfirmationQuestion,
   applyDilemmaDecision,
+  applyERingChoice,
   createInitialDefenseState,
+  drawERingEncounter,
   enterActiveCommandFromHearing,
   executeMilitaryOperation,
   finalizeLegacyReport,
+  getERingMovesLeft,
   lobbyCongressForAumf,
   lobbyStakeholder,
   redeployBranch,
   resolveConstitutionalEndgame,
   upgradeBranchTech,
   type DefenseGameState,
+  type ERingEncounter,
   type MilitaryBranchId,
   type OperationProposal,
   type OperationTypeId,
@@ -62,6 +66,7 @@ import {
   type TickerSpeed,
 } from './ui/SettingsModal';
 import { FieldManualModal } from './ui/FieldManualModal';
+import { ERingModal } from './ui/ERingModal';
 import { playWarRoomSfx } from './ui/audioSfx';
 
 type MobileTab = 'MAP' | 'DOSSIERS' | 'BRANCHES' | 'WASHINGTON';
@@ -138,6 +143,7 @@ export default function App() {
   const [showSaveModal, setShowSaveModal] = useState(false);
   const [showSettingsModal, setShowSettingsModal] = useState(false);
   const [showFieldManual, setShowFieldManual] = useState(false);
+  const [activeERing, setActiveERing] = useState<ERingEncounter | null>(null);
   const [toastBanner, setToastBanner] = useState<string | null>(null);
 
   // Sync theme attribute & CSS ticker speed + persist settings
@@ -300,6 +306,24 @@ export default function App() {
       playWarRoomSfx('alert', settings.sfxEnabled);
     }
     setToastBanner(res.message);
+  };
+
+  const handleWalkERing = () => {
+    if (getERingMovesLeft(state) <= 0) {
+      setToastBanner('All 3 weekly E-Ring encounters complete. Advance week to reset.');
+      return;
+    }
+    playWarRoomSfx('click', settings.sfxEnabled);
+    setActiveERing(drawERingEncounter(state));
+  };
+
+  const handleResolveERing = (choiceId: string) => {
+    if (!activeERing) return;
+    playWarRoomSfx('confirm', settings.sfxEnabled);
+    const res = applyERingChoice(state, activeERing, choiceId);
+    setState(res.nextState);
+    setActiveERing(null);
+    setToastBanner(`E-Ring: ${res.receipt}`);
   };
 
   const handleOpenProposeOp = (branchId?: MilitaryBranchId) => {
@@ -468,6 +492,9 @@ export default function App() {
             theme={settings.theme}
             onSelectRegion={setSelectedRegionId}
             onInspectRegion={(id) => setInspectorTarget({ kind: 'THEATER', id })}
+            onInspectSyndicate={(id) => setInspectorTarget({ kind: 'SYNDICATE', id })}
+            onInspectBranch={(id) => setInspectorTarget({ kind: 'BRANCH', id })}
+            onInspectPentagon={() => setInspectorTarget({ kind: 'SYSTEM', id: 'BUDGET' })}
             onProposeOpForRegion={(regId) => {
               setSelectedRegionId(regId);
               setPitchModal({ open: true, regionId: regId, opType: 'SPACE_RECON' });
@@ -479,6 +506,8 @@ export default function App() {
           <RightBranchDeck
             state={state}
             selectedRegionId={selectedRegionId}
+            eRingMovesLeft={getERingMovesLeft(state)}
+            onWalkERing={handleWalkERing}
             onUpgradeBranch={handleUpgradeBranch}
             onRedeployBranch={handleRedeployBranch}
             onOpenProposeOp={handleOpenProposeOp}
@@ -496,6 +525,9 @@ export default function App() {
             theme={settings.theme}
             onSelectRegion={setSelectedRegionId}
             onInspectRegion={(id) => setInspectorTarget({ kind: 'THEATER', id })}
+            onInspectSyndicate={(id) => setInspectorTarget({ kind: 'SYNDICATE', id })}
+            onInspectBranch={(id) => setInspectorTarget({ kind: 'BRANCH', id })}
+            onInspectPentagon={() => setInspectorTarget({ kind: 'SYSTEM', id: 'BUDGET' })}
             onProposeOpForRegion={(regId) => {
               setSelectedRegionId(regId);
               setPitchModal({ open: true, regionId: regId, opType: 'SPACE_RECON' });
@@ -517,6 +549,8 @@ export default function App() {
           <RightBranchDeck
             state={state}
             selectedRegionId={selectedRegionId}
+            eRingMovesLeft={getERingMovesLeft(state)}
+            onWalkERing={handleWalkERing}
             onUpgradeBranch={handleUpgradeBranch}
             onRedeployBranch={handleRedeployBranch}
             onOpenProposeOp={handleOpenProposeOp}
@@ -582,6 +616,17 @@ export default function App() {
             setPitchModal({ open: true, regionId: regId, opType: 'SPACE_RECON' });
           }}
           onLobbyAumf={handleLobbyAumf}
+        />
+      )}
+
+      {/* WALK THE E-RING (3/3) HALLWAY ENCOUNTER MODAL */}
+      {activeERing && (
+        <ERingModal
+          state={state}
+          encounter={activeERing}
+          movesLeft={getERingMovesLeft(state)}
+          onChoose={handleResolveERing}
+          onClose={() => setActiveERing(null)}
         />
       )}
 

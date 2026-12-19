@@ -14,3 +14,4 @@ export * from './engine';
 export * from './dilemmas';
 export * from './profiles';
 export * from './mediaSpin';
+export * from './eRingEncounters';

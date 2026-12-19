@@ -1,6 +1,6 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Crosshair, FileText, Radar, Satellite, Ship } from 'lucide-react';
-import type { DefenseGameState, RegionId } from '../domain/defense';
+import type { DefenseGameState, MilitaryBranchId, RegionId, SyndicateId } from '../domain/defense';
 import worldMapVectors from './worldMapVectors.json';
 
 interface GlobalThreatMapCanvasProps {
@@ -9,6 +9,9 @@ interface GlobalThreatMapCanvasProps {
   theme?: 'dark' | 'light';
   onSelectRegion: (regionId: RegionId) => void;
   onInspectRegion: (regionId: RegionId) => void;
+  onInspectSyndicate?: (syndicateId: SyndicateId) => void;
+  onInspectBranch?: (branchId: MilitaryBranchId) => void;
+  onInspectPentagon?: () => void;
   onProposeOpForRegion: (regionId: RegionId) => void;
 }
 
@@ -51,11 +54,20 @@ export function GlobalThreatMapCanvas({
   theme = 'dark',
   onSelectRegion,
   onInspectRegion,
+  onInspectSyndicate,
+  onInspectBranch,
+  onInspectPentagon,
   onProposeOpForRegion,
 }: GlobalThreatMapCanvasProps) {
   const isLight = theme === 'light';
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const [hoverTip, setHoverTip] = useState<{
+    x: number;
+    y: number;
+    title: string;
+    detail: string;
+  } | null>(null);
   const labelOffsets: Partial<Record<RegionId, [number, number]>> = {
     EASTERN_EUROPE: [0, -14],
     LEVANT: [-46, 4],
@@ -423,15 +435,26 @@ export function GlobalThreatMapCanvas({
     return () => cancelAnimationFrame(animFrame);
   }, [state, selectedRegionId, isLight]);
 
-  const handleCanvasClick = (e: React.MouseEvent<HTMLCanvasElement>) => {
+  const hitTestMap = (clientX: number, clientY: number) => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas) return null;
     const rect = canvas.getBoundingClientRect();
-    const clickX = e.clientX - rect.left;
-    const clickY = e.clientY - rect.top;
+    const x = clientX - rect.left;
+    const y = clientY - rect.top;
 
-    let closest: RegionId | null = null;
-    let bestDist = Infinity;
+    // 1. Check Pentagon HQ
+    const [px, py] = projectLonLat(PENTAGON_COORDS[0], PENTAGON_COORDS[1], rect.width, rect.height);
+    if (Math.hypot(px - x, py - y) < 18) {
+      return {
+        kind: 'PENTAGON' as const,
+        x,
+        y,
+        title: 'PENTAGON HQ (ARLINGTON, VA)',
+        detail: `DEFCON ${state.defcon} · Click for Readiness & Weekly Ledger`,
+      };
+    }
+
+    // 2. Check CSG chevron & Theater nodes
     for (const reg of Object.values(state.regions)) {
       const [rx, ry] = projectLonLat(
         THEATER_COORDS[reg.id][0],
@@ -439,15 +462,62 @@ export function GlobalThreatMapCanvas({
         rect.width,
         rect.height
       );
-      const d = Math.hypot(rx - clickX, ry - clickY);
-      if (d < bestDist && d < 32) {
-        bestDist = d;
-        closest = reg.id;
+      if (reg.carrierStationed && Math.hypot(rx + 14 - x, ry - 2 - y) < 12) {
+        return {
+          kind: 'CSG' as const,
+          regionId: reg.id,
+          x,
+          y,
+          title: `U.S. NAVY CSG · ${reg.code}`,
+          detail: `Carrier Strike Group on station · Click for Navy Command Brief`,
+        };
+      }
+      if (Math.hypot(rx - x, ry - y) < 28) {
+        const syn = Object.values(state.syndicates).find(
+          (s) => s.regionId === reg.id && !s.dismantled
+        );
+        return {
+          kind: 'REGION' as const,
+          regionId: reg.id,
+          syndicateId: syn?.id,
+          x,
+          y,
+          title: `${reg.code} — ${reg.name}`,
+          detail: syn
+            ? `Threat ${reg.threatLevel}% · ${syn.name} (${syn.intelPct}% Intel) · Click for Brief`
+            : `Threat ${reg.threatLevel}% · Recon ${reg.reconCoveragePct}% · Click for Brief`,
+        };
       }
     }
-    if (closest) {
-      onSelectRegion(closest);
-      onInspectRegion(closest);
+    return null;
+  };
+
+  const handleCanvasMove = (e: React.MouseEvent<HTMLCanvasElement>) => {
+    const hit = hitTestMap(e.clientX, e.clientY);
+    if (!hit) {
+      setHoverTip(null);
+      return;
+    }
+    setHoverTip({ x: hit.x, y: hit.y, title: hit.title, detail: hit.detail });
+  };
+
+  const handleCanvasClick = (e: React.MouseEvent<HTMLCanvasElement>) => {
+    const hit = hitTestMap(e.clientX, e.clientY);
+    if (!hit) return;
+    if (hit.kind === 'PENTAGON') {
+      onInspectPentagon?.();
+      return;
+    }
+    if (hit.kind === 'CSG') {
+      onSelectRegion(hit.regionId);
+      if (onInspectBranch) onInspectBranch('NAVY');
+      else onInspectRegion(hit.regionId);
+      return;
+    }
+    onSelectRegion(hit.regionId);
+    onInspectRegion(hit.regionId);
+    if (!onInspectRegion && hit.syndicateId) {
+      onInspectSyndicate?.(hit.syndicateId);
     }
   };
 
@@ -490,8 +560,28 @@ export function GlobalThreatMapCanvas({
         <canvas
           ref={canvasRef}
           onClick={handleCanvasClick}
-          className="w-full h-full block cursor-crosshair"
+          onMouseMove={handleCanvasMove}
+          onMouseLeave={() => setHoverTip(null)}
+          className={`w-full h-full block ${hoverTip ? 'cursor-pointer' : 'cursor-crosshair'}`}
         />
+
+        {/* Live Hover Tooltip */}
+        {hoverTip && (
+          <div
+            className="pointer-events-none absolute z-20 max-w-[240px] rounded border border-[#33FF66]/65 bg-[#0A0C10]/94 px-2.5 py-1.5 shadow-lg font-mono"
+            style={{
+              left: Math.min(hoverTip.x + 12, (containerRef.current?.clientWidth ?? 400) - 248),
+              top: Math.max(8, hoverTip.y - 46),
+            }}
+          >
+            <div className="text-[10px] font-bold text-[#33FF66] leading-tight">
+              {hoverTip.title}
+            </div>
+            <div className="text-[9px] text-slate-300 leading-snug mt-0.5">
+              {hoverTip.detail}
+            </div>
+          </div>
+        )}
 
         {/* Subtle Map Hint */}
         <div className="pointer-events-none absolute bottom-2 right-2.5 font-mono text-[9px] text-slate-500/80 bg-[#0A0C10]/70 px-1.5 py-0.5 rounded border border-[#232B3A]/60">

@@ -5,6 +5,7 @@ import {
   ChevronUp,
   Cpu,
   Crosshair,
+  Footprints,
   Plane,
   Rocket,
   Shield,
@@ -20,6 +21,8 @@ import {
 interface RightBranchDeckProps {
   state: DefenseGameState;
   selectedRegionId: RegionId;
+  eRingMovesLeft: number;
+  onWalkERing: () => void;
   onUpgradeBranch: (branchId: MilitaryBranchId) => void;
   onRedeployBranch: (branchId: MilitaryBranchId, regionId: RegionId | null) => void;
   onOpenProposeOp: (branchId?: MilitaryBranchId) => void;
@@ -45,6 +48,8 @@ const BRANCH_ICONS: Record<MilitaryBranchId, typeof Rocket> = {
 export function RightBranchDeck({
   state,
   selectedRegionId,
+  eRingMovesLeft,
+  onWalkERing,
   onUpgradeBranch,
   onRedeployBranch,
   onOpenProposeOp,
@@ -247,12 +252,26 @@ export function RightBranchDeck({
         })}
       </div>
 
-      {/* Prominent Obsidian-on-Neon Propose Operation Tray */}
-      <div className="shrink-0 p-3 border-t border-[#232B3A] bg-[#11151D]">
+      {/* Prominent Action Tray: Walk the E-Ring (3/3) + Propose Operation */}
+      <div className="shrink-0 p-3 border-t border-[#232B3A] bg-[#11151D] space-y-2">
+        <button
+          type="button"
+          disabled={eRingMovesLeft <= 0}
+          onClick={onWalkERing}
+          className={`w-full min-h-[38px] rounded border font-mono text-[11px] font-bold tracking-wider uppercase flex items-center justify-center gap-2 transition ${
+            eRingMovesLeft > 0
+              ? 'border-[#FFB000]/65 bg-[#FFB000]/12 hover:bg-[#FFB000]/22 text-[#FFB000] cursor-pointer'
+              : 'border-[#232B3A] bg-[#0A0C10] text-slate-500 cursor-not-allowed'
+          }`}
+        >
+          <Footprints className="w-3.5 h-3.5 shrink-0" />
+          <span>[ Walk the E-Ring ({eRingMovesLeft}/3) ]</span>
+        </button>
+
         <button
           type="button"
           onClick={() => onOpenProposeOp()}
-          className="btn-neon-primary w-full min-h-[46px] rounded font-mono text-xs tracking-widest uppercase flex items-center justify-center gap-2 transition cursor-pointer"
+          className="btn-neon-primary w-full min-h-[44px] rounded font-mono text-xs tracking-widest uppercase flex items-center justify-center gap-2 transition cursor-pointer"
         >
           <Crosshair className="w-4 h-4 shrink-0" />
           <span className="font-extrabold">[ PROPOSE OPERATION ]</span>

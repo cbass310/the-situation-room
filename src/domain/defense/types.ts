@@ -392,6 +392,10 @@ export interface DefenseGameState {
   constitutionalEndgame: ConstitutionalEndgameState | null;
   legacyReport: LegacyReport | null;
 
+  /** Weekly "Walk the E-Ring" hallway encounter actions remaining (resets to 3 each week). */
+  eRingMovesLeft?: number;
+  seenERingIds?: string[];
+
   /** Metrics for midterm/election/legacy scoring. */
   metrics: {
     operationsSucceeded: number;

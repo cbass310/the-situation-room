@@ -44,6 +44,7 @@ export interface SyndicateProfile {
 
 export interface TheaterProfile {
   strategicImportance: string;
+  localGovernments: string;
   alliedAccessStatus: string;
   keyChokepoints: string[];
 }
@@ -471,42 +472,49 @@ export const THEATER_PROFILES: Record<RegionId, TheaterProfile> = {
   RED_SEA: {
     strategicImportance:
       'Links the Suez Canal to the Indian Ocean, carrying roughly 12–15% of global seaborne trade and critical Europe-Asia container traffic.',
+    localGovernments: 'Egypt, Djibouti, Saudi Arabia, Yemen (fragmented), Eritrea',
     alliedAccessStatus: 'Djibouti hub operational; Gulf overflight permissions fluctuate with strike ROE.',
     keyChokepoints: ['Bab el-Mandeb Strait', 'Suez Southern Approach', 'Perim Island Channel'],
   },
   EASTERN_EUROPE: {
     strategicImportance:
       'Anchor of NATO Article 5 credibility, transatlantic energy corridors, and the eastern rail logistics spine supplying European deterrence.',
+    localGovernments: 'Poland, Romania, Lithuania, Ukraine, NATO Eastern Flank Command',
     alliedAccessStatus: 'Full NATO air/rail access via Poland, Romania, and Baltic airbases.',
     keyChokepoints: ['Suwalki Corridor', 'Bosphorus Black Sea Exit', 'Constanta Littoral Hub'],
   },
   LEVANT: {
     strategicImportance:
       'Volatile junction connecting the Eastern Mediterranean, Jordan-Iraq logistics routes, and key coalition air-defense umbrellas.',
+    localGovernments: 'Israel, Jordan, Lebanon, Cyprus, Coalition Med Partners',
     alliedAccessStatus: 'Selective basing under tight host-nation political scrutiny; frequent protest sensitivity.',
     keyChokepoints: ['Eastern Med Gas Basin', 'Bekaa Valley Transit Ridge', 'Northern Corridor Pass'],
   },
   PERSIAN_GULF: {
     strategicImportance:
       'Global hydrocarbon jugular carrying 20% of world petroleum and LNG exports, adjacent to major nuclear breakout sites.',
+    localGovernments: 'Bahrain, Qatar, UAE, Kuwait, Oman, Saudi Arabia',
     alliedAccessStatus: '5th Fleet HQ (Bahrain) and Al Udeid air hub active; diplomatic coordination mandatory.',
     keyChokepoints: ['Strait of Hormuz', 'Larak Island Oil Terminal', 'Gulf of Oman Funnel'],
   },
   INDO_PACIFIC: {
     strategicImportance:
       'Carries over $3T in annual commerce and 90% of advanced global semiconductor fabrication capacity along the First Island Chain.',
+    localGovernments: 'Japan, Taiwan, Philippines, Australia, Quad Security Partners',
     alliedAccessStatus: 'Strong treaty access across Japan, Guam, Australia, and rotational Philippine strips.',
     keyChokepoints: ['Taiwan Strait', 'Luzon Strait', 'Miyako Passage'],
   },
   KOREAN_PENINSULA: {
     strategicImportance:
       'Most heavily militarized border on Earth; frontline test of U.S. extended nuclear deterrence protecting Seoul and Tokyo.',
+    localGovernments: 'Republic of Korea (ROK), Japan (trilateral tracking)',
     alliedAccessStatus: 'Unified U.S.-ROK Combined Forces Command; high host-nation readiness integration.',
     keyChokepoints: ['38th Parallel DMZ', 'Northern Limit Line (West Sea)', 'Busan Deepwater Port'],
   },
   WESTERN_HEMISPHERE: {
     strategicImportance:
       'Protects U.S. Gulf Coast refinery feeds, Panama Canal trade flows, and deepwater Caribbean energy reserves near South America.',
+    localGovernments: 'Guyana, Brazil, Colombia, Panama, OAS Regional Bloc',
     alliedAccessStatus: 'SOUTHCOM hubs active in Puerto Rico and Florida; OAS coordination critical to curb backlash.',
     keyChokepoints: ['Essequibo Offshore Block', 'Caribbean Tanker Lanes', 'Panama Canal Approaches'],
   },

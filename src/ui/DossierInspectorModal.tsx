@@ -557,6 +557,10 @@ export function DossierInspectorModal({
                     STRATEGIC IMPORTANCE
                   </div>
                   <p className="text-xs text-slate-200 leading-relaxed">{profile.strategicImportance}</p>
+                  <div className="font-mono text-[11px] text-slate-300 pt-1 border-t border-[#1e2636]">
+                    <span className="text-[#33FF66] font-bold">LOCAL GOVERNMENTS / ALLIES:</span>{' '}
+                    {profile.localGovernments}
+                  </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
